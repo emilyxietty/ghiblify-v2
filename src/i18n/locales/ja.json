@@ -287,6 +287,9 @@
       "notesNewLabel": "付箋",
       "notesNew": "新しい付箋",
       "notesNewFull": "付箋は{{max}}枚まで",
+      "notesBorder": "枠線",
+      "borderShow": "表示",
+      "borderHide": "非表示",
       "todoNewLabel": "リスト",
       "todoNew": "新しいリスト",
       "todoNewFull": "リストは{{max}}つまで"

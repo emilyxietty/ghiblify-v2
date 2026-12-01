@@ -281,6 +281,9 @@
       "notesNewLabel": "Nota",
       "notesNew": "Nova nota",
       "notesNewFull": "Até {{max}} notas",
+      "notesBorder": "Borda",
+      "borderShow": "Mostrar",
+      "borderHide": "Ocultar",
       "todoNewLabel": "Lista",
       "todoNew": "Nova lista",
       "todoNewFull": "Até {{max}} listas"

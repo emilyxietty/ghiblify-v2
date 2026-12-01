@@ -287,6 +287,9 @@
       "notesNewLabel": "노트",
       "notesNew": "새 노트",
       "notesNewFull": "최대 {{max}}개",
+      "notesBorder": "테두리",
+      "borderShow": "표시",
+      "borderHide": "숨기기",
       "todoNewLabel": "목록",
       "todoNew": "새 목록",
       "todoNewFull": "최대 {{max}}개"

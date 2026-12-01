@@ -287,6 +287,9 @@
       "notesNewLabel": "便签",
       "notesNew": "新建便签",
       "notesNewFull": "最多 {{max}} 张便签",
+      "notesBorder": "边框",
+      "borderShow": "显示",
+      "borderHide": "隐藏",
       "todoNewLabel": "列表",
       "todoNew": "新建列表",
       "todoNewFull": "最多 {{max}} 个列表"

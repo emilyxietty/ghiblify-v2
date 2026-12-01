@@ -293,6 +293,9 @@
       "notesNewLabel": "Note",
       "notesNew": "New note",
       "notesNewFull": "Up to {{max}} notes",
+      "notesBorder": "Border",
+      "borderShow": "Show",
+      "borderHide": "Hide",
       "todoNewLabel": "List",
       "todoNew": "New list",
       "todoNewFull": "Up to {{max}} lists"

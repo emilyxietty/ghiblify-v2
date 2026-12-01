@@ -32,6 +32,7 @@ import {
   isTypeInUnavailable,
   isWidgetKey,
   NOTE_PAPER_PRESETS,
+  type NotesSettings,
   POMODORO_IMAGE_KEYS,
   isPomodoroImageKey,
   PomodoroSettings,
@@ -1604,6 +1605,27 @@ const EditWidget: React.FC<EditWidgetProps> = ({
       )}
 
       {!isAvatarPanel && surfaceRow}
+
+      {controls?.notesShowBorder && isNotes && (
+        <Row label={t("widgets.edit.notesBorder")}>
+          {segmented(
+            t("widgets.edit.notesBorder"),
+            [
+              { key: "on" as const, label: t("widgets.edit.borderShow") },
+              { key: "off" as const, label: t("widgets.edit.borderHide") },
+            ],
+            (widgetsCommitted[storageKey].settings as NotesSettings)
+              .showBorder === false
+              ? "off"
+              : "on",
+            (v) =>
+              updateWidgetSettings(storageKey, {
+                showBorder: v === "on",
+              } as never),
+            (v) => ({ showBorder: v === "on" }),
+          )}
+        </Row>
+      )}
 
       {isTodoKey(storageKey) && (
         <div className="edit-panel-slider-row">
