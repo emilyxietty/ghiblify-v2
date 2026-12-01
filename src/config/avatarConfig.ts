@@ -65,6 +65,13 @@ export const AVATAR_OPTIONS: AvatarOption[] = [
     // creator: TBD
   },
   {
+    value: "radish",
+    label: "Radish spirit",
+    src: assetUrl("/assets/avatars/radish.webp"),
+    creator: "@reginaawang",
+    source: "https://giphy.com/reginaawang",
+  },
+  {
     value: "chibi",
     label: "Chibi",
     src: assetUrl("/assets/avatars/chibi.webp"),
