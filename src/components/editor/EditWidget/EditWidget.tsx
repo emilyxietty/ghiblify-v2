@@ -1831,7 +1831,7 @@ const EditWidget: React.FC<EditWidgetProps> = ({
               const next = isPomodoroSoundKey(v) ? v : "musicbox";
               updateWidgetSettings("pomodoro", { sound: next });
               primePomodoroAudio();
-              playPomodoroChime(next, pomodoroVolume);
+              void playPomodoroChime(next, pomodoroVolume);
             }}
           />
         </Row>
@@ -1960,7 +1960,7 @@ const EditWidget: React.FC<EditWidgetProps> = ({
           // tick would fire a chime per pixel of travel.
           onCommit={() => {
             primePomodoroAudio();
-            playPomodoroChime(pomodoroSound, pomodoroVolume);
+            void playPomodoroChime(pomodoroSound, pomodoroVolume);
           }}
         />
       )}

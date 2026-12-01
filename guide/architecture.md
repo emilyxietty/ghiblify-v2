@@ -40,7 +40,7 @@ const {
 
 A single `ghiblify_widgets` key holds the state as a minimal blob: only fields that differ from defaults are written. `storage/hybridStorage.ts` writes registered keys to `chrome.storage` and a synchronous `localStorage` mirror, which keeps first paint free of an async defaults flash.
 
-Widget persistence is debounced in `AppContext`; settings updaters do not write storage individually. Pomodoro election and location-tied caches remain local-only because they need synchronous cross-tab events or are machine-specific.
+Widget persistence is debounced in `AppContext`; settings updaters do not write storage individually. Pomodoro timer state and location-tied caches remain local-only because they need synchronous cross-tab events or are machine-specific.
 
 ## Migration
 
@@ -89,17 +89,17 @@ Canvas exit handling lives in `App.tsx`; the shared editor handles the same exit
 
 Ordinary settings never use an event bus: widgets read context and `EditWidget` writes context. Targeted custom events remain for genuinely imperative coordination such as guide demos, a dock peek, a weather refresh, or synchronizing the canvas and dock copies of one Todo list mounted in the same tab (`storage/todoStorage.ts`, keyed per list). Keep those events namespaced as `ghiblify:*` and do not use them as parallel settings state.
 
-## Pomodoro: leader election
+## Pomodoro: a wall-clock deadline
 
-`widgets/Pomodoro/Pomodoro.tsx` runs across all open tabs. Naively, every tab would tick its own `setInterval` and they'd drift. Instead:
+`widgets/Pomodoro/Pomodoro.tsx` can be open in any number of tabs, or in none. The timer lives in one plain-localStorage blob, `ghiblify_pomodoro`:
 
-1. On mount, a tab tries to claim the `pomodoro_leader` key in `localStorage` (with its own random ID)
-2. The leader runs the `setInterval`, decrements `pomodoro_seconds_left`, and writes state
-3. Non-leaders listen for `storage` events and re-render on change
-4. On `beforeunload`, the leader clears its claim
-5. When a leader disappears, the next tab notices (via heartbeat / storage) and claims leadership
+1. A running period is stored as `endsAt`, the epoch ms it ends at. A paused or idle mode stores its remaining ms (`pomodoroRemainingMs` / `breakRemainingMs`), and each mode keeps its own.
+2. Every tab derives the remaining time from `endsAt - Date.now()` and repaints itself on a short timer and on `visibilitychange`. Nothing writes per second, so a hidden, throttled, frozen or sleeping tab only repaints late; it never loses time. A tab opened after a gap shows the right time at once.
+3. Writes happen only on user actions and on completion, and always read-modify-write the latest stored blob. Other tabs pick the change up from the `storage` event and re-read the blob.
+4. Completion: each tab arms one `setTimeout` for the deadline from a non-timer task (Chrome's once-a-minute throttling of hidden tabs only applies to chained timers), and the repaint loop checks too. Whoever runs first takes the `ghiblify-pomodoro` Web Lock, finds `endsAt` still due, and writes the next period with `endsAt: null`. Everyone else finds it already null, so exactly one tab chimes. A period that ended more than two minutes ago completes silently.
+5. When no tab is open at the deadline, the period completes the next time one opens.
 
-Implication: if you add timer-like multi-tab features, follow this pattern. Don't `setInterval` blindly.
+The v1 blob (a per-second count plus a `leader` tab id) and the older `pomodoro_*` keys are migrated at module load. If you add another time-based feature, store a deadline and derive from the clock; never count ticks.
 
 ## Background loading
 

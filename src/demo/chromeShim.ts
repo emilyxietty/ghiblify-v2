@@ -25,7 +25,7 @@
  * same-origin with the portfolio site, so the app's mirror writes would
  * otherwise pile up in the host page's storage - and the point of the
  * demo is that it saves nothing. The cost is that anything relying on
- * the cross-tab `storage` event (Pomodoro leader election) is a
+ * the cross-tab `storage` event (Pomodoro's cross-tab sync) is a
  * single-tab no-op here, which is correct for one embedded iframe.
  *
  * This module must be imported FIRST - src/demo/index.tsx does that.

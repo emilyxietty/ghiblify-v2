@@ -60,7 +60,7 @@ The map type `WidgetConfigsType` is `{ [K in WidgetKey]: WidgetConfig<K> }` - ad
 
 No `App.tsx` or `LeftSidebar.tsx` render branch is required. The generic `updateWidgetSettings` and `WidgetsState` shape pick up the new key automatically. Add the key to `HIDDEN_BY_DEFAULT` only when it should start off.
 
-Small widget-owned content can live in settings (Quick Links does). Larger, independently synchronized content can use a dedicated hybrid key (Todo does, one per list - `storage/todoStorage.ts`). A new hybrid key also goes in `HYBRID_KEYS` and in `STORAGE_GROUPS` in `SettingsModal.tsx`. Cross-tab coordination that relies on the browser `storage` event, such as Pomodoro leader election, stays in plain localStorage.
+Small widget-owned content can live in settings (Quick Links does). Larger, independently synchronized content can use a dedicated hybrid key (Todo does, one per list - `storage/todoStorage.ts`). A new hybrid key also goes in `HYBRID_KEYS` and in `STORAGE_GROUPS` in `SettingsModal.tsx`. Cross-tab coordination that relies on the browser `storage` event, such as the Pomodoro timer, stays in plain localStorage.
 
 ## More than one of a widget (slots)
 

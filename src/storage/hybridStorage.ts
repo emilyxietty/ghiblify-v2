@@ -27,7 +27,7 @@
  *   flags). ~10 MB.
  *
  * Anything cross-tab-sensitive that needs a synchronous `storage`
- * event (Pomodoro leader election) or location-tied caches (weather)
+ * event (Pomodoro's timer state) or location-tied caches (weather)
  * STAYS on plain localStorage and is NOT registered here.
  *
  * ## API surface

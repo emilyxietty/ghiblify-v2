@@ -26,9 +26,9 @@ Plain click-drag does nothing unless the widget is in edit mode. Outside edit mo
 
 ## Pomodoro across tabs
 
-The pomodoro timer uses leader election via `localStorage` + the `storage` event. There is exactly one ticking interval across all open tabs. If you naïvely add a `setInterval` in the Pomodoro component, you'll re-introduce drift and double-decrement bugs.
+The pomodoro stores when the running period ends (`endsAt`), and every tab derives the remaining time from `Date.now()`. Don't reintroduce a counter that a `setInterval` decrements: Chrome runs a hidden tab's repeating timers once a minute after about a minute, timers stop while the machine sleeps, and the tab that started the timer is usually navigated away. Each of those silently stopped or slowed the old tick-counting timer.
 
-If you add another time-sensitive widget (e.g. world clocks), follow the same leader pattern.
+If you add another time-sensitive widget (e.g. world clocks), derive it from the clock the same way. Make anything that must happen once per deadline (like the chime) a compare-and-set on the stored blob, not a job for one elected tab.
 
 ## EditWidget uses the context, not custom events
 

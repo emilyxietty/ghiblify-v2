@@ -306,8 +306,8 @@ export interface SearchBarSettings {
   /** 0–100 - Frost blur intensity. */
   blur: number;
 }
-// Pomodoro owns its own localStorage for the timer state + leader
-// election. The settings here are just the visual chrome - size
+// Pomodoro owns its own localStorage for the timer state. The
+// settings here are just the visual chrome - size
 // preset (small / medium / large) and opacity. The card snaps
 // to one of three preset footprints rather than free-resizing,
 // so each size has its own dedicated layout (small hides text

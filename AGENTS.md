@@ -120,7 +120,7 @@ See `guide/widgets.md` for the full walkthrough.
 - **Persistence**: one `ghiblify_widgets` blob holds only diffs from defaults. It is written through `hybridStorage` to `chrome.storage.local` plus the synchronous mirror. Visibility is diffed against each widget's real default. A one-time migration from legacy keys runs on first load.
 - **Auto-sized / square widgets**: `weather` has no width/height bounds and auto-sizes to content. `notes` uses `squareLock: true`; its width and height resize together so `cardborder.svg` stays flush.
 - **State flow**: visual widget settings read/write through `useAppContext()` or the surface-aware `hooks/useWidgetSettings.ts`. Custom events are reserved for imperative coordination (guide demos, dock peeks, refreshes, and same-tab duplicate instances), not ordinary settings flow.
-- **Pomodoro uses leader election** across tabs via `localStorage` + `storage` events. One tab owns the interval; others mirror. Don't naively `setInterval` in the widget.
+- **Pomodoro is deadline-based.** The `ghiblify_pomodoro` blob stores `endsAt` (epoch ms) while running, and every tab derives the remaining time from `Date.now()`. Never count ticks: browsers throttle, freeze and sleep timers. A period ends through one claim under the `ghiblify-pomodoro` Web Lock, and only the claiming tab chimes.
 - **No barrel files** (`index.ts` re-exports). Import concrete files directly.
 - **Runtime JSON** is loaded via `chrome.runtime.getURL(...)`, not imported. Keep those files in `public/` so Vite copies them into `dist/`. Resources only need `web_accessible_resources` when a non-extension page must fetch them.
 
@@ -179,7 +179,7 @@ embedded copy isn't stale, then commit the site repo separately.
 
 ## Deeper reading
 
-- `guide/architecture.md` - AppContext, hybrid persistence, rendering surfaces, leader election
+- `guide/architecture.md` - AppContext, hybrid persistence, rendering surfaces, the Pomodoro deadline
 - `guide/widgets.md` - anatomy of a widget; how to add a new one
 - `guide/conventions.md` - file layout, naming, styling, CSS variables
 - `guide/gotchas.md` - non-obvious behaviors and traps

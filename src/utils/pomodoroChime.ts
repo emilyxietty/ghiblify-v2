@@ -201,6 +201,11 @@ export const primePomodoroAudio = (): void => {
   if (c && c.state === "suspended") void c.resume();
 };
 
+/** Whether this tab can sound a chime without waiting for a click: its
+ *  audio is already running, or the user has interacted with it. */
+export const canPlayPomodoroChime = (): boolean =>
+  ctx?.state === "running" || navigator.userActivation?.hasBeenActive === true;
+
 /** Schedule one struck note onto the context. */
 const scheduleNote = (
   c: AudioContext,
@@ -239,25 +244,36 @@ const scheduleNote = (
 /**
  * Play a chime.
  *
+ * Resolves false without playing when the audio context cannot start
+ * (no user gesture where the browser requires one). Notes are never
+ * scheduled onto a stopped context: its clock is frozen, so they would
+ * sit queued and ring at some unrelated later click.
+ *
  * @param sound   Which preset. "none" (or an unknown key) is silent.
  * @param volume  0–100, from widget settings.
  */
-export const playPomodoroChime = (
+export const playPomodoroChime = async (
   sound: PomodoroSoundKey,
   volume: number
-): void => {
-  if (sound === "none") return;
+): Promise<boolean> => {
+  if (sound === "none") return false;
   const preset = PRESETS[sound as Exclude<PomodoroSoundKey, "none">];
-  if (!preset) return;
+  if (!preset) return false;
 
   // Clamp defensively - settings come from localStorage and may have
   // been hand-edited or carried over from an older shape.
   const vol = Math.min(100, Math.max(0, Number(volume)));
-  if (!Number.isFinite(vol) || vol === 0) return;
+  if (!Number.isFinite(vol) || vol === 0) return false;
 
   const c = getCtx();
-  if (!c) return;
-  if (c.state === "suspended") void c.resume();
+  if (!c) return false;
+  if (c.state !== "running") {
+    await Promise.race([
+      c.resume().catch(() => undefined),
+      new Promise((resolve) => window.setTimeout(resolve, 250)),
+    ]);
+  }
+  if (c.state !== "running") return false;
 
   const master = c.createGain();
   // Square-law taper: linear gain reads as very loud across the top of
@@ -280,4 +296,5 @@ export const playPomodoroChime = (
     () => master.disconnect(),
     (MAX_CHIME_SECONDS + 0.5) * 1000
   );
+  return true;
 };
