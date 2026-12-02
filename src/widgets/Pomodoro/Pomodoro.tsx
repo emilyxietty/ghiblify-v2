@@ -26,6 +26,9 @@ import "./Pomodoro.css";
 
 const DEFAULT_POMODORO_MINUTES = 25;
 const DEFAULT_BREAK_MINUTES = 5;
+/** Longest period, a day. Also keeps every deadline far inside exact
+ *  float range, so deadline arithmetic never rounds. */
+const MAX_MINUTES = 24 * 60;
 
 const POMODORO_IMAGES = [
   "catbus.gif",
@@ -92,9 +95,14 @@ const positive = (v: unknown): number | null => {
 const normalizePomodoro = (raw: unknown, now: number): PomodoroBlob => {
   const r =
     raw && typeof raw === "object" ? (raw as Record<string, unknown>) : {};
-  const pomodoroOriginal =
-    positive(r.pomodoroOriginal) ?? DEFAULT_POMODORO_MINUTES * 60;
-  const breakOriginal = positive(r.breakOriginal) ?? DEFAULT_BREAK_MINUTES * 60;
+  const pomodoroOriginal = Math.min(
+    MAX_MINUTES * 60,
+    positive(r.pomodoroOriginal) ?? DEFAULT_POMODORO_MINUTES * 60,
+  );
+  const breakOriginal = Math.min(
+    MAX_MINUTES * 60,
+    positive(r.breakOriginal) ?? DEFAULT_BREAK_MINUTES * 60,
+  );
   const isBreak = r.isBreak === true;
   const focusMode = r.focusMode === true;
   if (r.v === 2) {
@@ -375,6 +383,20 @@ const Pomodoro: React.FC = () => {
 
   const now = useCountdownNow(state.endsAt, finishIfDue);
 
+  // A system clock set back mid-period leaves the deadline more than a
+  // whole period away, and the card would sit at full length until the
+  // clock caught up. Re-anchor it to one full period from now - an
+  // absolute value, so every tab that notices writes the same thing.
+  useEffect(() => {
+    if (state.endsAt === null || state.endsAt - now <= lengthMs(state) + 1000)
+      return;
+    commit((s) =>
+      s.endsAt !== null && s.endsAt - Date.now() > lengthMs(s) + 1000
+        ? { ...s, endsAt: Date.now() + lengthMs(s) }
+        : s,
+    );
+  }, [now, state, commit]);
+
   // The deadline itself, as one timeout armed from a click, a storage
   // event or mount - never from inside another timer. Chrome only
   // throttles hidden tabs to one wake-up a minute for chained timers,
@@ -404,12 +426,21 @@ const Pomodoro: React.FC = () => {
   }, [state.endsAt, finishIfDue]);
 
   // --- Listen for blob changes from other tabs ---
+  // Firefox keeps new-tab pages in the back/forward cache and drops the
+  // storage events they miss there, so a page restored by Back re-reads.
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === POMODORO_KEY || e.key === null) setState(readPomodoro());
     };
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (e.persisted) setState(readPomodoro());
+    };
     window.addEventListener("storage", onStorage);
-    return () => window.removeEventListener("storage", onStorage);
+    window.addEventListener("pageshow", onPageShow);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("pageshow", onPageShow);
+    };
   }, []);
 
   const { isBreak, focusMode } = state;
@@ -429,13 +460,21 @@ const Pomodoro: React.FC = () => {
 
   // Every mode change - a header click, the edit panel, a period
   // ending, another tab - is announced here, so the edit panel's
-  // Focus / Break tab follows the card.
+  // Focus / Break tab follows the card. The card listens on the same
+  // event for the panel's requests, so it skips its own announcement -
+  // acting on it could write back a mode another tab just changed.
+  const announcingModeRef = useRef(false);
   useEffect(() => {
-    window.dispatchEvent(
-      new CustomEvent("ghiblify:pomodoro:mode", {
-        detail: isBreak ? "break" : "focus",
-      }),
-    );
+    announcingModeRef.current = true;
+    try {
+      window.dispatchEvent(
+        new CustomEvent("ghiblify:pomodoro:mode", {
+          detail: isBreak ? "break" : "focus",
+        }),
+      );
+    } finally {
+      announcingModeRef.current = false;
+    }
   }, [isBreak]);
 
   const startTimer = () => {
@@ -453,26 +492,39 @@ const Pomodoro: React.FC = () => {
   };
 
   const pauseTimer = () => {
+    // One clock read for both the check and the time kept, so a pause
+    // in the deadline's last millisecond cannot store 0 (read back as a
+    // full period).
+    const at = Date.now();
     const s = readPomodoro();
-    if (s.endsAt !== null && Date.now() >= s.endsAt) {
+    if (s.endsAt !== null && at >= s.endsAt) {
       void finishIfDue();
       return;
     }
     commit((cur) =>
-      cur.endsAt === null ? cur : withRemaining(cur, cur.endsAt - Date.now()),
+      cur.endsAt === null ? cur : withRemaining(cur, cur.endsAt - at),
     );
   };
 
+  // Checked against the stored blob, not this tab's render: another tab
+  // may have started the timer a moment ago.
   const resetTimer = () =>
     commit((s) =>
-      withLength(
-        s,
-        (s.isBreak ? DEFAULT_BREAK_MINUTES : DEFAULT_POMODORO_MINUTES) * 60,
-      ),
+      s.endsAt !== null
+        ? s
+        : withLength(
+            s,
+            (s.isBreak ? DEFAULT_BREAK_MINUTES : DEFAULT_POMODORO_MINUTES) *
+              60,
+          ),
     );
 
   const setMinutes = (minutes: number) =>
-    commit((s) => (s.endsAt !== null ? s : withLength(s, minutes * 60)));
+    commit((s) =>
+      s.endsAt !== null
+        ? s
+        : withLength(s, Math.min(minutes, MAX_MINUTES) * 60),
+    );
 
   // Concentration / focus mode - hides everything else and centers
   // the pomodoro widget. Toggled via a button on the widget; Esc
@@ -589,6 +641,7 @@ const Pomodoro: React.FC = () => {
   // The edit panel asks for a mode through this event.
   useEffect(() => {
     const onMode = (e: Event) => {
+      if (announcingModeRef.current) return;
       const mode = (e as CustomEvent<"focus" | "break">).detail;
       if (mode === "focus" || mode === "break") switchMode(mode === "break");
     };
@@ -775,6 +828,7 @@ const Pomodoro: React.FC = () => {
               id="pomodoro-minutes"
               type="number"
               min={1}
+              max={MAX_MINUTES}
               value={inputValue}
               placeholder={minutesLeft.toString()}
               onChange={(e) => {

@@ -169,6 +169,10 @@ const semitoneToHz = (semitone: number) => 440 * Math.pow(2, semitone / 12);
 // gesture starts it in "suspended" state and, in some Chrome versions,
 // logs an autoplay warning on every new tab.
 let ctx: AudioContext | null = null;
+// Bumped by every chime that has to wait for the context to start, so
+// previews picked in quick succession while it starts play only the
+// latest one instead of all of them at once.
+let pendingChime = 0;
 
 const getCtx = (): AudioContext | null => {
   if (ctx) return ctx;
@@ -247,7 +251,9 @@ const scheduleNote = (
  * Resolves false without playing when the audio context cannot start
  * (no user gesture where the browser requires one). Notes are never
  * scheduled onto a stopped context: its clock is frozen, so they would
- * sit queued and ring at some unrelated later click.
+ * sit queued and ring at some unrelated later click. The wait is long
+ * enough for a cold or Bluetooth output device to open (Firefox starts
+ * every context suspended).
  *
  * @param sound   Which preset. "none" (or an unknown key) is silent.
  * @param volume  0–100, from widget settings.
@@ -268,10 +274,12 @@ export const playPomodoroChime = async (
   const c = getCtx();
   if (!c) return false;
   if (c.state !== "running") {
+    const mine = ++pendingChime;
     await Promise.race([
       c.resume().catch(() => undefined),
-      new Promise((resolve) => window.setTimeout(resolve, 250)),
+      new Promise((resolve) => window.setTimeout(resolve, 3000)),
     ]);
+    if (mine !== pendingChime) return false;
   }
   if (c.state !== "running") return false;
 
