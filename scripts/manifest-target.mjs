@@ -72,6 +72,9 @@ const FIREFOX_MIN = "140.0";
  * Both are declared `required` rather than `optional` because nothing
  * in the app checks a runtime data grant before fetching - an
  * `optional` declaration would promise a gate that doesn't exist.
+ *
+ * The background script adds nothing here: it reads the Pomodoro timer
+ * from local storage and plays the chime locally, and never fetches.
  */
 const DATA_COLLECTION = { required: ["locationInfo", "searchTerms"] };
 
@@ -84,8 +87,24 @@ const DATA_COLLECTION = { required: ["locationInfo", "searchTerms"] };
  * chain and already falls through to Google's s2 endpoint, and it reads
  * the manifest at runtime so it skips the `_favicon` attempts entirely
  * when the permission isn't there.
+ *
+ * `offscreen` exists because a Chrome service worker can neither read
+ * localStorage nor play audio - see `background` below.
  */
-const CHROME_ONLY_PERMISSIONS = ["favicon"];
+const CHROME_ONLY_PERMISSIONS = ["favicon", "offscreen"];
+
+/**
+ * Firefox runs MV3 background scripts as an event page, not a service
+ * worker: the manifest lists the same file under `scripts`. An event
+ * page has a document, localStorage and audio output, so
+ * `src/background/background.ts` ends a due Pomodoro period and chimes
+ * right there, where Chrome has to open an offscreen document. Firefox
+ * also lets extension pages start audio without a user gesture.
+ */
+const firefoxBackground = ({ service_worker, ...rest }) => ({
+  ...rest,
+  scripts: [service_worker],
+});
 
 const TARGETS = {
   chrome: (m) => m,
@@ -95,6 +114,7 @@ const TARGETS = {
     permissions: m.permissions.filter(
       (p) => !CHROME_ONLY_PERMISSIONS.includes(p)
     ),
+    background: firefoxBackground(m.background),
     browser_specific_settings: {
       gecko: {
         id: GECKO_ID,

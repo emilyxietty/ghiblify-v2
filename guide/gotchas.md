@@ -30,6 +30,8 @@ The pomodoro stores when the running period ends (`endsAt`), and every tab deriv
 
 If you add another time-sensitive widget (e.g. world clocks), derive it from the clock the same way. Make anything that must happen once per deadline (like the chime) a compare-and-set on the stored blob, not a job for one elected tab.
 
+Write the blob only through `writePomodoro` in `utils/pomodoroState.ts`. It also moves the background alarm; a direct `localStorage.setItem` leaves the alarm ringing for a deadline that no longer exists (harmless, the claim finds nothing due) or missing for one that does (no chime with no tab open). A packed Chrome build never fires an alarm sooner than 30 seconds after it was set, so a period resumed with less than that left rings up to 30 seconds late if no tab is open. Unpacked builds have no such floor, so test that case from a store package.
+
 ## EditWidget uses the context, not custom events
 
 `EditWidget` calls `updateWidgetSettings(storageKey, patch)`. Canvas-only widgets read context directly; dock-capable widgets use the surface-aware `useWidgetSettings` hook. React handles the re-render. The old `window.dispatchEvent("timeSettingsChange", ...)` pattern is gone - don't reintroduce it.

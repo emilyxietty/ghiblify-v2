@@ -7,6 +7,9 @@ Guidance for AI assistants working in this repo. Read this first; consult `guide
 **Ghiblify** is a Chrome extension (manifest v3) that replaces the new tab page with a Studio Ghibli-themed dashboard of draggable, resizable widgets over a randomized film background, plus bookmark and widget side panels.
 
 - Entry point: `newtab.html` → `src/index.tsx` → `src/App.tsx`
+- Background script: `src/background/background.ts` (a service worker on
+  Chrome/Edge, an event page on Firefox). Its only job is the Pomodoro
+  chime when no new tab is alive at the deadline
 - Manifest: `public/manifest.json` (overrides `chrome_url_overrides.newtab`)
 - Persistence uses `chrome.storage` with a synchronous `localStorage` mirror;
   timer/cache state that depends on the browser `storage` event stays local-only
@@ -64,6 +67,7 @@ Node >= 20).
 ```
 src/
 ├── index.tsx, App.tsx, App.css       # entry, root, global theme vars
+├── background/                        # background script + Chrome offscreen doc (Pomodoro alarm)
 ├── contexts/AppContext.tsx            # state hub - read this before editing widgets
 ├── config/
 │   ├── widgetConfig.ts                # widget registry: defaults, constraints, controls
@@ -120,7 +124,7 @@ See `guide/widgets.md` for the full walkthrough.
 - **Persistence**: one `ghiblify_widgets` blob holds only diffs from defaults. It is written through `hybridStorage` to `chrome.storage.local` plus the synchronous mirror. Visibility is diffed against each widget's real default. A one-time migration from legacy keys runs on first load.
 - **Auto-sized / square widgets**: `weather` has no width/height bounds and auto-sizes to content. `notes` uses `squareLock: true`; its width and height resize together so `cardborder.svg` stays flush.
 - **State flow**: visual widget settings read/write through `useAppContext()` or the surface-aware `hooks/useWidgetSettings.ts`. Custom events are reserved for imperative coordination (guide demos, dock peeks, refreshes, and same-tab duplicate instances), not ordinary settings flow.
-- **Pomodoro is deadline-based.** The `ghiblify_pomodoro` blob stores `endsAt` (epoch ms) while running, and every tab derives the remaining time from `Date.now()`. Never count ticks: browsers throttle, freeze and sleep timers. A period ends through one claim under the `ghiblify-pomodoro` Web Lock, and only the claiming tab chimes.
+- **Pomodoro is deadline-based.** The `ghiblify_pomodoro` blob stores `endsAt` (epoch ms) while running, and every tab derives the remaining time from `Date.now()`. Never count ticks: browsers throttle, freeze and sleep timers. A period ends through one claim under the `ghiblify-pomodoro` Web Lock, and only the claimant chimes. The blob logic lives in `utils/pomodoroState.ts`; every write there also points the `pomodoro` alarm at `endsAt`, so the background script can claim and chime when no tab does.
 - **No barrel files** (`index.ts` re-exports). Import concrete files directly.
 - **Runtime JSON** is loaded via `chrome.runtime.getURL(...)`, not imported. Keep those files in `public/` so Vite copies them into `dist/`. Resources only need `web_accessible_resources` when a non-extension page must fetch them.
 

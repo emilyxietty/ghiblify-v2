@@ -37,6 +37,21 @@ export const isPomodoroSoundKey = (v: unknown): v is PomodoroSoundKey =>
   typeof v === "string" &&
   (POMODORO_SOUND_KEYS as readonly string[]).includes(v);
 
+export interface PomodoroChimeSettings {
+  sound: PomodoroSoundKey;
+  volume: number;
+}
+
+/** The chime to play from stored widget settings, which can predate
+ *  this feature (undefined) or carry a sound key that no longer exists. */
+export const resolvePomodoroChime = (
+  sound: unknown,
+  volume: unknown
+): PomodoroChimeSettings => ({
+  sound: isPomodoroSoundKey(sound) ? sound : "musicbox",
+  volume: typeof volume === "number" ? volume : 70,
+});
+
 /** A single overtone of a struck note. */
 interface Partial {
   /** Frequency as a multiple of the note's fundamental. Non-integer
@@ -161,6 +176,10 @@ const PRESETS: Record<Exclude<PomodoroSoundKey, "none">, Preset> = {
 /** Longest possible tail across all presets, used to size the
  *  auto-close timer on the shared context. */
 const MAX_CHIME_SECONDS = 4;
+
+/** How long a chime rings after it starts. A document that exists only
+ *  to play one stays open this long. */
+export const POMODORO_CHIME_TAIL_MS = (MAX_CHIME_SECONDS + 0.5) * 1000;
 
 const semitoneToHz = (semitone: number) => 440 * Math.pow(2, semitone / 12);
 
@@ -300,9 +319,6 @@ export const playPomodoroChime = async (
 
   // Drop the master node once the tail has rung out, so a long session
   // doesn't accumulate one detached GainNode per completed pomodoro.
-  window.setTimeout(
-    () => master.disconnect(),
-    (MAX_CHIME_SECONDS + 0.5) * 1000
-  );
+  window.setTimeout(() => master.disconnect(), POMODORO_CHIME_TAIL_MS);
   return true;
 };

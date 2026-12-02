@@ -99,6 +99,12 @@ export default defineConfig({
             // Shares modules (Icons, React) with newtab via Rollup's
             // chunk splitting, so the dist stays lean.
             options: resolve(__dirname, "options.html"),
+            // Background script (manifest `background`) and the
+            // offscreen document it opens on Chrome - see
+            // src/background/background.ts. The manifest names both
+            // files, so their names must stay fixed.
+            background: resolve(__dirname, "src/background/background.ts"),
+            offscreen: resolve(__dirname, "offscreen.html"),
           },
       output: {
         entryFileNames: "[name].js",

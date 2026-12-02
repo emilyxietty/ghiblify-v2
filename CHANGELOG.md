@@ -7,6 +7,18 @@ notes — so this stays as a developer-facing changelog only.
 When bumping the version: update `package.json` + `public/manifest.json`,
 then prepend an entry here.
 
+## Unreleased
+
+**Pomodoro**
+- The chime rings at the end of a period even when no Ghiblify tab is
+  open - after the tab you pressed Play in has gone on to a website, or
+  while it sits frozen in the background - and on time after the
+  computer has slept mid-period.
+
+**Permissions**
+- Adds `alarms` and, on Chrome and Edge, `offscreen`. Neither shows an
+  install warning; the Web Store asks for a justification for each.
+
 ## 2.5.5 — 2026-12-01
 
 **Pomodoro**

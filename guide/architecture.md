@@ -91,13 +91,14 @@ Ordinary settings never use an event bus: widgets read context and `EditWidget` 
 
 ## Pomodoro: a wall-clock deadline
 
-`widgets/Pomodoro/Pomodoro.tsx` can be open in any number of tabs, or in none. The timer lives in one plain-localStorage blob, `ghiblify_pomodoro`:
+`widgets/Pomodoro/Pomodoro.tsx` can be open in any number of tabs, or in none. The timer lives in one plain-localStorage blob, `ghiblify_pomodoro`, read and written only through `utils/pomodoroState.ts`:
 
 1. A running period is stored as `endsAt`, the epoch ms it ends at. A paused or idle mode stores its remaining ms (`pomodoroRemainingMs` / `breakRemainingMs`), and each mode keeps its own.
 2. Every tab derives the remaining time from `endsAt - Date.now()` and repaints itself on a short timer and on `visibilitychange`. Nothing writes per second, so a hidden, throttled, frozen or sleeping tab only repaints late; it never loses time. A tab opened after a gap shows the right time at once.
 3. Writes happen only on user actions and on completion, and always read-modify-write the latest stored blob. Other tabs pick the change up from the `storage` event and re-read the blob.
 4. Completion: each tab arms one `setTimeout` for the deadline from a non-timer task (Chrome's once-a-minute throttling of hidden tabs only applies to chained timers), and the repaint loop checks too. Whoever runs first takes the `ghiblify-pomodoro` Web Lock, finds `endsAt` still due, and writes the next period with `endsAt: null`. Everyone else finds it already null, so exactly one tab chimes. A period that ended more than two minutes ago completes silently.
-5. When no tab is open at the deadline, the period completes the next time one opens.
+5. Every write also sets the `pomodoro` alarm (`chrome.alarms`) to `endsAt`, or clears it. When it fires, `src/background/background.ts` runs the same claim and plays the user's chime: on Chrome and Edge through an offscreen document (`offscreen.html`), since a service worker has no localStorage or audio; on Firefox in the event page itself. A page that claimed first leaves it nothing to do. This is what rings when the tab that pressed Play has moved on to a website or is frozen, and alarms keep wall-clock time, so they also ring on wake after the machine slept through the deadline. Each page that loads the widget re-arms the alarm, since an extension update can drop it.
+6. Without the alarm (the web demo, or an alarm that was dropped and no page has reopened), the period completes the next time a page opens.
 
 The v1 blob (a per-second count plus a `leader` tab id) and the older `pomodoro_*` keys are migrated at module load. If you add another time-based feature, store a deadline and derive from the clock; never count ticks.
 
