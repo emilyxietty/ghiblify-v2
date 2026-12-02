@@ -31,7 +31,10 @@ import {
   InfoSettings,
   isTypeInUnavailable,
   isWidgetKey,
+  NOTE_BORDER_FILES,
+  NOTE_BORDER_STYLES,
   NOTE_PAPER_PRESETS,
+  isNoteBorderStyle,
   type NotesSettings,
   POMODORO_IMAGE_KEYS,
   isPomodoroImageKey,
@@ -1164,6 +1167,7 @@ const EditWidget: React.FC<EditWidgetProps> = ({
             width: src.width,
             height: src.height,
             showBorder: src.showBorder,
+            borderStyle: src.borderStyle,
             paperColor: src.paperColor ?? null,
             paperNone: src.paperNone === true,
             paperFrost: src.paperFrost === true,
@@ -1606,26 +1610,53 @@ const EditWidget: React.FC<EditWidgetProps> = ({
 
       {!isAvatarPanel && surfaceRow}
 
-      {controls?.notesShowBorder && isNotes && (
-        <Row label={t("widgets.edit.notesBorder")}>
-          {segmented(
-            t("widgets.edit.notesBorder"),
-            [
-              { key: "on" as const, label: t("widgets.edit.borderShow") },
-              { key: "off" as const, label: t("widgets.edit.borderHide") },
-            ],
-            (widgetsCommitted[storageKey].settings as NotesSettings)
-              .showBorder === false
-              ? "off"
-              : "on",
-            (v) =>
-              updateWidgetSettings(storageKey, {
-                showBorder: v === "on",
-              } as never),
-            (v) => ({ showBorder: v === "on" }),
-          )}
-        </Row>
-      )}
+      {controls?.notesShowBorder && isNotes && (() => {
+        const committed = widgetsCommitted[storageKey]
+          .settings as NotesSettings;
+        const current =
+          committed.showBorder === false
+            ? "none"
+            : isNoteBorderStyle(committed.borderStyle)
+              ? committed.borderStyle
+              : "classic";
+        const patch = (v: string) =>
+          isNoteBorderStyle(v)
+            ? { showBorder: true, borderStyle: v }
+            : { showBorder: false };
+        return (
+          <Row label={t("widgets.edit.notesBorder")}>
+            <Dropdown
+              className="edit-panel-dropdown"
+              size="small"
+              variant="outline-light"
+              portal
+              options={(["none", ...NOTE_BORDER_STYLES] as const).map((v) => ({
+                value: v,
+                label: t(`widgets.edit.borderStyle.${v}`),
+                icon:
+                  v === "none" ? (
+                    <span className="notes-border-thumb" />
+                  ) : (
+                    <img
+                      className="notes-border-thumb"
+                      src={assetUrl(`/assets/notes/${NOTE_BORDER_FILES[v]}`)}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ),
+              }))}
+              value={current}
+              onChange={(v) =>
+                updateWidgetSettings(storageKey, patch(v) as never)
+              }
+              onOptionPreview={(v) =>
+                previewWidgetSettings(storageKey, patch(v) as never)
+              }
+              onPreviewEnd={() => previewWidgetSettings(storageKey, null)}
+            />
+          </Row>
+        );
+      })()}
 
       {isTodoKey(storageKey) && (
         <div className="edit-panel-slider-row">

@@ -279,8 +279,13 @@
       "notesNew": "Nouvelle note",
       "notesNewFull": "Jusqu'à {{max}} notes",
       "notesBorder": "Bordure",
-      "borderShow": "Afficher",
-      "borderHide": "Masquer",
+      "borderStyle": {
+        "none": "Aucune",
+        "classic": "Classique",
+        "totoro": "Totoro",
+        "soot": "Noiraudes",
+        "kodama": "Kodama"
+      },
       "todoNewLabel": "Liste",
       "todoNew": "Nouvelle liste",
       "todoNewFull": "Jusqu'à {{max}} listes"

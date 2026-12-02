@@ -294,8 +294,13 @@
       "notesNew": "New note",
       "notesNewFull": "Up to {{max}} notes",
       "notesBorder": "Border",
-      "borderShow": "Show",
-      "borderHide": "Hide",
+      "borderStyle": {
+        "none": "None",
+        "classic": "Classic",
+        "totoro": "Totoro",
+        "soot": "Soot sprites",
+        "kodama": "Kodama"
+      },
       "todoNewLabel": "List",
       "todoNew": "New list",
       "todoNewFull": "Up to {{max}} lists"

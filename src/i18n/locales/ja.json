@@ -288,8 +288,13 @@
       "notesNew": "新しい付箋",
       "notesNewFull": "付箋は{{max}}枚まで",
       "notesBorder": "枠線",
-      "borderShow": "表示",
-      "borderHide": "非表示",
+      "borderStyle": {
+        "none": "なし",
+        "classic": "クラシック",
+        "totoro": "トトロ",
+        "soot": "まっくろくろすけ",
+        "kodama": "こだま"
+      },
       "todoNewLabel": "リスト",
       "todoNew": "新しいリスト",
       "todoNewFull": "リストは{{max}}つまで"

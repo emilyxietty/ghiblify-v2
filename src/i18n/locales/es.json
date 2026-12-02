@@ -282,8 +282,13 @@
       "notesNew": "Nueva nota",
       "notesNewFull": "Hasta {{max}} notas",
       "notesBorder": "Borde",
-      "borderShow": "Mostrar",
-      "borderHide": "Ocultar",
+      "borderStyle": {
+        "none": "Ninguno",
+        "classic": "Clásico",
+        "totoro": "Totoro",
+        "soot": "Duendes de hollín",
+        "kodama": "Kodama"
+      },
       "todoNewLabel": "Lista",
       "todoNew": "Nueva lista",
       "todoNewFull": "Hasta {{max}} listas"

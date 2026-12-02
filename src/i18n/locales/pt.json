@@ -282,8 +282,13 @@
       "notesNew": "Nova nota",
       "notesNewFull": "Até {{max}} notas",
       "notesBorder": "Borda",
-      "borderShow": "Mostrar",
-      "borderHide": "Ocultar",
+      "borderStyle": {
+        "none": "Nenhuma",
+        "classic": "Clássica",
+        "totoro": "Totoro",
+        "soot": "Fuligens",
+        "kodama": "Kodama"
+      },
       "todoNewLabel": "Lista",
       "todoNew": "Nova lista",
       "todoNewFull": "Até {{max}} listas"

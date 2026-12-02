@@ -73,6 +73,19 @@
     pointer-events: none;
 }
 
+/* The other border styles - same square art box, same clearance. */
+.notes-widget.border-totoro::before {
+    background-image: url("/assets/notes/border-totoro.svg");
+}
+
+.notes-widget.border-soot::before {
+    background-image: url("/assets/notes/border-soot.svg");
+}
+
+.notes-widget.border-kodama::before {
+    background-image: url("/assets/notes/border-kodama.svg");
+}
+
 /* Border-off variant - drop the cardborder.svg layer and tighten
    the padding (no painted edge to clear). The cream backing stays
    so the note still reads as paper. */

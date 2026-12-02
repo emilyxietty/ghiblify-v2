@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from "react";
 import { useWidgetSettings } from "../../hooks/useWidgetSettings";
-import type { NoteKey } from "../../config/widgetConfig";
+import { isNoteBorderStyle, type NoteKey } from "../../config/widgetConfig";
 import { useT } from "../../i18n/i18n";
 import { useScaledPx } from "../../utils/viewportScale";
 import {
@@ -53,7 +53,12 @@ export const Notes: React.FC<{ storageKey?: NoteKey }> = ({
   return (
     <div
       className={`notes-widget widget-header${
-        settings.showBorder === false ? " no-border" : ""
+        settings.showBorder === false
+          ? " no-border"
+          : isNoteBorderStyle(settings.borderStyle) &&
+              settings.borderStyle !== "classic"
+            ? ` border-${settings.borderStyle}`
+            : ""
       }${
         // Legacy "no paper" - only while nothing newer has painted a
         // tint over it.

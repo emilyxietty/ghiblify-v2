@@ -533,6 +533,24 @@ export interface GoogleAppsSettings {
    *  light one. */
   textColor?: "auto" | "light" | "dark";
 }
+/** The painted border art a sticky note can carry, each a square SVG in
+ *  public/assets/notes/. No border at all is `showBorder: false`. */
+export const NOTE_BORDER_STYLES = [
+  "classic",
+  "totoro",
+  "soot",
+  "kodama",
+] as const;
+export type NoteBorderStyle = (typeof NOTE_BORDER_STYLES)[number];
+export const isNoteBorderStyle = (v: unknown): v is NoteBorderStyle =>
+  typeof v === "string" &&
+  (NOTE_BORDER_STYLES as readonly string[]).includes(v);
+export const NOTE_BORDER_FILES: Record<NoteBorderStyle, string> = {
+  classic: "cardborder.svg",
+  totoro: "border-totoro.svg",
+  soot: "border-soot.svg",
+  kodama: "border-kodama.svg",
+};
 export interface NotesSettings {
   width: number;
   height: number;
@@ -549,10 +567,12 @@ export interface NotesSettings {
    *  paragraphs so old notes render exactly as they did in the
    *  textarea era. */
   richContent?: string;
-  /** When true, paint the cardborder.svg behind the textarea. When
-   *  false the widget is just a plain cream rectangle (no border art).
-   *  Toggled from the widget's edit-mode controls. Default true. */
+  /** When true, paint the border art (`borderStyle`) behind the text.
+   *  When false the note is plain paper. Default true. */
   showBorder: boolean;
+  /** Which border art, while `showBorder` is on. Absent or unknown =
+   *  "classic". Each note slot keeps its own. */
+  borderStyle?: NoteBorderStyle;
   /** Paper tint. null/absent = the classic cream (#fbf3df). Chosen
    *  from the preset sticky-note swatches in the edit panel. */
   paperColor?: string | null;
@@ -859,6 +879,7 @@ const NOTES_CONFIG: WidgetConfig<"notes"> = {
     height: 260,
     content: "",
     showBorder: true,
+    borderStyle: "classic",
     paperColor: null,
     paperNone: false,
     paperFrost: false,

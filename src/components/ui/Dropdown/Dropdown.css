@@ -47,6 +47,17 @@
     display: block;
 }
 
+/* Sticky-note border picker: each row shows its border on a scrap of
+   the classic cream paper ("None" is the bare scrap). */
+.dropdown-icon .notes-border-thumb {
+    width: 20px;
+    height: 20px;
+    display: block;
+    object-fit: contain;
+    background: #fbf3df;
+    border-radius: 3px;
+}
+
 .dropdown-arrow {
     font-size: 10px;
     transition: transform 0.3s ease;

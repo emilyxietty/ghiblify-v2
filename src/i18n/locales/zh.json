@@ -288,8 +288,13 @@
       "notesNew": "新建便签",
       "notesNewFull": "最多 {{max}} 张便签",
       "notesBorder": "边框",
-      "borderShow": "显示",
-      "borderHide": "隐藏",
+      "borderStyle": {
+        "none": "无",
+        "classic": "经典",
+        "totoro": "龙猫",
+        "soot": "煤球精灵",
+        "kodama": "木灵"
+      },
       "todoNewLabel": "列表",
       "todoNew": "新建列表",
       "todoNewFull": "最多 {{max}} 个列表"
