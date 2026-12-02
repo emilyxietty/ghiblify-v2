@@ -45,6 +45,7 @@ then prepend an entry here.
   dropdown in its edit panel, alongside its own paper colour.
 - The border can be turned off again: None is in the same dropdown. It
   went missing when the paper options moved to the Background row.
+- The original border is now called Chihiro's note.
 
 **Permissions**
 - Adds `alarms` and, on Chrome and Edge, `offscreen`, both for the
