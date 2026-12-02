@@ -7,6 +7,40 @@ notes — so this stays as a developer-facing changelog only.
 When bumping the version: update `package.json` + `public/manifest.json`,
 then prepend an entry here.
 
+## 2.5.5 — 2026-12-01
+
+**Pomodoro**
+- The timer keeps real time. It used to take a second off per tick in
+  one tab, so it fell behind or stopped while that tab sat in the
+  background, the computer slept, or the tab was closed. It now counts
+  down to the moment the period ends, so every open tab shows the same
+  time and any of them can finish the period.
+- One chime per period, however many tabs are open. A period that ended
+  more than two minutes before a tab noticed (say, overnight) finishes
+  quietly.
+- Focus and Break each keep their own paused time when you switch
+  between them, and a custom length carries over to the next cycle.
+- Setting the computer's clock back mid-period no longer leaves the
+  timer stuck at full length, and in Firefox a new tab reached with Back
+  shows the timer as it is now.
+
+**Backgrounds**
+- 5 new Spirited Away animated backgrounds: No-Face on the bridge,
+  No-Face at Zeniba's tea table, Kamaji's boiler room, the train
+  conductor, and the radish spirit waving fans on the balcony.
+
+**Avatar**
+- Two radish spirits join the avatar picker: the sumo radish and the
+  dancing radish spirit from the film.
+
+**Sticky notes**
+- Three new hand-drawn borders: Totoro (acorns, oak leaves and a little
+  forest spirit under a leaf), Soot sprites with konpeito, and Kodama
+  peeking from the corners. Each note picks its own from the Border
+  dropdown in its edit panel, alongside its own paper colour.
+- The border can be turned off again: None is in the same dropdown. It
+  went missing when the paper options moved to the Background row.
+
 ## 2.5.4 — 2026-11-24
 
 **Backgrounds**
@@ -36,7 +70,8 @@ then prepend an entry here.
 **Avatar**
 - No-Face joins the avatar picker.
 
-2.5.5 (2026-11-02) was never published; its changes ship here.
+The 2026-11-02 build, then numbered 2.5.5, was never published; its
+changes ship here.
 
 ## 2.5.3 — 2026-10-02
 
