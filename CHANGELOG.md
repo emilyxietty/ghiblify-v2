@@ -46,8 +46,8 @@ then prepend an entry here.
   dancing radish spirit from the film.
 
 **Sticky notes**
-- Three new hand-drawn borders: Totoro (acorns, oak leaves and a little
-  forest spirit under a leaf), Soot sprites with konpeito, and Kodama
+- Three new hand-drawn borders: Totoro (acorns, oak leaves and Totoro
+  with a leaf on his head), Soot sprites with konpeito, and Kodama
   peeking from the corners. Each note picks its own from the Border
   dropdown in its edit panel, alongside its own paper colour.
 - The border can be turned off again: None is in the same dropdown. It
