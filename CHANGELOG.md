@@ -7,21 +7,14 @@ notes — so this stays as a developer-facing changelog only.
 When bumping the version: update `package.json` + `public/manifest.json`,
 then prepend an entry here.
 
-## Unreleased
+## 2.5.5 — 2026-12-01
 
 **Pomodoro**
 - The chime rings at the end of a period even when no Ghiblify tab is
   open - after the tab you pressed Play in has gone on to a website, or
-  while it sits frozen in the background - and on time after the
-  computer has slept mid-period.
-
-**Permissions**
-- Adds `alarms` and, on Chrome and Edge, `offscreen`. Neither shows an
-  install warning; the Web Store asks for a justification for each.
-
-## 2.5.5 — 2026-12-01
-
-**Pomodoro**
+  while it sits frozen in the background. On Chrome and Edge it also
+  rings on time after the computer has slept mid-period. A hidden
+  Pomodoro widget stays silent, as before.
 - The timer keeps real time. It used to take a second off per tick in
   one tab, so it fell behind or stopped while that tab sat in the
   background, the computer slept, or the tab was closed. It now counts
@@ -52,6 +45,11 @@ then prepend an entry here.
   dropdown in its edit panel, alongside its own paper colour.
 - The border can be turned off again: None is in the same dropdown. It
   went missing when the paper options moved to the Background row.
+
+**Permissions**
+- Adds `alarms` and, on Chrome and Edge, `offscreen`, both for the
+  background chime. Neither shows an install warning; the Chrome Web
+  Store asks for a justification for each.
 
 ## 2.5.4 — 2026-11-24
 

@@ -33,6 +33,10 @@ export const LATE_CHIME_LIMIT_MS = 2 * 60_000;
  *  running period's deadline. */
 export const POMODORO_ALARM = "pomodoro";
 
+/** Sent by a private-window page to Firefox's event page, asking it to
+ *  set the alarm from the timer it can see. */
+export const POMODORO_SYNC_MESSAGE = "ghiblify:pomodoro:sync";
+
 export interface PomodoroBlob {
   v: 2;
   isBreak: boolean;
@@ -134,14 +138,13 @@ export const readPomodoro = (): PomodoroBlob => {
   return normalizePomodoro(raw ?? { v: 2 }, Date.now());
 };
 
-/** Point the background alarm at this blob's deadline, or drop it.
- *  A no-op where `chrome.alarms` is missing: the web demo, which leaves
- *  completion to the page, and the offscreen document, whose alarm has
- *  already fired. */
-export const syncPomodoroAlarm = (s: PomodoroBlob): void => {
-  const alarms =
-    typeof chrome !== "undefined" ? chrome.alarms : undefined;
-  if (!alarms) return;
+const pomodoroAlarms = () =>
+  typeof chrome !== "undefined" ? chrome.alarms : undefined;
+
+const armPomodoroAlarm = (
+  alarms: typeof chrome.alarms,
+  s: PomodoroBlob,
+): void => {
   try {
     const done =
       s.endsAt !== null && s.endsAt > Date.now()
@@ -151,6 +154,41 @@ export const syncPomodoroAlarm = (s: PomodoroBlob): void => {
   } catch {
     /* ignore - live pages still complete the period */
   }
+};
+
+/** Point the background alarm at this blob's deadline, or drop it.
+ *  A no-op where `chrome.alarms` is missing: the web demo, which leaves
+ *  completion to the page, and the offscreen document, whose alarm has
+ *  already fired.
+ *
+ *  A private-window page does not touch the alarm itself. Next to normal
+ *  windows (Firefox) its blob is separate but the alarm is shared, so it
+ *  would clear or move a normal-window timer's alarm; in permanent
+ *  private browsing every context, the background included, shares one
+ *  private blob. So it asks the background, which sees the right blob
+ *  in both cases, to set the alarm instead. */
+export const syncPomodoroAlarm = (s: PomodoroBlob): void => {
+  const alarms = pomodoroAlarms();
+  if (!alarms) return;
+  if (chrome.extension?.inIncognitoContext) {
+    try {
+      void Promise.resolve(
+        chrome.runtime.sendMessage({ type: POMODORO_SYNC_MESSAGE }),
+      ).catch(() => undefined);
+    } catch {
+      /* no background listening - live pages still complete the period */
+    }
+    return;
+  }
+  armPomodoroAlarm(alarms, s);
+};
+
+/** The background's own sync, from the blob it can see. Used by
+ *  Firefox's event page, which has localStorage; never by Chrome's
+ *  service worker, which has none and would read an idle timer. */
+export const syncPomodoroAlarmFromBackground = (): void => {
+  const alarms = pomodoroAlarms();
+  if (alarms) armPomodoroAlarm(alarms, readPomodoro());
 };
 
 export const writePomodoro = (s: PomodoroBlob) => {

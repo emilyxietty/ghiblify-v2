@@ -3,9 +3,13 @@
 // or is frozen or asleep), and chime for it.
 //
 // Pages point the `pomodoro` alarm at the running deadline whenever
-// they write it (utils/pomodoroState.ts). chrome.alarms keeps
-// wall-clock time and fires on wake after the machine slept through
-// the deadline, where a page's setTimeout runs late by the sleep.
+// they write it (utils/pomodoroState.ts). On Chrome and Edge the alarm
+// keeps wall-clock time and fires on wake after the machine slept
+// through the deadline, where a page's setTimeout runs late by the
+// sleep. Firefox alarms count only awake time and do not survive a
+// browser restart, so there a sleep past the deadline still ends the
+// period late (silently, past two minutes), and the alarm is re-armed
+// below when Firefox starts.
 //
 // Chrome and Edge run this as a service worker, which has no
 // localStorage or audio, so it opens an offscreen document to do the
@@ -14,7 +18,11 @@
 // the pages' own, so whoever reaches the deadline first ends the period
 // and the rest stand down.
 
-import { POMODORO_ALARM } from "../utils/pomodoroState";
+import {
+  POMODORO_ALARM,
+  POMODORO_SYNC_MESSAGE,
+  syncPomodoroAlarmFromBackground,
+} from "../utils/pomodoroState";
 import { POMODORO_DUE_MESSAGE, chimeDuePeriod } from "./chimeDuePeriod";
 
 const chimeOffscreen = async () => {
@@ -51,3 +59,21 @@ chrome.alarms.onAlarm.addListener((alarm) => {
   if (alarm.name !== POMODORO_ALARM) return;
   running = running.then(chime).catch(() => undefined);
 });
+
+// Firefox's event page can read the timer, so it re-arms the alarm that
+// a browser restart or an extension update dropped, instead of waiting
+// for the next new tab, and sets it for private-window pages, which
+// leave that to it (see syncPomodoroAlarm). Never in Chrome's service
+// worker: with no localStorage it would read an idle timer and clear a
+// live alarm.
+if (
+  typeof chrome.offscreen === "undefined" &&
+  typeof localStorage !== "undefined"
+) {
+  const rearm = () => syncPomodoroAlarmFromBackground();
+  chrome.runtime.onStartup.addListener(rearm);
+  chrome.runtime.onInstalled.addListener(rearm);
+  chrome.runtime.onMessage.addListener((message) => {
+    if (message?.type === POMODORO_SYNC_MESSAGE) rearm();
+  });
+}

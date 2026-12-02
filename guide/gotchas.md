@@ -30,7 +30,7 @@ The pomodoro stores when the running period ends (`endsAt`), and every tab deriv
 
 If you add another time-sensitive widget (e.g. world clocks), derive it from the clock the same way. Make anything that must happen once per deadline (like the chime) a compare-and-set on the stored blob, not a job for one elected tab.
 
-Write the blob only through `writePomodoro` in `utils/pomodoroState.ts`. It also moves the background alarm; a direct `localStorage.setItem` leaves the alarm ringing for a deadline that no longer exists (harmless, the claim finds nothing due) or missing for one that does (no chime with no tab open). A packed Chrome build never fires an alarm sooner than 30 seconds after it was set, so a period resumed with less than that left rings up to 30 seconds late if no tab is open. Unpacked builds have no such floor, so test that case from a store package.
+Write the blob only through `writePomodoro` in `utils/pomodoroState.ts`. It also moves the background alarm; a direct `localStorage.setItem` leaves the alarm ringing for a deadline that no longer exists (harmless, the claim finds nothing due) or missing for one that does (no chime with no tab open). Chrome can hold an alarm back by up to its minimum polling interval (30 seconds for a packed build, counted from its last alarm check, not from when the alarm was set), so with no tab open a period can occasionally ring a little late; unpacked builds poll far more often, so test timing-sensitive cases from a store package.
 
 ## EditWidget uses the context, not custom events
 

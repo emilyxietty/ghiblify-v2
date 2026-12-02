@@ -43,8 +43,9 @@ import {
 import "./Pomodoro.css";
 
 migratePomodoro();
-// An extension update, and sometimes a browser restart, drops alarms
-// while the blob keeps running. Re-arm from whichever tab opens next.
+// An extension update can drop the alarm while the blob keeps running
+// (on Firefox a browser restart always does). Re-arm from whichever tab
+// opens next.
 syncPomodoroAlarm(readPomodoro());
 
 const POMODORO_IMAGES = [

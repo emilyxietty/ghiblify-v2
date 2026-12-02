@@ -21,19 +21,27 @@ export const POMODORO_DUE_MESSAGE = "ghiblify:pomodoro:due";
  *  audio offscreen document before closing it. */
 const EARLY_WAKE_LIMIT_MS = 20_000;
 
-/** The chime the user configured, from the widget blob's localStorage
- *  mirror (`ghiblify_widgets` in AppContext, which stores only diffs
- *  from the defaults). Read at the deadline, like the page does. */
-const readChimeSettings = (): PomodoroChimeSettings => {
-  let settings: { sound?: unknown; soundVolume?: unknown } | undefined;
+/** The Pomodoro widget's stored entry, from the widget blob's
+ *  localStorage mirror (`ghiblify_widgets` in AppContext, which stores
+ *  only diffs from the defaults). Read at the deadline, like the page. */
+const readPomodoroWidget = (): {
+  visible?: unknown;
+  settings?: { sound?: unknown; soundVolume?: unknown };
+} => {
   try {
-    settings = JSON.parse(localStorage.getItem("ghiblify_widgets") ?? "null")
-      ?.pomodoro?.settings;
+    return (
+      JSON.parse(localStorage.getItem("ghiblify_widgets") ?? "null")
+        ?.pomodoro ?? {}
+    );
   } catch {
-    /* defaults */
+    return {};
   }
-  return resolvePomodoroChime(settings?.sound, settings?.soundVolume);
 };
+
+const readChimeSettings = (
+  settings: { sound?: unknown; soundVolume?: unknown } | undefined,
+): PomodoroChimeSettings =>
+  resolvePomodoroChime(settings?.sound, settings?.soundVolume);
 
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
@@ -45,11 +53,17 @@ const sleep = (ms: number) =>
 export const chimeDuePeriod = async (): Promise<void> => {
   const { endsAt } = readPomodoro();
   if (endsAt === null) return;
+  // A hidden widget never rang before there was a background chime, and
+  // still does not: its period is left for the card to finish when it
+  // is shown again. Pomodoro is hidden by default, so only an explicit
+  // `visible: true` in the diff blob means it is on screen.
+  const widget = readPomodoroWidget();
+  if (widget.visible !== true) return;
   const wait = endsAt - Date.now();
   if (wait > EARLY_WAKE_LIMIT_MS) return;
   if (wait > 0) await sleep(wait + 25);
   const done = await claimCompletionLocked();
   if (!done || done.lateMs > LATE_CHIME_LIMIT_MS) return;
-  const { sound, volume } = readChimeSettings();
+  const { sound, volume } = readChimeSettings(readPomodoroWidget().settings);
   if (await playPomodoroChime(sound, volume)) await sleep(POMODORO_CHIME_TAIL_MS);
 };
