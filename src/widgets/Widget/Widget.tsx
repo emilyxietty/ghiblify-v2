@@ -548,7 +548,7 @@ export const Widget: React.FC<WidgetProps> = ({
       el.querySelector && el.querySelector(".widget-header")
     );
     setHasChildHeader(found);
-  }, [children]);
+  }, [children, shouldRender]);
 
   /**
    * Did this event actually happen inside the widget's own box?
