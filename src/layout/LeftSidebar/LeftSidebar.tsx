@@ -28,10 +28,7 @@ import { useWeather } from "../../hooks/useWeather";
 import { isManualPlace } from "../../utils/geocoding";
 import { RefreshIcon, VisibilityOffIcon, WbSunnyIcon } from "../../components/ui/Icons/Icons";
 import { BugReportIcon, ExpandMoreIcon, FavoriteBorderIcon, FavoriteIcon, HelpOutlineIcon, LocalCafeIcon, PersonAddIcon, SettingsIcon, StarIcon } from "../../components/ui/Icons/Icons";
-import {
-  codeToIconName,
-  iconUrl as weatherIconUrl,
-} from "../../widgets/Weather/weatherIcons";
+import WeatherIcon from "../../widgets/Weather/WeatherIcon";
 
 import { Button } from "../../components/ui/Button/Button";
 import { Dropdown } from "../../components/ui/Dropdown/Dropdown";
@@ -288,18 +285,11 @@ export const LeftSidebar: React.FC = () => {
     weatherSettings.useDeviceLocation !== false
   );
   const liveWeatherIcon = weatherData ? (
-    <img
-      src={weatherIconUrl(
-        codeToIconName(
-          weatherData.current.weatherCode,
-          weatherData.current.isDay,
-        ),
-        weatherSettings.iconStyle ?? "animated",
-      )}
-      alt=""
-      aria-hidden="true"
-      draggable={false}
-      style={{ width: 22, height: 22 }}
+    <WeatherIcon
+      code={weatherData.current.weatherCode}
+      isDay={weatherData.current.isDay}
+      iconStyle={weatherSettings.iconStyle ?? "animated"}
+      size={22}
     />
   ) : (
     <WbSunnyIcon />

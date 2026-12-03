@@ -43,6 +43,14 @@ Each border in `public/assets/notes/` has an `-anim` twin: the same drawing with
 
 Totoro, Soot sprites and Kodama are drawn without a frame line, so the paper's edge frames the note. When the paper is too faint to show that edge (`notePaperShowsEdge` in `utils/widgetSurfacePresentation.ts`), `Notes.tsx` adds `.paper-faint` and their `-framed` files take over. Blur alone doesn't count as an edge, because it vanishes over smooth wallpaper. Chihiro's note (`cardborder.svg`) always has its frame.
 
+## Weather icons play once too
+
+The same 60 Hz rule covers the SMIL icons in `public/assets/weather/`. Each one is its drawing from `still/` plus up to 6 seconds of motion that ends exactly on that drawing. `repeatCount="indefinite"` is not the only endless loop: `begin="0s; x1.end+1s"` restarts itself forever, and upstream Meteocons use both. Make any icon you add finite.
+
+- Rain, drizzle and snow loop a counted number of times, then each drop falls once more and stops where the still file has it. Without that last fall, the icon rests as a bare cloud.
+- SMIL has no reduced-motion rule, so `WeatherIcon.tsx` swaps to the still file with a `<picture>` source. Render icons through that component, not a bare `<img>`.
+- Cached icons stay at rest, so `WeatherIcon` adds `?play=N` when Animated icons is switched back on.
+
 ## EditWidget uses the context, not custom events
 
 `EditWidget` calls `updateWidgetSettings(storageKey, patch)`. Canvas-only widgets read context directly; dock-capable widgets use the surface-aware `useWidgetSettings` hook. React handles the re-render. The old `window.dispatchEvent("timeSettingsChange", ...)` pattern is gone - don't reintroduce it.

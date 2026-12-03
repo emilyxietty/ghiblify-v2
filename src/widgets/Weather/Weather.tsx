@@ -13,47 +13,19 @@ import { useWeather, WeatherDaily } from "../../hooks/useWeather";
 import { useWidgetSettings } from "../../hooks/useWidgetSettings";
 import { useT } from "../../i18n/i18n";
 import { isManualPlace } from "../../utils/geocoding";
+import WeatherIcon from "./WeatherIcon";
 import "./Weather.css";
 // Lazy - the picker is a dialog most sessions never open.
 const WeatherLocationModal = lazy(
   () => import("../../components/dialogs/WeatherLocationModal/WeatherLocationModal"),
 );
 
-// Map a WMO weather code → a Meteocons SVG filename (without extension).
-// Meteocons by Bas Milius (https://bas.dev/work/meteocons) - MIT licensed.
-// Helpers `codeToIconName` and `iconUrl` live in `./weatherIcons.ts`
-// (separate file so LeftSidebar's live weather chip can use them
-// without dragging the whole Weather widget body into the main
-// bundle). Import them locally where needed.
-import { codeToIconName, iconUrl } from "./weatherIcons";
 import {
   HIGHLIGHT_TEXT_DARK,
   hexToRgbChannels,
   isHighlightTextColor,
   resolveForeground,
 } from "../../utils/textHighlight";
-
-interface WeatherIconProps {
-  code: number;
-  isDay: boolean;
-  style: "animated" | "still";
-  className?: string;
-}
-
-const WeatherIcon: React.FC<WeatherIconProps> = ({
-  code,
-  isDay,
-  style,
-  className,
-}) => (
-  <img
-    src={iconUrl(codeToIconName(code, isDay), style)}
-    alt=""
-    aria-hidden="true"
-    draggable={false}
-    className={className}
-  />
-);
 
 /** The daily forecast's `time` is a bare "YYYY-MM-DD", which `new Date()`
  *  reads as UTC midnight - anywhere west of Greenwich that lands on the
@@ -193,7 +165,7 @@ const Weather: React.FC = () => {
             <WeatherIcon
               code={row.code}
               isDay
-              style={iconStyle}
+              iconStyle={iconStyle}
               className="weather-strip-icon"
             />
           )}
@@ -244,7 +216,7 @@ const Weather: React.FC = () => {
             <WeatherIcon
               code={d.weatherCode}
               isDay
-              style={iconStyle}
+              iconStyle={iconStyle}
               className="weather-day-icon"
             />
             <span className="weather-day-temp weather-day-low">
@@ -294,7 +266,7 @@ const Weather: React.FC = () => {
         <WeatherIcon
           code={data.current.weatherCode}
           isDay={data.current.isDay}
-          style={iconStyle}
+          iconStyle={iconStyle}
           className="weather-icon"
         />
       ) : (

@@ -1,13 +1,13 @@
 import { assetUrl } from "../../utils/assetUrl";
 
-// Shared weather-icon helpers. Lives in its own module so consumers
-// (LeftSidebar's live weather chip) don't pull the entire Weather
-// widget into the main bundle just to resolve a glyph name.
+// Shared weather-icon helpers. They and WeatherIcon live outside
+// Weather.tsx so LeftSidebar's live weather chip doesn't pull the entire
+// Weather widget into the main bundle just to draw a glyph.
 
-// SVGs are the animated "fill" variant from the upstream
-// `production/fill/svg/` directory; they self-animate via embedded
-// SMIL when rendered as <img>. Day/night picks the matching glyph
-// for codes 0-3; cloudier codes use the same icon either way.
+// Map a WMO weather code → a Meteocons SVG filename (without extension).
+// Meteocons by Bas Milius (https://bas.dev/work/meteocons) - MIT licensed.
+// Day/night picks the matching glyph for codes 0-3; cloudier codes use
+// the same icon either way.
 export const codeToIconName = (code: number, isDay: boolean): string => {
   if (code === 0) return isDay ? "clear-day" : "clear-night";
   if (code === 1) return isDay ? "partly-cloudy-day" : "partly-cloudy-night";
@@ -27,7 +27,10 @@ export const codeToIconName = (code: number, isDay: boolean): string => {
 // bundle also runs from a subdirectory in the embedded web demo, where
 // a leading slash points at the host site's root instead of ours.
 // Animated SVGs sit at the top level; their static counterparts are
-// mirrored in the `still/` subfolder.
+// mirrored in the `still/` subfolder. An animated icon is its still
+// drawing plus a few seconds of SMIL that plays once and ends on it.
+// Keep that motion finite: while an <img> holds an endless animation,
+// Chrome repaints it about 60 times a second (guide/gotchas.md).
 export const iconUrl = (
   name: string,
   style: "animated" | "still",

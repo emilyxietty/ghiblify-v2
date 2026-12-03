@@ -54,6 +54,12 @@ then prepend an entry here.
   went missing when the paper options moved to the Background row.
 - The original border is now called Chihiro's note.
 
+**Weather**
+- The animated icons play for a few seconds when a new tab opens, then
+  hold still. They used to loop for as long as the tab stayed open,
+  which kept about a fifth of a CPU core busy. With reduce motion on in
+  your system settings, they stay still.
+
 **Permissions**
 - Adds `alarms` and, on Chrome and Edge, `offscreen`, both for the
   background chime. Neither shows an install warning; the Chrome Web
