@@ -410,11 +410,16 @@
 .high-contrast .quicklinksSettings-item,
 .high-contrast .quicklinksSettings-item:hover,
 .high-contrast .quicklinksSettings-dropdown,
+.high-contrast .breathe-widget,
 .high-contrast .pomodoro-widget,
 .high-contrast .pomodoro-widget.break-mode {
     background: #000000 !important;
     border: 1.5px solid #ffffff !important;
     color: var(--frost-ink, #ffffff) !important;
+}
+
+.high-contrast .breathe-widget {
+    --light: #ffffff !important;
 }
 
 /* Force every text inside widgets to white in high contrast. The

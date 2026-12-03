@@ -95,7 +95,7 @@ src/
 └── widgets/
     ├── Widget/Widget.tsx              # universal drag/resize/edit wrapper
     ├── WidgetRenderer/                # one content renderer for canvas + dock
-    └── <Name>/                        # the 12 widgets (Notes and Todo also fill extra slots)
+    └── <Name>/                        # the 13 widgets (Notes and Todo also fill extra slots)
 ```
 
 `components/ui/` = dumb. Everything else (`dialogs/`, `editor/`, `overlays/`, `layout/`, `widgets/`) may be stateful and read context.
@@ -125,6 +125,7 @@ See `guide/widgets.md` for the full walkthrough.
 - **Auto-sized / square widgets**: `weather` has no width/height bounds and auto-sizes to content. `notes` uses `squareLock: true`; its width and height resize together so `cardborder.svg` stays flush.
 - **State flow**: visual widget settings read/write through `useAppContext()` or the surface-aware `hooks/useWidgetSettings.ts`. Custom events are reserved for imperative coordination (guide demos, dock peeks, refreshes, and same-tab duplicate instances), not ordinary settings flow.
 - **Pomodoro is deadline-based.** The `ghiblify_pomodoro` blob stores `endsAt` (epoch ms) while running, and every tab derives the remaining time from `Date.now()`. Never count ticks: browsers throttle, freeze and sleep timers. A period ends through one claim under the `ghiblify-pomodoro` Web Lock, and only the claimant chimes. The blob logic lives in `utils/pomodoroState.ts`; every write there also points the `pomodoro` alarm at `endsAt`, so the background script can claim and chime when no tab does.
+- **Breathe runs per tab.** Nothing about a session is stored; only its pattern, length and sound are settings. `breathePattern.ts` turns seconds into a phase, and the wave, the art, the label and the countdown all read from it.
 - **No barrel files** (`index.ts` re-exports). Import concrete files directly.
 - **Runtime JSON** is loaded via `chrome.runtime.getURL(...)`, not imported. Keep those files in `public/` so Vite copies them into `dist/`. Resources only need `web_accessible_resources` when a non-extension page must fetch them.
 

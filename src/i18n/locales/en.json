@@ -155,7 +155,8 @@
       "notes2": "Sticky note 2",
       "notes3": "Sticky note 3",
       "notes4": "Sticky note 4",
-      "todo2": "Todo list 2"
+      "todo2": "Todo list 2",
+      "breathe": "Breathing"
     },
     "tooltip": {
       "show": "Show {{name}} widget",
@@ -378,6 +379,43 @@
     "focusAriaExit": "Exit focus mode",
     "focusTooltipEnter": "Focus",
     "focusTooltipExit": "Exit focus"
+  },
+  "breathe": {
+    "ready": "Press play to begin",
+    "paused": "Paused",
+    "done": "Nicely done",
+    "mode": {
+      "flow": "Flow",
+      "calm": "Calm",
+      "reset": "Reset"
+    },
+    "phase": {
+      "in": "Breathe in",
+      "out": "Breathe out",
+      "hold": "Hold"
+    },
+    "sound": {
+      "forest": "Forest sounds",
+      "cicada": "Cicadas",
+      "none": "No sound"
+    },
+    "modeAria": "Breathing pattern",
+    "soundAria": "Background sound",
+    "lengthAria": "Session length",
+    "minutes": "{{count}} min",
+    "play": "Start breathing",
+    "pause": "Pause",
+    "info": "How it works",
+    "infoClose": "Close instructions",
+    "help": {
+      "posture": "Sit comfortably and let your shoulders drop.",
+      "flow": "Flow: 5 seconds in, 5 seconds out. A steady rhythm for a short break.",
+      "calm": "Calm: 4 seconds in, 6 seconds out. The longer breath out helps you wind down.",
+      "reset": "Reset: 5 seconds in, 5 seconds out, three times. Then hold for 5 seconds before the next breath in.",
+      "follow": "Breathe softly through your nose, in as the wave rises and out as it falls.",
+      "followReset": "Breathe softly through your nose: in as the fans go up, out as they come down. Hold while the arms are folded.",
+      "ease": "Keep it easy. If you feel dizzy or short of breath, stop and breathe normally."
+    }
   },
   "bookmarks": {
     "ariaLabel": "Bookmarks",

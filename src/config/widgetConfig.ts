@@ -600,6 +600,30 @@ export interface NotesSettings {
   textColor?: "auto" | "light" | "dark";
 }
 
+export const BREATHE_MODES = ["flow", "calm", "reset"] as const;
+export type BreatheMode = (typeof BREATHE_MODES)[number];
+export const isBreatheMode = (v: unknown): v is BreatheMode =>
+  typeof v === "string" && (BREATHE_MODES as readonly string[]).includes(v);
+
+export const BREATHE_MINUTES = [3, 6] as const;
+export type BreatheMinutes = (typeof BREATHE_MINUTES)[number];
+
+/** Background sounds, synthesised in `utils/breatheSynth.ts`. */
+export const BREATHE_SOUNDS = ["forest", "cicada", "none"] as const;
+export type BreatheSound = (typeof BREATHE_SOUNDS)[number];
+
+export interface BreatheSettings {
+  width: number;
+  height: number;
+  mode: BreatheMode;
+  minutes: BreatheMinutes;
+  sound: BreatheSound;
+  opacity: number;
+  surfaceColor?: string | null;
+  textColor?: "auto" | "light" | "dark";
+  blur: number;
+}
+
 export interface WidgetSettingsMap {
   time: TimeSettings;
   date: DateSettings;
@@ -619,6 +643,7 @@ export interface WidgetSettingsMap {
   notes4: NotesSettings;
   rightSidebar: RightSidebarSettings;
   googleApps: GoogleAppsSettings;
+  breathe: BreatheSettings;
 }
 
 export type WidgetKey = keyof WidgetSettingsMap;
@@ -645,6 +670,7 @@ export const WIDGET_KEYS: readonly WidgetKey[] = [
   // index here, and the stored blob only keeps orders that differ from
   // that default - shifting the keys after it could reshuffle a dock.
   "todo2",
+  "breathe",
 ];
 
 /** The sticky-note slots. One widget key per note: the app keys every
@@ -681,6 +707,7 @@ export const CANVAS_WIDGET_KEYS = [
   "avatar",
   "searchbar",
   "pomodoro",
+  "breathe",
   "weather",
   "googleApps",
   "notes",
@@ -700,6 +727,7 @@ export const LEFT_SIDEBAR_WIDGET_KEYS = [
   "quicklinks",
   "searchbar",
   "pomodoro",
+  "breathe",
   "weather",
   "notes",
   "googleApps",
@@ -1137,6 +1165,24 @@ export const WIDGET_CONFIGS: WidgetConfigsType = {
     settings: { opacity: 0, blur: 10 },
     // todoFrosted = the shared surface-chips row (theme / colours /
     // glass), the same control todo and quicklinks use.
+    customControls: { todoFrosted: true },
+  },
+  breathe: {
+    name: "Breathing",
+    // Bottom-left corner, clear of every widget that shows by default.
+    position: { x: 13, y: 58 },
+    settings: {
+      width: 460,
+      height: 390,
+      mode: "flow",
+      minutes: 3,
+      sound: "none",
+      opacity: 90,
+      surfaceColor: null,
+      blur: 0,
+    },
+    width: { min: 360, max: 900, step: 20 },
+    height: { min: 320, max: 760, step: 20 },
     customControls: { todoFrosted: true },
   },
   rightSidebar: {

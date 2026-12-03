@@ -151,7 +151,8 @@
       "notes2": "便签 2",
       "notes3": "便签 3",
       "notes4": "便签 4",
-      "todo2": "待办列表 2"
+      "todo2": "待办列表 2",
+      "breathe": "呼吸"
     },
     "tooltip": {
       "show": "显示 {{name}} 小组件",
@@ -371,6 +372,43 @@
     "focusAriaExit": "退出专注模式",
     "focusTooltipEnter": "专注",
     "focusTooltipExit": "退出专注"
+  },
+  "breathe": {
+    "ready": "点击播放开始",
+    "paused": "已暂停",
+    "done": "做得很好",
+    "mode": {
+      "flow": "流动",
+      "calm": "平静",
+      "reset": "重置"
+    },
+    "phase": {
+      "in": "吸气",
+      "out": "呼气",
+      "hold": "屏息"
+    },
+    "sound": {
+      "forest": "森林声音",
+      "cicada": "蝉鸣",
+      "none": "无声音"
+    },
+    "modeAria": "呼吸节奏",
+    "soundAria": "背景声音",
+    "lengthAria": "练习时长",
+    "minutes": "{{count}} 分钟",
+    "play": "开始呼吸",
+    "pause": "暂停",
+    "info": "使用方法",
+    "infoClose": "关闭说明",
+    "help": {
+      "posture": "舒适地坐好，放松肩膀。",
+      "flow": "流动：吸气 5 秒，呼气 5 秒。节奏平稳，适合短暂休息。",
+      "calm": "平静：吸气 4 秒，呼气 6 秒。较长的呼气有助于放松。",
+      "reset": "重置：吸气 5 秒、呼气 5 秒，重复三次。然后屏息 5 秒，再吸下一口气。",
+      "follow": "用鼻子轻柔地呼吸：波浪上升时吸气，下降时呼气。",
+      "followReset": "用鼻子轻柔地呼吸：扇子举起时吸气，放下时呼气，双臂交叉时屏息。",
+      "ease": "不要勉强。如果感到头晕或气短，请停下来，恢复正常呼吸。"
+    }
   },
   "bookmarks": {
     "ariaLabel": "书签",

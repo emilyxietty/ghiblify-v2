@@ -145,7 +145,8 @@
       "notes2": "Bilhete 2",
       "notes3": "Bilhete 3",
       "notes4": "Bilhete 4",
-      "todo2": "Lista de tarefas 2"
+      "todo2": "Lista de tarefas 2",
+      "breathe": "Respiração"
     },
     "tooltip": {
       "show": "Mostrar widget {{name}}",
@@ -364,6 +365,43 @@
     "focusAriaExit": "Sair do modo concentração",
     "focusTooltipEnter": "Concentração",
     "focusTooltipExit": "Sair"
+  },
+  "breathe": {
+    "ready": "Toque em iniciar para começar",
+    "paused": "Em pausa",
+    "done": "Muito bem",
+    "mode": {
+      "flow": "Fluir",
+      "calm": "Calma",
+      "reset": "Recomeço"
+    },
+    "phase": {
+      "in": "Inspire",
+      "out": "Expire",
+      "hold": "Segure"
+    },
+    "sound": {
+      "forest": "Sons da floresta",
+      "cicada": "Cigarras",
+      "none": "Sem som"
+    },
+    "modeAria": "Ritmo da respiração",
+    "soundAria": "Som de fundo",
+    "lengthAria": "Duração da sessão",
+    "minutes": "{{count}} min",
+    "play": "Iniciar",
+    "pause": "Pausar",
+    "info": "Como funciona",
+    "infoClose": "Fechar instruções",
+    "help": {
+      "posture": "Sente-se confortavelmente e relaxe os ombros.",
+      "flow": "Fluir: 5 segundos para inspirar, 5 para expirar. Um ritmo constante para uma pausa curta.",
+      "calm": "Calma: 4 segundos para inspirar, 6 para expirar. A expiração mais longa ajuda a relaxar.",
+      "reset": "Recomeço: 5 segundos para inspirar e 5 para expirar, três vezes. Depois, fique 5 segundos sem respirar antes de inspirar de novo.",
+      "follow": "Respire suavemente pelo nariz: inspire quando a onda sobe e expire quando ela desce.",
+      "followReset": "Respire suavemente pelo nariz: inspire quando os leques sobem e expire quando descem. Com os braços cruzados, prenda a respiração.",
+      "ease": "Sem forçar. Se sentir tontura ou falta de ar, pare e respire normalmente."
+    }
   },
   "bookmarks": {
     "ariaLabel": "Favoritos",

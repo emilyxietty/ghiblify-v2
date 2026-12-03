@@ -1,0 +1,354 @@
+/* ===========================================================================
+   Breathe - a paper charm riding a wave, up to breathe in, down to
+   breathe out
+   =========================================================================== */
+
+.breathe-widget {
+    container-type: size;
+    position: relative;
+    box-sizing: border-box;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    /* --widget-opacity comes from the Background row, via the shell. */
+    background-color: color-mix(
+        in srgb,
+        var(--breathe-card, var(--purple-dark))
+            calc(var(--widget-opacity, 1) * 100%),
+        transparent
+    );
+    color: var(--light);
+    --breathe-line: color-mix(in srgb, var(--light) 16%, transparent);
+    --breathe-fill: color-mix(in srgb, var(--light) 9%, transparent);
+    --breathe-active: color-mix(in srgb, var(--light) 24%, transparent);
+}
+
+/* Frost's --purple-dark is a pale lavender under white ink. */
+.theme-frost .breathe-widget:not(.custom-card) {
+    --breathe-card: rgb(var(--frost-rgb, 10, 14, 20));
+}
+
+/* A pale tint can still carry white ink there, so darken it. */
+.theme-frost.palette-dark .breathe-widget:not(.custom-card) {
+    --breathe-card: color-mix(
+        in srgb,
+        rgb(var(--frost-rgb, 10, 14, 20)) 35%,
+        rgb(10, 14, 20)
+    );
+}
+
+/* These palettes pair dark ink with a mid purple; lift the card so the
+   cue and the wave read. */
+:is(.theme-butter, .theme-mint, .theme-spring, .theme-peony)
+    .breathe-widget:not(.custom-card) {
+    --breathe-card: color-mix(in srgb, var(--purple-dark) 45%, var(--cream));
+}
+
+/* Sized in em from here down, so the card scales as one piece with the
+   resize handle. */
+.breathe-inner {
+    box-sizing: border-box;
+    height: 100%;
+    padding: max(1.1em, calc(var(--radius-xl) * 0.5));
+    display: flex;
+    flex-direction: column;
+    gap: 0.6em;
+    font-size: clamp(8px, 4.1cqmin, 24px);
+    /* Here rather than on the card: the shell aligns the card's own text
+       to the side of the screen it sits on. */
+    text-align: center;
+}
+
+.breathe-widget button {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.breathe-widget button:focus-visible {
+    outline: 2px solid var(--focus-ring, rgba(233, 179, 48, 0.9));
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Pattern, length and instructions
+   --------------------------------------------------------------------------- */
+
+.breathe-header {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.breathe-modes,
+.breathe-lengths {
+    display: inline-flex;
+    justify-content: center;
+}
+
+.breathe-modes {
+    padding: 0.2em;
+    border-radius: var(--radius-pill);
+    background: var(--breathe-fill);
+}
+
+.breathe-lengths {
+    gap: 0.7em;
+}
+
+.breathe-widget .breathe-modes button,
+.breathe-widget .breathe-lengths button {
+    border-radius: var(--radius-pill);
+    font-weight: 600;
+    opacity: 0.65;
+}
+
+.breathe-widget .breathe-modes button {
+    padding: 0.35em 1.1em;
+}
+
+.breathe-widget .breathe-lengths button {
+    min-width: 5.4em;
+    padding: 0.4em 0.9em;
+    background: var(--breathe-fill);
+    font-variant-numeric: tabular-nums;
+}
+
+.breathe-widget .breathe-modes button:hover,
+.breathe-widget .breathe-lengths button:hover {
+    opacity: 1;
+}
+
+.breathe-widget .breathe-modes button[aria-pressed="true"],
+.breathe-widget .breathe-lengths button[aria-pressed="true"] {
+    background: var(--breathe-active);
+    opacity: 1;
+}
+
+.breathe-widget .breathe-info-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 1.5em;
+    opacity: 0.7;
+}
+
+.breathe-widget .breathe-info-btn:hover {
+    opacity: 1;
+}
+
+.breathe-info {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    text-align: start;
+    /* The shell sets nowrap. */
+    white-space: normal;
+    font-size: max(1em, 11px);
+    line-height: 1.5;
+}
+
+.breathe-info p {
+    margin: 0 0 0.7em;
+}
+
+/* ---------------------------------------------------------------------------
+   The scene
+   --------------------------------------------------------------------------- */
+
+.breathe-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+
+.breathe-sounds {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+.breathe-widget .breathe-tile {
+    flex: none;
+    width: 2.7em;
+    height: 2.7em;
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius-lg);
+    background: var(--breathe-fill);
+}
+
+.breathe-widget .breathe-tile:hover {
+    background: var(--breathe-line);
+}
+
+.breathe-widget .breathe-tile[aria-pressed="true"] {
+    background: var(--breathe-active);
+}
+
+.breathe-tile svg {
+    width: 1.8em;
+    height: 1.8em;
+}
+
+.breathe-scene {
+    position: relative;
+    flex: 1;
+    align-self: stretch;
+    min-width: 0;
+}
+
+/* The band the wave fills: its top is a full breath, its bottom an empty
+   one. */
+.breathe-track {
+    position: absolute;
+    inset: 42% 0 10%;
+}
+
+/* The stretch of wave on screen, fading out at either end. The padding
+   gives the line's own thickness room at the crest and the trough. */
+.breathe-horizon {
+    position: absolute;
+    inset: -0.3em 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 18%,
+        #000 82%,
+        transparent
+    );
+    mask-image: linear-gradient(
+        90deg,
+        transparent,
+        #000 18%,
+        #000 82%,
+        transparent
+    );
+}
+
+.breathe-wave {
+    position: absolute;
+    top: 0.3em;
+    left: 0;
+    height: calc(100% - 0.6em);
+    overflow: visible;
+}
+
+.breathe-wave path {
+    fill: none;
+    stroke-width: 0.22em;
+    stroke-linecap: round;
+}
+
+/* Part ink, so the line stands out on pale cards as well as dark ones. */
+.breathe-stop-in {
+    stop-color: color-mix(in srgb, #f2c46f 48%, var(--light));
+}
+
+.breathe-stop-out {
+    stop-color: color-mix(in srgb, #a78fe6 46%, var(--light));
+}
+
+.breathe-stop-hold {
+    stop-color: color-mix(in srgb, #86c2a0 46%, var(--light));
+}
+
+.breathe-rider {
+    position: absolute;
+    inset: 0;
+}
+
+.breathe-tilt {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 5.6em;
+    height: 5.6em;
+    margin: -4.4em 0 0 -2.8em;
+    transform-origin: 50% 60%;
+}
+
+.breathe-charm {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.breathe-radish {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+}
+
+.breathe-arm-left {
+    transform-origin: 59px 78px;
+}
+
+.breathe-arm-right {
+    transform-origin: 101px 78px;
+}
+
+.breathe-radish-body {
+    transform-origin: 80px 135px;
+}
+
+.breathe-radish-arms,
+.breathe-radish-folded {
+    transition: opacity 350ms ease;
+}
+
+.breathe-radish-folded,
+.breathe-radish.is-holding .breathe-radish-arms {
+    opacity: 0;
+}
+
+.breathe-radish.is-holding .breathe-radish-folded {
+    opacity: 1;
+}
+
+/* Easing back to the start of the breath on pause; while running, the
+   transforms are set every frame. */
+.breathe-widget:not(.is-running) :is(
+        .breathe-rider,
+        .breathe-tilt,
+        .breathe-arm-left,
+        .breathe-arm-right,
+        .breathe-radish-body
+    ) {
+    transition: transform 600ms ease;
+}
+
+.breathe-label {
+    min-height: 1.4em;
+    font-size: 1.15em;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The slow rise and fall is the exercise itself; drop everything that
+   moves around it. */
+@media (prefers-reduced-motion: reduce) {
+    .breathe-wave {
+        display: none;
+    }
+
+    .breathe-tilt {
+        transform: none !important;
+    }
+
+    .breathe-widget * {
+        transition: none !important;
+    }
+}

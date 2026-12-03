@@ -1,6 +1,7 @@
 import React from "react";
 import type { CanvasWidgetKey } from "../../config/widgetConfig";
 import { Avatar } from "../Avatar/Avatar";
+import { Breathe } from "../Breathe/Breathe";
 import { DateDisplay } from "../Date/Date";
 import { GoogleApps } from "../GoogleApps/GoogleApps";
 import { Greeting } from "../Greeting/Greeting";
@@ -50,6 +51,8 @@ export const WidgetRenderer: React.FC<WidgetRendererProps> = ({
       return <SearchBar />;
     case "pomodoro":
       return <Pomodoro />;
+    case "breathe":
+      return <Breathe />;
     case "weather":
       return <Weather />;
     case "notes":

@@ -38,6 +38,15 @@ then prepend an entry here.
 - Two radish spirits join the avatar picker: the sumo radish and the
   dancing radish spirit from the film.
 
+**Breathing**
+- A new widget for a short breathing break. A paper charm rides a wave:
+  up to breathe in, down to breathe out. Flow is 5 seconds each way,
+  Calm is 4 in and 6 out, and Reset adds a 5-second hold after every
+  third breath, led by the radish spirit and its fans.
+- Sessions last 3 or 6 minutes, with forest sounds, cicadas or silence
+  behind them. The (i) button explains each pattern. Off by default;
+  switch it on in the left sidebar.
+
 **Sticky notes**
 - Three new hand-drawn borders: Totoro (acorns, oak leaves and Totoro
   with a leaf on his head), Soot sprites with konpeito, and Kodama

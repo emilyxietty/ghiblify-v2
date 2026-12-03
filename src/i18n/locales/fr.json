@@ -142,7 +142,8 @@
       "notes2": "Note 2",
       "notes3": "Note 3",
       "notes4": "Note 4",
-      "todo2": "Liste de tâches 2"
+      "todo2": "Liste de tâches 2",
+      "breathe": "Respiration"
     },
     "tooltip": {
       "show": "Afficher le widget {{name}}",
@@ -361,6 +362,43 @@
     "focusAriaExit": "Quitter le mode concentration",
     "focusTooltipEnter": "Concentration",
     "focusTooltipExit": "Quitter"
+  },
+  "breathe": {
+    "ready": "Appuyez sur lecture pour commencer",
+    "paused": "En pause",
+    "done": "Bravo",
+    "mode": {
+      "flow": "Fluide",
+      "calm": "Calme",
+      "reset": "Répit"
+    },
+    "phase": {
+      "in": "Inspirez",
+      "out": "Expirez",
+      "hold": "Retenez"
+    },
+    "sound": {
+      "forest": "Sons de la forêt",
+      "cicada": "Cigales",
+      "none": "Aucun son"
+    },
+    "modeAria": "Rythme de respiration",
+    "soundAria": "Son d’ambiance",
+    "lengthAria": "Durée de la séance",
+    "minutes": "{{count}} min",
+    "play": "Commencer",
+    "pause": "Mettre en pause",
+    "info": "Comment ça marche",
+    "infoClose": "Fermer les instructions",
+    "help": {
+      "posture": "Installez-vous confortablement et relâchez les épaules.",
+      "flow": "Fluide : 5 secondes pour inspirer, 5 pour expirer. Un rythme régulier pour une courte pause.",
+      "calm": "Calme : 4 secondes pour inspirer, 6 pour expirer. L’expiration plus longue aide à se détendre.",
+      "reset": "Répit : 5 secondes pour inspirer, 5 pour expirer, trois fois. Puis retenez votre souffle 5 secondes avant d’inspirer à nouveau.",
+      "follow": "Respirez doucement par le nez : inspirez quand la vague monte, expirez quand elle descend.",
+      "followReset": "Respirez doucement par le nez : inspirez quand les éventails montent, expirez quand ils descendent. Bras croisés, retenez votre souffle.",
+      "ease": "Sans forcer. En cas de vertige ou d’essoufflement, arrêtez et respirez normalement."
+    }
   },
   "bookmarks": {
     "ariaLabel": "Marque-pages",
