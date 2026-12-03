@@ -3,6 +3,7 @@ import { useWidgetSettings } from "../../hooks/useWidgetSettings";
 import { isNoteBorderStyle, type NoteKey } from "../../config/widgetConfig";
 import { useT } from "../../i18n/i18n";
 import { useScaledPx } from "../../utils/viewportScale";
+import { notePaperShowsEdge } from "../../utils/widgetSurfacePresentation";
 import {
   HIGHLIGHT_TEXT_DARK,
   HIGHLIGHT_TEXT_LIGHT,
@@ -50,6 +51,12 @@ export const Notes: React.FC<{ storageKey?: NoteKey }> = ({
           ? HIGHLIGHT_TEXT_LIGHT
           : null;
 
+  // Legacy "no paper" - only while nothing newer has painted a tint
+  // over it.
+  const noPaper =
+    settings.paperNone === true && typeof settings.surfaceColor !== "string";
+  const paperFaint = !notePaperShowsEdge(settings);
+
   return (
     <div
       className={`notes-widget widget-header${
@@ -59,14 +66,9 @@ export const Notes: React.FC<{ storageKey?: NoteKey }> = ({
               settings.borderStyle !== "classic"
             ? ` border-${settings.borderStyle}`
             : ""
-      }${
-        // Legacy "no paper" - only while nothing newer has painted a
-        // tint over it.
-        settings.paperNone === true &&
-        typeof settings.surfaceColor !== "string"
-          ? " no-paper"
-          : ""
-      }${settings.paperFrost === true ? " notes-frost" : ""}`}
+      }${noPaper ? " no-paper" : ""}${paperFaint ? " paper-faint" : ""}${
+        settings.paperFrost === true ? " notes-frost" : ""
+      }`}
       style={{
         width: scaledWidth,
         height: scaledHeight,

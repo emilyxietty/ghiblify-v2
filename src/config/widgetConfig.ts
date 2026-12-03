@@ -534,7 +534,9 @@ export interface GoogleAppsSettings {
   textColor?: "auto" | "light" | "dark";
 }
 /** The painted border art a sticky note can carry, each a square SVG in
- *  public/assets/notes/. No border at all is `showBorder: false`. */
+ *  public/assets/notes/. No border at all is `showBorder: false`. The
+ *  files below are the still versions; Notes.css also picks their -anim
+ *  and -framed twins. */
 export const NOTE_BORDER_STYLES = [
   "classic",
   "totoro",

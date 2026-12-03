@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import {
   resolveSurfaceFrost,
   typeInMsPerChar,
+  type NotesSettings,
   type WidgetKey, isNoteKey, isTodoKey } from "../config/widgetConfig";
 import {
   isHighlightTextColor,
@@ -27,6 +28,30 @@ interface WidgetSurfacePresentation {
 
 const fraction = (value: unknown): number =>
   Math.max(0, Math.min(1, Number(value) / 100));
+
+/** Whether a sticky note's paper still shows its own edge over the
+ *  wallpaper: a solid enough tint, or a glass blur with at least the
+ *  frosted tint on it - blur alone vanishes over smooth wallpaper. The
+ *  frameless note borders lean on that edge (.paper-faint in Notes.css).
+ *  Mirrors the paint: plain paper's tint is its opacity and its blur the
+ *  Blur slider at 20px; frosted paper is an 8% tint blurred by its
+ *  opacity at 8px (Notes.css, Widget.css). */
+export const notePaperShowsEdge = (
+  settings: Pick<
+    NotesSettings,
+    "paperFrost" | "paperNone" | "surfaceColor" | "opacity" | "blur"
+  >,
+): boolean => {
+  const frost = settings.paperFrost === true;
+  const noPaper =
+    settings.paperNone === true && typeof settings.surfaceColor !== "string";
+  const opacity =
+    settings.opacity === undefined ? 1 : fraction(settings.opacity);
+  const blur = settings.blur === undefined ? 0 : fraction(settings.blur);
+  const tint = frost ? 0.08 : noPaper ? 0 : opacity;
+  const blurPx = frost ? opacity * 8 : blur * 20;
+  return tint >= 0.2 || (tint >= 0.08 && blurPx >= 3);
+};
 
 export const getWidgetSurfacePresentation = ({
   storageKey,

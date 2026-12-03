@@ -32,6 +32,17 @@ If you add another time-sensitive widget (e.g. world clocks), derive it from the
 
 Write the blob only through `writePomodoro` in `utils/pomodoroState.ts`. It also moves the background alarm; a direct `localStorage.setItem` leaves the alarm ringing for a deadline that no longer exists (harmless, the claim finds nothing due) or missing for one that does (no chime with no tab open). Chrome can hold an alarm back by up to its minimum polling interval (30 seconds for a packed build, counted from its last alarm check, not from when the alarm was set), so with no tab open a period can occasionally ring a little late; unpacked builds poll far more often, so test timing-sensitive cases from a store package.
 
+## Sticky-note borders animate once, never loop
+
+Each border in `public/assets/notes/` has an `-anim` twin: the same drawing with CSS `@keyframes` inside the SVG, which `Notes.css` uses only under `prefers-reduced-motion: no-preference`. Keep every animation in those files finite. While an SVG image holds even one infinite animation, Chrome keeps its 60 Hz SVG timer running and repaints the whole note every frame: about 20% of a CPU core per visible note. A finished animation costs nothing.
+
+- The twins' own reduced-motion `@media` rule is only a backup. DevTools' emulation never reaches inside an image, and Chrome reads the real setting into an image once, when it loads. That is why the swap to the still file happens in `Notes.css`.
+- Animate transforms only on wrapper `<g>`s. A CSS transform replaces an element's `transform` attribute, so animating an element that has one moves it.
+- At rest, a twin must look identical to its still file. Reduced motion and the edit panel's thumbnails show the still files.
+- A twin plays the first time it loads in a page, including from the Border dropdown's hover preview. Switching back to that border later in the same tab shows it at rest, because the image is cached. A new tab or a reload plays it again.
+
+Totoro, Soot sprites and Kodama are drawn without a frame line, so the paper's edge frames the note. When the paper is too faint to show that edge (`notePaperShowsEdge` in `utils/widgetSurfacePresentation.ts`), `Notes.tsx` adds `.paper-faint` and their `-framed` files take over. Blur alone doesn't count as an edge, because it vanishes over smooth wallpaper. Chihiro's note (`cardborder.svg`) always has its frame.
+
 ## EditWidget uses the context, not custom events
 
 `EditWidget` calls `updateWidgetSettings(storageKey, patch)`. Canvas-only widgets read context directly; dock-capable widgets use the surface-aware `useWidgetSettings` hook. React handles the re-render. The old `window.dispatchEvent("timeSettingsChange", ...)` pattern is gone - don't reintroduce it.

@@ -42,7 +42,14 @@ then prepend an entry here.
 - Three new hand-drawn borders: Totoro (acorns, oak leaves and Totoro
   with a leaf on his head), Soot sprites with konpeito, and Kodama
   peeking from the corners. Each note picks its own from the Border
-  dropdown in its edit panel, alongside its own paper colour.
+  dropdown in its edit panel, alongside its own paper colour. They
+  have no frame line, so the paper's own edge frames the note; turn
+  the paper down until it's nearly clear and the frame comes back.
+- The borders come alive for a few seconds when a new tab opens, then
+  hold still: Chihiro blinks and tilts her head, Totoro blinks and the
+  leaf on his head sways, a soot sprite hops, and the kodama turn to
+  each other. With reduce motion on in your system settings, they stay
+  still.
 - The border can be turned off again: None is in the same dropdown. It
   went missing when the paper options moved to the Background row.
 - The original border is now called Chihiro's note.

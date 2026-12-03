@@ -73,17 +73,69 @@
     pointer-events: none;
 }
 
-/* The other border styles - same square art box, same clearance. */
+/* The other border styles - same square art box, same clearance. They
+   are drawn without a frame line: the paper's own edge frames them.
+   Once the paper is too faint to show that edge (.paper-faint, set in
+   Notes.tsx) they take the framed drawing, so the corner art doesn't
+   float loose on the wallpaper. */
 .notes-widget.border-totoro::before {
     background-image: url("/assets/notes/border-totoro.svg");
+}
+
+.notes-widget.border-totoro.paper-faint::before {
+    background-image: url("/assets/notes/border-totoro-framed.svg");
 }
 
 .notes-widget.border-soot::before {
     background-image: url("/assets/notes/border-soot.svg");
 }
 
+.notes-widget.border-soot.paper-faint::before {
+    background-image: url("/assets/notes/border-soot-framed.svg");
+}
+
 .notes-widget.border-kodama::before {
     background-image: url("/assets/notes/border-kodama.svg");
+}
+
+.notes-widget.border-kodama.paper-faint::before {
+    background-image: url("/assets/notes/border-kodama-framed.svg");
+}
+
+/* Each border has an -anim twin that plays a few seconds of motion once
+   as the page loads, then rests. Keep their animations finite: while an
+   SVG image holds an infinite one, Chrome repaints the whole note about
+   60 times a second. Reduced motion keeps the still files above - the
+   twins' own reduced-motion rule can't be relied on, as Chrome reads
+   the setting into an image only once, when it loads. */
+@media (prefers-reduced-motion: no-preference) {
+    .notes-widget::before {
+        background-image: url("/assets/notes/cardborder-anim.svg");
+    }
+
+    .notes-widget.border-totoro::before {
+        background-image: url("/assets/notes/border-totoro-anim.svg");
+    }
+
+    .notes-widget.border-totoro.paper-faint::before {
+        background-image: url("/assets/notes/border-totoro-framed-anim.svg");
+    }
+
+    .notes-widget.border-soot::before {
+        background-image: url("/assets/notes/border-soot-anim.svg");
+    }
+
+    .notes-widget.border-soot.paper-faint::before {
+        background-image: url("/assets/notes/border-soot-framed-anim.svg");
+    }
+
+    .notes-widget.border-kodama::before {
+        background-image: url("/assets/notes/border-kodama-anim.svg");
+    }
+
+    .notes-widget.border-kodama.paper-faint::before {
+        background-image: url("/assets/notes/border-kodama-framed-anim.svg");
+    }
 }
 
 /* Border-off variant - drop the cardborder.svg layer and tighten
