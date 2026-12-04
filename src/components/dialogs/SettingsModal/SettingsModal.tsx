@@ -65,6 +65,7 @@ const STORAGE_GROUPS: Array<{ id: string; keys: string[] }> = [
     id: "background",
     keys: [
       "ghiblify_background",
+      "ghiblify_background_today",
       "ghiblify_favorites",
       "ghiblify_blacklist",
       "background_selection",
@@ -319,6 +320,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     updateAppearance,
     backgroundParallax,
     setBackgroundParallax,
+    backgroundDaily,
+    setBackgroundDaily,
     updateBackgroundFilters,
     resetAllWidgets,
     resetRightSidebar,
@@ -570,6 +573,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <h3 className="settings-section-title">
               {t("settings.backgroundTitle")}
             </h3>
+            <SegmentedRow
+              label={t("background.rotation.label")}
+              description={t("background.rotation.sub")}
+              options={["tab", "day"].map((value) => ({
+                value,
+                label: t(`background.rotation.${value}`),
+              }))}
+              value={backgroundDaily ? "day" : "tab"}
+              onChange={(v) => setBackgroundDaily(v === "day")}
+            />
             <ToggleRow
               label={t("sidebar.filters.parallax")}
               description={t("settings.parallaxSub")}

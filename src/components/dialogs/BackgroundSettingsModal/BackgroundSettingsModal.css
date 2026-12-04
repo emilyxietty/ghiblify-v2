@@ -101,6 +101,19 @@
     margin-left: 8px;
 }
 
+/* How often the wallpaper changes. */
+.bg-rotation {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--light-muted);
+}
+
+.bg-rotation span {
+    margin-right: 4px;
+}
+
 /* Library-wide selected tally, beside the film count. Separated by a
    dot rather than a second block so the header stays one line of
    context rather than two competing labels. */
@@ -599,6 +612,14 @@
     background: color-mix(in srgb, var(--accent-warm, #d9a441) 92%, transparent);
     color: #221a08;
     pointer-events: none;
+}
+
+.bg-badge-new {
+    left: auto;
+    right: 5px;
+    background: #8fd0a8;
+    color: #0d2a1a;
+    text-transform: uppercase;
 }
 
 /* ---------------------------------------------------------------------------

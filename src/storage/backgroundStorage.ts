@@ -56,6 +56,9 @@ interface BackgroundBlob {
    *  position to create a soft parallax / depth effect. Default
    *  false (static, identical to legacy behavior). */
   parallax?: boolean;
+  /** When true, one background lasts the whole day instead of a new one
+   *  for every tab. Default false. */
+  daily?: boolean;
   /** Legacy. One switch for every moving image in the library, back
    *  when they could not be picked individually. `false` is folded into
    *  `imageSelection` (as "none of the animated ones") and deleted. */
@@ -554,4 +557,34 @@ export const writeParallax = (on: boolean) => {
   if (on) next.parallax = true;
   else delete next.parallax;
   writeBlob(next);
+};
+
+// One background a day (boolean)
+export const readDaily = (): boolean => readBlob().daily === true;
+export const writeDaily = (on: boolean) => {
+  const next = readBlob();
+  if (on) next.daily = true;
+  else delete next.daily;
+  writeBlob(next);
+};
+
+// Today's background while that is on. Only this browser needs it, so it
+// stays out of the synced blob.
+const TODAY_KEY = "ghiblify_background_today";
+const today = (): string => new Date().toDateString();
+
+export const readTodaysPick = (): string | null => {
+  try {
+    const pick = JSON.parse(localStorage.getItem(TODAY_KEY) ?? "null");
+    return pick?.day === today() ? pick.link : null;
+  } catch {
+    return null;
+  }
+};
+export const writeTodaysPick = (link: string): void => {
+  try {
+    localStorage.setItem(TODAY_KEY, JSON.stringify({ day: today(), link }));
+  } catch {
+    /* ignore - the next tab just picks again */
+  }
 };

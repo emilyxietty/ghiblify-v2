@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
 import {
   migrateToImageSelection,
+  readDaily,
   readFavorites,
   readImageSelection,
+  readTodaysPick,
   writeImageSelection,
+  writeTodaysPick,
 } from "../storage/backgroundStorage";
 import { useOnline } from "./useOnline";
 
@@ -21,6 +24,13 @@ const OFFLINE_FALLBACKS: Array<{ path: string; film: string }> = [
   { path: "assets/backgrounds/ponyo005.jpg", film: "ponyo" },
 ];
 
+const pickFallback = () =>
+  OFFLINE_FALLBACKS[
+    (readDaily()
+      ? new Date().getDate()
+      : Math.floor(Math.random() * OFFLINE_FALLBACKS.length)) %
+      OFFLINE_FALLBACKS.length
+  ];
 
 interface BackgroundSource {
   title: string;
@@ -129,17 +139,14 @@ export const useBackground = () => {
     // from the local metadata file (which IS shipped with the
     // extension and works offline).
     if (!online) {
-      const pick =
-        OFFLINE_FALLBACKS[
-          Math.floor(Math.random() * OFFLINE_FALLBACKS.length)
-        ];
+      const pick = pickFallback();
       setCurrentBackground(chrome.runtime.getURL(pick.path));
       setFilmTitle(pick.film);
       setLoading(false);
       return;
     }
 
-    const loadBackground = async () => {
+    const loadBackground = async (repick = false, save = true) => {
       try {
         const [bgResponse, metadataResponse] = await Promise.all([
           fetch(chrome.runtime.getURL("background.json")),
@@ -237,8 +244,7 @@ export const useBackground = () => {
               // it belongs to no film's selection, so showing it
               // contradicts nothing, and a black "no background found"
               // screen read as a crash.
-              const pick =
-                OFFLINE_FALLBACKS[Math.floor(Math.random() * OFFLINE_FALLBACKS.length)];
+              const pick = pickFallback();
               setCurrentBackground(chrome.runtime.getURL(pick.path));
               setFilmTitle(metadataData[pick.film]?.title || "");
             }
@@ -275,18 +281,21 @@ export const useBackground = () => {
         // would make the verify-fail → re-run cycle loop forever on an
         // all-dead pool. Empty means "fall back to a bundled asset".
         const pool = allLinks.filter((c) => !deadUrls.has(c.link));
+        // One background a day: today's pick stays while it is still in
+        // the rotation, and Refresh replaces it.
+        const daily = readDaily();
+        const kept = daily && !repick ? readTodaysPick() : null;
         const selected: { link: string; sourceTitle: string } | null =
-          pool.length > 0 ? pickCandidate(pool) : null;
+          pool.find((c) => c.link === kept) ??
+          (pool.length > 0 ? pickCandidate(pool) : null);
         if (!selected) {
-          const pick =
-            OFFLINE_FALLBACKS[
-              Math.floor(Math.random() * OFFLINE_FALLBACKS.length)
-            ];
+          const pick = pickFallback();
           setCurrentBackground(chrome.runtime.getURL(pick.path));
           setFilmTitle(pick.film);
           setLoading(false);
           return;
         }
+        if (daily && save) writeTodaysPick(selected.link);
         void preloadImage(selected.link).then((ok) => {
           if (ok) return;
           deadUrls.add(selected.link);
@@ -294,7 +303,9 @@ export const useBackground = () => {
           // pick, and if everything is dead the empty-pool branch
           // above lands on a bundled fallback. background.json is a
           // local extension file, so the re-run is effectively free.
-          loadBackground();
+          // Today's picture failing to load may only be a connection hiccup, so
+          // its stand-in is not saved over it.
+          loadBackground(false, save && selected.link !== kept);
         });
 
         // If the selected link equals the current background (rare), append
@@ -339,7 +350,7 @@ export const useBackground = () => {
     // intentionally NOT a trigger: favoriting is a passive bookmark and
     // shouldn't shuffle the displayed photo. New favorites become
     // eligible for the next natural rotation.
-    const reload = () => loadBackground();
+    const reload = () => loadBackground(true);
     // Deselecting from outside the picker (the sidebar's "remove this
     // photo") sends the URL and lets this hook do the write - it is the
     // one place that is always mounted and has the library, so it is

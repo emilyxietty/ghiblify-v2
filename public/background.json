@@ -3,6 +3,43 @@
     "link": "https://www.ghibli.jp/gallery/chihiro015.jpg",
     "source": "spirited away"
   },
+  "added": {
+    "2026-11-30": [
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/no-face-bridge.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/no-face-zeniba-tea.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/kamaji-boiler-room.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/train-conductor-tickets.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/radish-spirit-balcony-fans.webp"
+    ],
+    "2026-12-03": [
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/bathhouse-lights.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/no-face-on-the-tracks.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/radish-spirit-lift.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/sea-train.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/spirit-food-stall.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/train-window-sea.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/calcifer-valley.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/falling-stars.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/flying-castle.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/hearth.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/sunset-grass.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/bubble-afloat.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/moonlit-sea.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/breakfast-steam.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/cabin-lantern.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/cottage-garden.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/night-flight.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/rainy-window.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/bus-stop-with-totoro.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/dusk-fireflies.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/forest-butterflies.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/hillside-breeze.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/moonlit-flight.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/flooded-house.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/harbour.webp",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/sosuke-shore.webp"
+    ]
+  },
   "sources": [
     {
       "title": "soothing (beta)",
@@ -108,7 +145,13 @@
         "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/no-face-zeniba-tea.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/kamaji-boiler-room.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/train-conductor-tickets.webp",
-        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/radish-spirit-balcony-fans.webp"
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/radish-spirit-balcony-fans.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/bathhouse-lights.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/no-face-on-the-tracks.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/radish-spirit-lift.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/sea-train.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/spirit-food-stall.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/train-window-sea.webp"
       ]
     },
     {
@@ -167,6 +210,13 @@
         "https://www.ghibli.jp/gallery/ponyo048.jpg",
         "https://www.ghibli.jp/gallery/ponyo049.jpg",
         "https://www.ghibli.jp/gallery/ponyo050.jpg"
+      ],
+      "animated": [
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/bubble-afloat.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/moonlit-sea.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/flooded-house.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/harbour.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/sosuke-shore.webp"
       ]
     },
     {
@@ -304,7 +354,12 @@
         "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/tumblr_3ea44baaecbbab0642b39e311c0861dd_c0e14b79_1280.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/PWb8N.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/howls-bedroom.webp",
-        "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/calcifer.webp"
+        "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/calcifer.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/calcifer-valley.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/falling-stars.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/flying-castle.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/hearth.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/howls-moving-castle/sunset-grass.webp"
       ]
     },
     {
@@ -372,7 +427,12 @@
         "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/tumblr_60cb2ba4ecdb78eb19461b3faee08e07_be28affb_540.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/bus-stop-rain.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/jizo-shrine-rain.webp",
-        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/totoro-leaf-rain.webp"
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/totoro-leaf-rain.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/bus-stop-with-totoro.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/dusk-fireflies.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/forest-butterflies.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/hillside-breeze.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/moonlit-flight.webp"
       ]
     },
     {
@@ -538,7 +598,12 @@
         "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/tumblr_e33e84a551b4060dff04a85b79814e54_43ce6842_500.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/animesher.com_grunge-movie-gif-1351335.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/jiji-mug-shelf.webp",
-        "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/jiji-lily-kittens.webp"
+        "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/jiji-lily-kittens.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/breakfast-steam.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/cabin-lantern.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/cottage-garden.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/night-flight.webp",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/kikis-delivery-service/rainy-window.webp"
       ]
     },
     {

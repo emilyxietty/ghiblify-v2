@@ -20,8 +20,11 @@ import {
 } from "../config/widgetConfig";
 import {
   readFilters,
+  readDaily,
   readParallax,
   writeFilters,
+  writeDaily,
+  writeTodaysPick,
   writeParallax,
 } from "../storage/backgroundStorage";
 import {
@@ -392,6 +395,9 @@ interface AppContextType {
    *  of the background prefs. */
   backgroundParallax: boolean;
   setBackgroundParallax: (on: boolean) => void;
+  /** One background for the whole day instead of one per tab. */
+  backgroundDaily: boolean;
+  setBackgroundDaily: (on: boolean) => void;
   /** URL of the photo currently painted by `<Background>`. Set by
    *  `AppContent` whenever `useBackground` resolves a new image, so
    *  any consumer (e.g. the sidebar trash button) can act on it. */
@@ -1066,6 +1072,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
     () => readFilters()
   );
 
+  const [backgroundDaily, setBackgroundDailyState] = useState(readDaily);
   const [backgroundParallax, setBackgroundParallaxState] = useState<boolean>(
     () => readParallax()
   );
@@ -1215,6 +1222,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
       setIsDragging(false);
       return !prev;
     });
+  };
+
+  const setBackgroundDaily = (on: boolean) => {
+    setBackgroundDailyState(on);
+    writeDaily(on);
+    // Keep the picture on screen, not whichever one the latest tab chose.
+    if (on && currentBackground)
+      writeTodaysPick(currentBackground.replace(/[?&]cb=\d+$/, ""));
   };
 
   const setBackgroundParallax = (on: boolean) => {
@@ -1420,6 +1435,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
         updateBackgroundFilters,
         backgroundParallax,
         setBackgroundParallax,
+        backgroundDaily,
+        setBackgroundDaily,
         currentBackground,
         setCurrentBackground,
         appearance,

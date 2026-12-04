@@ -33,6 +33,14 @@ const filmImages = (source?: {
 } | null): string[] => [...(source?.links ?? []), ...(source?.animated ?? [])];
 
 
+// `added` in background.json files new images under the date they arrived;
+// they count as new for this long after it.
+const NEW_FOR_MS = 30 * 24 * 60 * 60 * 1000;
+const newImages = (added: Record<string, string[]> = {}): string[] =>
+  Object.entries(added)
+    .filter(([date]) => Date.now() - new Date(date).getTime() < NEW_FOR_MS)
+    .flatMap(([, urls]) => urls);
+
 // Where the blown-up preview sits: beside the tile, on whichever side
 // has room, clamped so it never runs off the top or bottom. Width is
 // capped against the viewport too, so this still behaves on a small
@@ -80,7 +88,8 @@ export const BackgroundSettingsModal: React.FC<
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
   }, [setShowBackgroundSettings]);
-  const { currentBackground } = useAppContext();
+  const { currentBackground, backgroundDaily, setBackgroundDaily } =
+    useAppContext();
   //   const [showBackgroundSettings, setShowBackgroundSettings] = useState(false);
   const [movies, setMovies] = useState<Array<{ key: string; title: string }>>(
     [],
@@ -91,6 +100,7 @@ export const BackgroundSettingsModal: React.FC<
   const [backgroundSources, setBackgroundSources] = useState<
     Array<{ title: string; links?: string[]; animated?: string[] }>
   >([]);
+  const [newSet, setNewSet] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     // Fetch movie metadata and background sources so we can mark which movies
@@ -130,6 +140,7 @@ export const BackgroundSettingsModal: React.FC<
         );
         setAvailableBackgroundTitles(titles);
         setBackgroundSources(bgData.sources || []);
+        setNewSet(new Set(newImages(bgData.added)));
       })
       .catch((err) =>
         console.log(
@@ -285,7 +296,7 @@ export const BackgroundSettingsModal: React.FC<
   // single film and had nowhere to live in the old per-film accordion.
   const [selectedKey, setSelectedKey] = useState<string>("");
   const [view, setView] = useState<
-    "film" | "favorites" | "animated"
+    "film" | "new" | "favorites" | "animated"
   >("film");
 
   const sourceFor = React.useCallback(
@@ -387,7 +398,9 @@ export const BackgroundSettingsModal: React.FC<
         ? favorites.has(url)
         : view === "animated"
           ? animatedSet.has(url)
-          : true;
+          : view === "new"
+            ? newSet.has(url)
+            : true;
     return movies
       .map((m) => {
         const all = filmImages(sourceFor(m.key));
@@ -401,7 +414,7 @@ export const BackgroundSettingsModal: React.FC<
         };
       })
       .filter((sec) => sec.images.length > 0);
-  }, [movies, sourceFor, view, favorites, animatedSet, isSelected]);
+  }, [movies, sourceFor, view, favorites, animatedSet, newSet, isSelected]);
 
   // The rail is a table of contents now: it reports which film the
   // scroller is on, and jumps to one when clicked.
@@ -480,6 +493,29 @@ export const BackgroundSettingsModal: React.FC<
                 })}
               </span>
             )}
+          </div>
+          <div
+            className="bg-rotation"
+            role="group"
+            aria-label={t("background.rotation.label")}
+          >
+            <span>{t("background.rotation.label")}</span>
+            <button
+              type="button"
+              className="bg-chip"
+              aria-pressed={!backgroundDaily}
+              onClick={() => setBackgroundDaily(false)}
+            >
+              {t("background.rotation.tab")}
+            </button>
+            <button
+              type="button"
+              className="bg-chip"
+              aria-pressed={backgroundDaily}
+              onClick={() => setBackgroundDaily(true)}
+            >
+              {t("background.rotation.day")}
+            </button>
           </div>
           <div className="modal-actions">
             <button
@@ -567,6 +603,7 @@ export const BackgroundSettingsModal: React.FC<
                 {(
                   [
                     ["film", t("background.modal.filterAll"), libraryTotals.total],
+                    ["new", t("background.modal.newTitle"), newSet.size],
                     [
                       "favorites",
                       t("background.modal.favoritesTitle"),
@@ -758,6 +795,11 @@ export const BackgroundSettingsModal: React.FC<
                               )}
                             </button>
                           </span>
+                          {newSet.has(url) && (
+                            <span className="bg-badge bg-badge-new">
+                              {t("background.modal.newTitle")}
+                            </span>
+                          )}
                           {isAnimated && (
                             <span className="bg-badge">
                               {t("background.modal.animatedBadge")}
