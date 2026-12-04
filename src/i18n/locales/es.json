@@ -588,6 +588,12 @@
       "tab": "En cada pestaña",
       "day": "Una vez al día"
     },
+    "show": {
+      "label": "Mostrar",
+      "sub": "«Solo animados» deja fuera las imágenes fijas, incluso las favoritas.",
+      "all": "Todo",
+      "animated": "Solo animados"
+    },
     "loadingError": "No se encontró fondo. Revisa la consola para ver errores."
   },
   "modal": {

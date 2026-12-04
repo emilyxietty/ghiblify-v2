@@ -322,6 +322,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setBackgroundParallax,
     backgroundDaily,
     setBackgroundDaily,
+    backgroundAnimatedOnly,
+    setBackgroundAnimatedOnly,
     updateBackgroundFilters,
     resetAllWidgets,
     resetRightSidebar,
@@ -582,6 +584,16 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               }))}
               value={backgroundDaily ? "day" : "tab"}
               onChange={(v) => setBackgroundDaily(v === "day")}
+            />
+            <SegmentedRow
+              label={t("background.show.label")}
+              description={t("background.show.sub")}
+              options={["all", "animated"].map((value) => ({
+                value,
+                label: t(`background.show.${value}`),
+              }))}
+              value={backgroundAnimatedOnly ? "animated" : "all"}
+              onChange={(v) => setBackgroundAnimatedOnly(v === "animated")}
             />
             <ToggleRow
               label={t("sidebar.filters.parallax")}

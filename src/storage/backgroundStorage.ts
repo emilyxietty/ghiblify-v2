@@ -59,6 +59,8 @@ interface BackgroundBlob {
   /** When true, one background lasts the whole day instead of a new one
    *  for every tab. Default false. */
   daily?: boolean;
+  /** When true, only moving images rotate. Default false. */
+  animatedOnly?: boolean;
   /** Legacy. One switch for every moving image in the library, back
    *  when they could not be picked individually. `false` is folded into
    *  `imageSelection` (as "none of the animated ones") and deleted. */
@@ -568,7 +570,17 @@ export const writeDaily = (on: boolean) => {
   writeBlob(next);
 };
 
-// Today's background while that is on. Only this browser needs it, so it
+// Only moving backgrounds (boolean)
+export const readAnimatedOnly = (): boolean =>
+  readBlob().animatedOnly === true;
+export const writeAnimatedOnly = (on: boolean) => {
+  const next = readBlob();
+  if (on) next.animatedOnly = true;
+  else delete next.animatedOnly;
+  writeBlob(next);
+};
+
+// Today's background while one a day is on. Only this browser needs it, so it
 // stays out of the synced blob.
 const TODAY_KEY = "ghiblify_background_today";
 const today = (): string => new Date().toDateString();

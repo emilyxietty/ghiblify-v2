@@ -88,8 +88,13 @@ export const BackgroundSettingsModal: React.FC<
     document.addEventListener("mousedown", handleClick);
     return () => document.removeEventListener("mousedown", handleClick);
   }, [setShowBackgroundSettings]);
-  const { currentBackground, backgroundDaily, setBackgroundDaily } =
-    useAppContext();
+  const {
+    currentBackground,
+    backgroundDaily,
+    setBackgroundDaily,
+    backgroundAnimatedOnly,
+    setBackgroundAnimatedOnly,
+  } = useAppContext();
   //   const [showBackgroundSettings, setShowBackgroundSettings] = useState(false);
   const [movies, setMovies] = useState<Array<{ key: string; title: string }>>(
     [],
@@ -297,7 +302,7 @@ export const BackgroundSettingsModal: React.FC<
   const [selectedKey, setSelectedKey] = useState<string>("");
   const [view, setView] = useState<
     "film" | "new" | "favorites" | "animated"
-  >("film");
+  >(backgroundAnimatedOnly ? "animated" : "film");
 
   const sourceFor = React.useCallback(
     (movieKey: string) => {
@@ -494,29 +499,6 @@ export const BackgroundSettingsModal: React.FC<
               </span>
             )}
           </div>
-          <div
-            className="bg-rotation"
-            role="group"
-            aria-label={t("background.rotation.label")}
-          >
-            <span>{t("background.rotation.label")}</span>
-            <button
-              type="button"
-              className="bg-chip"
-              aria-pressed={!backgroundDaily}
-              onClick={() => setBackgroundDaily(false)}
-            >
-              {t("background.rotation.tab")}
-            </button>
-            <button
-              type="button"
-              className="bg-chip"
-              aria-pressed={backgroundDaily}
-              onClick={() => setBackgroundDaily(true)}
-            >
-              {t("background.rotation.day")}
-            </button>
-          </div>
           <div className="modal-actions">
             <button
               className="modal-close"
@@ -525,6 +507,60 @@ export const BackgroundSettingsModal: React.FC<
             >
               ×
             </button>
+          </div>
+          <div className="bg-options">
+            <div
+              className="bg-option"
+              role="group"
+              aria-label={t("background.rotation.label")}
+            >
+              <span>{t("background.rotation.label")}</span>
+              <button
+                type="button"
+                className="bg-chip"
+                aria-pressed={!backgroundDaily}
+                onClick={() => setBackgroundDaily(false)}
+              >
+                {t("background.rotation.tab")}
+              </button>
+              <button
+                type="button"
+                className="bg-chip"
+                aria-pressed={backgroundDaily}
+                onClick={() => setBackgroundDaily(true)}
+              >
+                {t("background.rotation.day")}
+              </button>
+            </div>
+            <div
+              className="bg-option"
+              role="group"
+              aria-label={t("background.show.label")}
+            >
+              <span>{t("background.show.label")}</span>
+              <button
+                type="button"
+                className="bg-chip"
+                aria-pressed={!backgroundAnimatedOnly}
+                onClick={() => {
+                  setBackgroundAnimatedOnly(false);
+                  setView("film");
+                }}
+              >
+                {t("background.show.all")}
+              </button>
+              <button
+                type="button"
+                className="bg-chip"
+                aria-pressed={backgroundAnimatedOnly}
+                onClick={() => {
+                  setBackgroundAnimatedOnly(true);
+                  setView("animated");
+                }}
+              >
+                {t("background.show.animated")}
+              </button>
+            </div>
           </div>
         </div>
 

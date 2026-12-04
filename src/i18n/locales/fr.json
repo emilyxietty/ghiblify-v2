@@ -585,6 +585,12 @@
       "tab": "À chaque onglet",
       "day": "Une fois par jour"
     },
+    "show": {
+      "label": "Afficher",
+      "sub": "Animés seulement : aucune image fixe, même en favori.",
+      "all": "Tout",
+      "animated": "Animés seulement"
+    },
     "loadingError": "Aucun arrière-plan trouvé. Vérifiez la console pour les erreurs."
   },
   "modal": {

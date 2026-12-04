@@ -601,6 +601,12 @@
       "tab": "Every new tab",
       "day": "Once a day"
     },
+    "show": {
+      "label": "Show",
+      "sub": "“Animated only” leaves out still pictures, even favorites.",
+      "all": "Everything",
+      "animated": "Animated only"
+    },
     "loadingError": "No background found. Check console for errors."
   },
   "modal": {

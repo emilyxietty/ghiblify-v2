@@ -19,10 +19,12 @@ import {
   WIDGET_KEYS,
 } from "../config/widgetConfig";
 import {
+  readAnimatedOnly,
   readFilters,
   readDaily,
   readParallax,
   writeFilters,
+  writeAnimatedOnly,
   writeDaily,
   writeTodaysPick,
   writeParallax,
@@ -45,6 +47,7 @@ import {
   HIGHLIGHT_TEXT_DARK,
 } from "../utils/textHighlight";
 import { setProportionalScaling } from "../utils/viewportScale";
+import { isAnimatedBackground } from "../hooks/useBackground";
 
 const STORAGE_KEY = "ghiblify_widgets";
 const SCHEMA_VERSION_KEY = "ghiblify_widgets_schema_version";
@@ -398,6 +401,9 @@ interface AppContextType {
   /** One background for the whole day instead of one per tab. */
   backgroundDaily: boolean;
   setBackgroundDaily: (on: boolean) => void;
+  /** Only moving backgrounds in the rotation. */
+  backgroundAnimatedOnly: boolean;
+  setBackgroundAnimatedOnly: (on: boolean) => void;
   /** URL of the photo currently painted by `<Background>`. Set by
    *  `AppContent` whenever `useBackground` resolves a new image, so
    *  any consumer (e.g. the sidebar trash button) can act on it. */
@@ -1073,6 +1079,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
   );
 
   const [backgroundDaily, setBackgroundDailyState] = useState(readDaily);
+  const [backgroundAnimatedOnly, setBackgroundAnimatedOnlyState] =
+    useState(readAnimatedOnly);
   const [backgroundParallax, setBackgroundParallaxState] = useState<boolean>(
     () => readParallax()
   );
@@ -1230,6 +1238,14 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
     // Keep the picture on screen, not whichever one the latest tab chose.
     if (on && currentBackground)
       writeTodaysPick(currentBackground.replace(/[?&]cb=\d+$/, ""));
+  };
+
+  const setBackgroundAnimatedOnly = (on: boolean) => {
+    setBackgroundAnimatedOnlyState(on);
+    writeAnimatedOnly(on);
+    const shown = currentBackground.replace(/[?&]cb=\d+$/, "");
+    if (on && !isAnimatedBackground(shown))
+      window.dispatchEvent(new CustomEvent("ghiblify:background:refresh"));
   };
 
   const setBackgroundParallax = (on: boolean) => {
@@ -1437,6 +1453,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
         setBackgroundParallax,
         backgroundDaily,
         setBackgroundDaily,
+        backgroundAnimatedOnly,
+        setBackgroundAnimatedOnly,
         currentBackground,
         setCurrentBackground,
         appearance,

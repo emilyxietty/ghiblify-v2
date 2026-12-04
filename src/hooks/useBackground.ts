@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import {
   migrateToImageSelection,
+  readAnimatedOnly,
   readDaily,
   readFavorites,
   readImageSelection,
@@ -85,6 +86,9 @@ const sourceOf = (url: string): BackgroundSource | null =>
     (s) => s.links.includes(url) || (s.animated ?? []).includes(url),
   ) ?? null;
 
+export const isAnimatedBackground = (url: string): boolean =>
+  loadedSources.some((s) => s.animated?.includes(url));
+
 /** The images of `source` that rotate: its whole list unless the user
  *  has curated that film, in which case exactly what they kept. */
 const selectedImages = (
@@ -146,6 +150,8 @@ export const useBackground = () => {
       return;
     }
 
+    // The last pick. `currentBackground` is frozen at its first value in here.
+    let last = currentBackground;
     const loadBackground = async (repick = false, save = true) => {
       try {
         const [bgResponse, metadataResponse] = await Promise.all([
@@ -253,6 +259,17 @@ export const useBackground = () => {
           return;
         }
 
+        // Moving images only, favorites included. Someone who left every
+        // moving image out of the rotation still gets moving ones.
+        let candidates = allLinks;
+        if (readAnimatedOnly()) {
+          const moving = validSources.flatMap((s) =>
+            (s.animated ?? []).map((link) => ({ link, sourceTitle: s.title })),
+          );
+          const chosen = moving.filter((c) => seen.has(c.link));
+          candidates = chosen.length ? chosen : moving;
+        }
+
         // Pick a random link from valid candidates. Prefer a different link
         // than the current background to ensure users see an immediate change.
         const pickCandidate = (
@@ -262,7 +279,7 @@ export const useBackground = () => {
           // try up to 5 times to pick a different link
           for (let i = 0; i < 5; i++) {
             const candidate = pool[Math.floor(Math.random() * pool.length)];
-            if (candidate.link !== currentBackground) return candidate;
+            if (candidate.link !== last) return candidate;
           }
           // fallback to any link
           return pool[Math.floor(Math.random() * pool.length)];
@@ -280,7 +297,7 @@ export const useBackground = () => {
         // NO reset-to-allLinks when the filtered pool empties - that
         // would make the verify-fail → re-run cycle loop forever on an
         // all-dead pool. Empty means "fall back to a bundled asset".
-        const pool = allLinks.filter((c) => !deadUrls.has(c.link));
+        const pool = candidates.filter((c) => !deadUrls.has(c.link));
         // One background a day: today's pick stays while it is still in
         // the rotation, and Refresh replaces it.
         const daily = readDaily();
@@ -295,6 +312,7 @@ export const useBackground = () => {
           setLoading(false);
           return;
         }
+        last = selected.link;
         if (daily && save) writeTodaysPick(selected.link);
         void preloadImage(selected.link).then((ok) => {
           if (ok) return;
@@ -359,7 +377,7 @@ export const useBackground = () => {
     const onDeselect = (e: Event) => {
       const url = (e as CustomEvent<string>)?.detail;
       if (url) deselectBackground(url);
-      loadBackground();
+      loadBackground(url === readTodaysPick());
     };
     window.addEventListener(
       "ghiblify:background:deselect",

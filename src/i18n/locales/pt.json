@@ -587,6 +587,12 @@
       "tab": "A cada nova aba",
       "day": "Uma vez por dia"
     },
+    "show": {
+      "label": "Mostrar",
+      "sub": "“Só animados” deixa de fora as imagens estáticas, até as favoritas.",
+      "all": "Tudo",
+      "animated": "Só animados"
+    },
     "loadingError": "Nenhum plano de fundo encontrado. Veja erros no console."
   },
   "modal": {

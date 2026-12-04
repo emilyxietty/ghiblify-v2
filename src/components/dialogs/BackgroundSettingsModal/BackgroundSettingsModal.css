@@ -67,6 +67,7 @@
 
 .background-modal .modal-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
@@ -101,8 +102,15 @@
     margin-left: 8px;
 }
 
-/* How often the wallpaper changes. */
-.bg-rotation {
+/* Which wallpapers show and how often they change, under the title. */
+.bg-options {
+    flex-basis: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+}
+
+.bg-option {
     display: flex;
     align-items: center;
     gap: 6px;
@@ -110,7 +118,7 @@
     color: var(--light-muted);
 }
 
-.bg-rotation span {
+.bg-option span {
     margin-right: 4px;
 }
 
