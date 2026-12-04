@@ -71,12 +71,13 @@ export const AVATAR_OPTIONS: AvatarOption[] = [
     creator: "@reginaawang",
     source: "https://giphy.com/reginaawang",
   },
-  {
-    value: "radish-dancing",
-    label: "Dancing radish spirit",
-    src: assetUrl("/assets/avatars/radish-dancing.webp"),
-    source: "https://giphy.com/stickers/spirited-away-hLPZbjV0KyHQI",
-  },
+  // Out of the picker for now.
+  // {
+  //   value: "radish-dancing",
+  //   label: "Dancing radish spirit",
+  //   src: assetUrl("/assets/avatars/radish-dancing.webp"),
+  //   source: "https://giphy.com/stickers/spirited-away-hLPZbjV0KyHQI",
+  // },
   {
     value: "chibi",
     label: "Chibi",

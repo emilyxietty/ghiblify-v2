@@ -1,6 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { assetUrl } from "../../utils/assetUrl";
-import { Button } from "../../components/ui/Button/Button";
 import { useAppContext } from "../../contexts/AppContext";
 import { isPomodoroImageKey } from "../../config/widgetConfig";
 import {
@@ -469,7 +468,7 @@ const Pomodoro: React.FC = () => {
     <div
       className={`pomodoro-widget widget-header${
         isBreak ? " break-mode" : ""
-      }${
+      }${isRunning ? " is-running" : ""}${
         // A user-picked card colour applies to BOTH modes - the
         // break-mode surface recolor rules skip .custom-card, so the
         // card keeps the chosen colour (and its light text) during
@@ -614,49 +613,34 @@ const Pomodoro: React.FC = () => {
         )}
       </div>
       <div className="controls">
-        {isRunning ? (
-          <Button
-            onClick={pauseTimer}
-            disabled={!isRunning}
-            variant="transparent"
-            className="pomodoro-control-btn"
-            aria-label={t("pomodoro.pauseAria")}
-          >
-            <PauseCircleIcon />
-            <span>{t("pomodoro.pause")}</span>
-          </Button>
-        ) : (
-          <Button
-            onClick={startTimer}
-            disabled={isRunning}
-            variant="transparent"
-            className="pomodoro-control-btn"
-            aria-label={t("pomodoro.playAria")}
-          >
-            <PlayCircleFilledWhiteIcon />
-            <span>{t("pomodoro.play")}</span>
-          </Button>
-        )}
-        <Button
+        <button
+          type="button"
+          className="pomodoro-control-btn pomodoro-play"
+          onClick={isRunning ? pauseTimer : startTimer}
+          aria-label={isRunning ? t("pomodoro.pauseAria") : t("pomodoro.playAria")}
+        >
+          {isRunning ? <PauseCircleIcon /> : <PlayCircleFilledWhiteIcon />}
+        </button>
+        <button
+          type="button"
+          className="pomodoro-control-btn pomodoro-reset"
           onClick={resetTimer}
-          variant="transparent"
           disabled={isRunning}
-          className="pomodoro-control-btn pomodoro-control-btn-icon"
           aria-label={t("pomodoro.resetAria")}
           data-tooltip={t("pomodoro.reset")}
         >
           <ReplayCircleFilledIcon />
-        </Button>
-        <Button
+        </button>
+        <button
+          type="button"
+          className="pomodoro-control-btn"
           onClick={() => setFocusMode((f) => !f)}
-          variant="transparent"
-          className="pomodoro-control-btn pomodoro-control-btn-icon pomodoro-focus-btn"
           aria-label={focusMode ? t("pomodoro.focusAriaExit") : t("pomodoro.focusAriaEnter")}
           aria-pressed={focusMode}
           data-tooltip={focusMode ? t("pomodoro.focusTooltipExit") : t("pomodoro.focusTooltipEnter")}
         >
           {focusMode ? <CloseIcon /> : <CenterFocusStrongIcon />}
-        </Button>
+        </button>
       </div>
       <div className="pomodoro-progress-bar-container">
         <div

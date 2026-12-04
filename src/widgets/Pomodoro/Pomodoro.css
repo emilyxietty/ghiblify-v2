@@ -69,6 +69,13 @@
     container-type: inline-size;
 }
 
+/* The shell aligns a widget to the side of the screen it sits on; a card
+   stays centred. */
+.widget .widget-content > .pomodoro-widget {
+    align-items: center;
+    text-align: center;
+}
+
 /* Break mode = cute warm-yellow card so it reads as "ok, take a
    breather" rather than the urgent red of focus mode. Hardcoded
    bright yellow (no var(--yellow)) so the contrast against the dark
@@ -149,6 +156,16 @@
     margin-bottom: 4px;
 }
 
+/* Out of sight while the timer runs, so only the time is left. */
+.pomodoro-widget .pomodoro-switch-header {
+    transition: opacity 500ms ease, visibility 500ms;
+}
+
+.pomodoro-widget.is-running .pomodoro-switch-header {
+    opacity: 0;
+    visibility: hidden;
+}
+
 .pomodoro-switch-header h2 {
     font-size: clamp(9px, 4.2cqw, 12.5px);
     margin: 0;
@@ -205,18 +222,7 @@
    makes available. The endpoints are the old small and large values,
    so both ends of the drag look like the presets they replaced and
    everything between is interpolated rather than snapped.
-
-   Only one thing stays discrete: below ~240px the control row cannot
-   fit its text labels, so a container query drops them to icons. That
-   was a real design decision in the old small/medium presets, not
-   just a smaller number.
    --------------------------------------------------------------------------- */
-
-@container (max-width: 240px) {
-    .pomodoro-control-btn span:not([class]) {
-        display: none;
-    }
-}
 
 /* ---------------------------------------------------------------------------
    Time display
@@ -294,62 +300,47 @@
 .controls {
     display: flex;
     justify-content: center;
-    gap: clamp(4px, 3.2cqw, 10px);
+    align-items: center;
+    gap: clamp(8px, 6cqw, 20px);
     margin-top: auto;
 }
 
+/* Bare icons, like the Calm widget's: the play icon is already a disc. */
 .pomodoro-control-btn {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 6px !important;
-    padding: clamp(4px, 2.6cqw, 8px) clamp(6px, 5.2cqw, 16px) !important;
-    min-width: clamp(28px, 10cqw, 36px);
-    min-height: clamp(28px, 10cqw, 36px);
-    justify-content: center;
-    border-radius: var(--radius-pill) !important;
-    background: color-mix(in srgb, var(--light) 14%, transparent) !important;
-    color: var(--light) !important;
-    border: 1px solid color-mix(in srgb, var(--light) 22%, transparent) !important;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--light);
+    font-size: clamp(18px, 11cqw, 30px);
+    line-height: 1;
     cursor: pointer;
-    font-size: 12.5px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    transition: background 160ms ease, transform 140ms ease,
-        box-shadow 160ms ease, border-color 160ms ease;
+    transition: transform 140ms ease, opacity 140ms ease;
 }
 
-.pomodoro-control-btn svg {
-    font-size: clamp(14px, 6cqw, 18px);
-    color: var(--light);
+.pomodoro-control-btn.pomodoro-play {
+    font-size: clamp(32px, 21cqw, 58px);
+}
+
+/* Reset sits left of Play, but after it for a keyboard. */
+.pomodoro-reset {
+    order: -1;
 }
 
 .pomodoro-control-btn:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--light) 26%, transparent) !important;
-    border-color: color-mix(in srgb, var(--light) 45%, transparent) !important;
-    transform: translateY(-1px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
-}
-
-.pomodoro-control-btn:active:not(:disabled) {
-    transform: translateY(0) scale(0.97);
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    transform: scale(1.06);
 }
 
 .pomodoro-control-btn:focus-visible {
     outline: 2px solid var(--focus-ring, rgba(233, 179, 48, 0.9));
     outline-offset: 2px;
+    border-radius: var(--radius-pill);
 }
 
 .pomodoro-control-btn:disabled {
     opacity: 0.4;
     cursor: not-allowed;
-}
-
-/* Icon-only variant - square-ish padding for buttons without label text. */
-.pomodoro-control-btn-icon {
-    padding: 8px 10px !important;
-    gap: 0 !important;
 }
 
 /* ---------------------------------------------------------------------------
@@ -393,7 +384,9 @@
    Triggered from the Focus button on the Pomodoro widget. Body class
    `pomodoro-focus` hides every other widget and the sidebars, places a
    subtle scrim over the photo background, and enlarges + centers the
-   Pomodoro card.
+   Pomodoro card. The Calm widget has the same mode under `breathe-focus`
+   and shares the scrim, callout and layering rules; its own are in
+   Breathe.css.
    =========================================================================== */
 
 /* Blur, no tint. This used to be a flat rgba(0,0,0,0.4) wash, which
@@ -404,7 +397,7 @@
    carry the contrast that the dimming used to.
    Sits at z-index 800 in the body stacking context so it covers the
    photo (z-index 0) but stays below the lifted .background-content. */
-body.pomodoro-focus::before {
+body:is(.pomodoro-focus, .breathe-focus)::before {
     content: "";
     position: fixed;
     inset: 0;
@@ -418,7 +411,7 @@ body.pomodoro-focus::before {
 
 /* Callout banner at the top - only shown briefly on entry then fades.
    The user just needs the cue once; after that it's just clutter. */
-body.pomodoro-focus::after {
+body:is(.pomodoro-focus, .breathe-focus)::after {
     content: "Press Esc to exit focus mode";
     position: fixed;
     top: 18px;
@@ -462,7 +455,7 @@ body.pomodoro-focus::after {
    darkened (the scrim was painting over the widget content layer). Lift
    the entire content layer above the scrim in focus mode so the widget
    stays crisp and only the photo behind it gets the dim wash. */
-body.pomodoro-focus .background-content {
+body:is(.pomodoro-focus, .breathe-focus) .background-content {
     z-index: 850 !important;
 }
 
@@ -494,8 +487,7 @@ body.pomodoro-focus .widget[data-widget-key^="todo"] {
 /* Both sidebars stay accessible during focus mode. They slide in via
    their normal edge-hover behavior, but z-index is bumped above the
    scrim so they paint clearly on top of the dim wash. */
-body.pomodoro-focus .left-sidebar,
-body.pomodoro-focus .right-sidebar {
+body:is(.pomodoro-focus, .breathe-focus) :is(.left-sidebar, .right-sidebar) {
     z-index: 950 !important;
 }
 
@@ -590,8 +582,7 @@ body.pomodoro-focus .pomodoro-widget .timer-display,
 body.pomodoro-focus .pomodoro-widget .timer-mins-label,
 body.pomodoro-focus .pomodoro-widget .pomodoro-switch-header h2,
 body.pomodoro-focus .pomodoro-widget .timer-input-row input,
-body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn,
-body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn svg {
+body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn {
     color: #ffffff !important;
 }
 
@@ -651,21 +642,14 @@ body.pomodoro-focus .pomodoro-widget .pomodoro-switch-header h2.active-mode {
     background: rgba(255, 255, 255, 0.22) !important;
 }
 
-/* Control buttons - larger translucent black pills. */
+/* Control buttons - larger. */
 body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn {
-    background: rgba(0, 0, 0, 0.4) !important;
-    border: 1px solid rgba(255, 255, 255, 0.25) !important;
-    padding: 14px 28px !important;
-    font-size: 14px;
+    font-size: 40px;
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
 }
 
-body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn svg {
-    font-size: 24px;
-}
-
-body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn:hover:not(:disabled) {
-    background: rgba(0, 0, 0, 0.62) !important;
-    border-color: rgba(255, 255, 255, 0.5) !important;
+body.pomodoro-focus .pomodoro-widget .pomodoro-play {
+    font-size: 84px;
 }
 
 body.pomodoro-focus .pomodoro-widget .controls {
@@ -708,20 +692,11 @@ body.pomodoro-focus .pomodoro-widget .controls {
     margin-top: 8px;
 }
 
-body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn {
-    padding: 10px 22px !important;
-    font-size: 13.5px;
-}
-
-body.pomodoro-focus .pomodoro-widget .pomodoro-control-btn svg {
-    font-size: 22px;
-}
-
 body.pomodoro-focus .pomodoro-widget .pomodoro-progress-bar-container {
     height: 8px;
 }
 
 /* Hide the floating "Done" edit-mode button in focus, just in case. */
-body.pomodoro-focus .edit-toggle-button {
+body:is(.pomodoro-focus, .breathe-focus) .edit-toggle-button {
     display: none !important;
 }

@@ -143,7 +143,7 @@
       "notes3": "Note 3",
       "notes4": "Note 4",
       "todo2": "Liste de tâches 2",
-      "breathe": "Respiration"
+      "breathe": "Calme"
     },
     "tooltip": {
       "show": "Afficher le widget {{name}}",
@@ -353,7 +353,6 @@
   "pomodoro": {
     "modeBreak": "Pause",
     "minsLabel": "min",
-    "play": "Démarrer",
     "reset": "Réinitialiser",
     "playAria": "Démarrer le minuteur",
     "pauseAria": "Mettre en pause",
@@ -377,28 +376,20 @@
       "out": "Expirez",
       "hold": "Retenez"
     },
+    "guide": {
+      "bird": "Oiseau en papier",
+      "radish": "Esprit du radis"
+    },
     "sound": {
       "forest": "Sons de la forêt",
       "cicada": "Cigales",
       "none": "Aucun son"
     },
     "modeAria": "Rythme de respiration",
-    "soundAria": "Son d’ambiance",
     "lengthAria": "Durée de la séance",
     "minutes": "{{count}} min",
     "play": "Commencer",
-    "pause": "Mettre en pause",
-    "info": "Comment ça marche",
-    "infoClose": "Fermer les instructions",
-    "help": {
-      "posture": "Installez-vous confortablement et relâchez les épaules.",
-      "flow": "Fluide : 5 secondes pour inspirer, 5 pour expirer. Un rythme régulier pour une courte pause.",
-      "calm": "Calme : 4 secondes pour inspirer, 6 pour expirer. L’expiration plus longue aide à se détendre.",
-      "reset": "Répit : 5 secondes pour inspirer, 5 pour expirer, trois fois. Puis retenez votre souffle 5 secondes avant d’inspirer à nouveau.",
-      "follow": "Respirez doucement par le nez : inspirez quand la vague monte, expirez quand elle descend.",
-      "followReset": "Respirez doucement par le nez : inspirez quand les éventails montent, expirez quand ils descendent. Bras croisés, retenez votre souffle.",
-      "ease": "Sans forcer. En cas de vertige ou d’essoufflement, arrêtez et respirez normalement."
-    }
+    "pause": "Mettre en pause"
   },
   "bookmarks": {
     "ariaLabel": "Marque-pages",
@@ -577,6 +568,7 @@
       "deselectOneAria": "Exclure cette image de la rotation",
       "tileSelected": "Sélectionnée - cliquez pour la retirer de la rotation",
       "tileDeselected": "Non sélectionnée - cliquez pour l’ajouter à la rotation",
+      "newTitle": "Nouveau",
       "favoritesTitle": "Favoris",
       "favoritesAlwaysOn": "Les favoris sont toujours dans la rotation",
       "favoriteOne": "Favori",
@@ -586,6 +578,12 @@
       "animatedTitle": "Animés",
       "animatedSub": "{{count}} images animées, mêlées aux images fixes",
       "animatedBadge": "GIF"
+    },
+    "rotation": {
+      "label": "Nouveau fond",
+      "sub": "Une fois par jour : le même jusqu’à demain.",
+      "tab": "À chaque onglet",
+      "day": "Une fois par jour"
     },
     "loadingError": "Aucun arrière-plan trouvé. Vérifiez la console pour les erreurs."
   },

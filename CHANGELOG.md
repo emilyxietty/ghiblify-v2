@@ -30,22 +30,35 @@ then prepend an entry here.
   shows the timer as it is now.
 
 **Backgrounds**
+- Choose how often the background changes: every new tab, as before, or
+  once a day. It's in Select Backgrounds and in Settings. Refresh still
+  swaps it.
+- Cinemagraphs: film stills where one thing moves, such as the sea under
+  the Spirited Away train, rain at Totoro's bus stop, or the radish
+  spirit breathing in the lift.
+- The older moving backgrounds are redrawn much sharper, and their black
+  borders are gone.
+- New images carry a New badge in Select Backgrounds for 30 days, with a
+  filter to see just those.
 - 5 new Spirited Away animated backgrounds: No-Face on the bridge,
   No-Face at Zeniba's tea table, Kamaji's boiler room, the train
   conductor, and the radish spirit waving fans on the balcony.
 
 **Avatar**
-- Two radish spirits join the avatar picker: the sumo radish and the
-  dancing radish spirit from the film.
+- The radish spirit joins the avatar picker.
 
-**Breathing**
-- A new widget for a short breathing break. A paper charm rides a wave:
+**Calm**
+- A new widget for a short breathing break. A paper bird rides a wave:
   up to breathe in, down to breathe out. Flow is 5 seconds each way,
   Calm is 4 in and 6 out, and Reset adds a 5-second hold after every
-  third breath, led by the radish spirit and its fans.
-- Sessions last 3 or 6 minutes, with forest sounds, cicadas or silence
-  behind them. The (i) button explains each pattern. Off by default;
-  switch it on in the left sidebar.
+  third breath. Sessions last 3 or 6 minutes.
+- Right-click it to breathe along with the radish spirit instead, or to
+  add forest or cicada sounds. Off by default; switch it on in the left
+  sidebar.
+- Focus mode fills the screen with the breathing, as Pomodoro's does with
+  the timer.
+- Its tabs, and Pomodoro's, fade away while a session runs.
+- Pomodoro's buttons are plain icons now, like Calm's.
 
 **Sticky notes**
 - Three new hand-drawn borders: Totoro (acorns, oak leaves and Totoro

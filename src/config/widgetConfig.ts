@@ -608,16 +608,24 @@ export const isBreatheMode = (v: unknown): v is BreatheMode =>
 export const BREATHE_MINUTES = [3, 6] as const;
 export type BreatheMinutes = (typeof BREATHE_MINUTES)[number];
 
+/** Who moves with the breath. */
+export const BREATHE_GUIDES = ["bird", "radish"] as const;
+export type BreatheGuide = (typeof BREATHE_GUIDES)[number];
+
 /** Background sounds, synthesised in `utils/breatheSynth.ts`. */
 export const BREATHE_SOUNDS = ["forest", "cicada", "none"] as const;
 export type BreatheSound = (typeof BREATHE_SOUNDS)[number];
+export const isBreatheSound = (v: unknown): v is BreatheSound =>
+  typeof v === "string" && (BREATHE_SOUNDS as readonly string[]).includes(v);
 
 export interface BreatheSettings {
   width: number;
   height: number;
   mode: BreatheMode;
   minutes: BreatheMinutes;
+  guide: BreatheGuide;
   sound: BreatheSound;
+  soundVolume: number;
   opacity: number;
   surfaceColor?: string | null;
   textColor?: "auto" | "light" | "dark";
@@ -837,6 +845,8 @@ export interface CustomControls {
   pomodoroImage?: boolean;
   /** Card colour swatches for the pomodoro focus card. */
   pomodoroColor?: boolean;
+  /** Character and background sound for the breathing widget. */
+  breathe?: boolean;
 }
 
 /** Sticky-note paper swatches - the classic pad colours. First entry
@@ -1168,7 +1178,7 @@ export const WIDGET_CONFIGS: WidgetConfigsType = {
     customControls: { todoFrosted: true },
   },
   breathe: {
-    name: "Breathing",
+    name: "Calm",
     // Bottom-left corner, clear of every widget that shows by default.
     position: { x: 13, y: 58 },
     settings: {
@@ -1176,14 +1186,16 @@ export const WIDGET_CONFIGS: WidgetConfigsType = {
       height: 390,
       mode: "flow",
       minutes: 3,
+      guide: "bird",
       sound: "none",
-      opacity: 90,
+      soundVolume: 70,
+      opacity: 100,
       surfaceColor: null,
       blur: 0,
     },
     width: { min: 360, max: 900, step: 20 },
     height: { min: 320, max: 760, step: 20 },
-    customControls: { todoFrosted: true },
+    customControls: { todoFrosted: true, breathe: true },
   },
   rightSidebar: {
     name: "Right Sidebar",

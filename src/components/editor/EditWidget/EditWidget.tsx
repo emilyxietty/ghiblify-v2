@@ -36,6 +36,9 @@ import {
   NOTE_PAPER_PRESETS,
   isNoteBorderStyle,
   type NotesSettings,
+  BREATHE_GUIDES,
+  BREATHE_SOUNDS,
+  isBreatheSound,
   POMODORO_IMAGE_KEYS,
   isPomodoroImageKey,
   PomodoroSettings,
@@ -74,6 +77,8 @@ import {
   primePomodoroAudio,
   type PomodoroSoundKey,
 } from "../../../utils/pomodoroChime";
+import { previewBreatheSound } from "../../../utils/breatheSound";
+import { PaperBird, RadishSpirit } from "../../../widgets/Breathe/BreatheArt";
 import {
   isHighlightTextColor,
   normalizeHex,
@@ -801,6 +806,7 @@ const EditWidget: React.FC<EditWidgetProps> = ({
     controls?.pomodoroSound ||
     controls?.pomodoroImage ||
     controls?.pomodoroColor ||
+    controls?.breathe ||
     supportsSlider ||
     supportsTextShadow ||
     supportsHighlight ||
@@ -1866,6 +1872,71 @@ const EditWidget: React.FC<EditWidgetProps> = ({
             }}
           />
         </Row>
+      )}
+
+      {controls?.breathe && (
+        <>
+          <Row label={t("widgets.edit.avatarLabel")}>
+            <Dropdown
+              className="edit-panel-dropdown"
+              size="small"
+              variant="outline-light"
+              portal
+              options={BREATHE_GUIDES.map((v) => ({
+                value: v,
+                label: t(`breathe.guide.${v}`),
+                icon: v === "radish" ? <RadishSpirit /> : <PaperBird />,
+              }))}
+              value={widgetsCommitted.breathe.settings.guide}
+              onChange={(v) =>
+                updateWidgetSettings("breathe", {
+                  guide: v === "radish" ? "radish" : "bird",
+                })
+              }
+              onOptionPreview={(v) =>
+                previewWidgetSettings("breathe", {
+                  guide: v === "radish" ? "radish" : "bird",
+                })
+              }
+              onPreviewEnd={() => previewWidgetSettings("breathe", null)}
+            />
+          </Row>
+          <Row label={t("widgets.edit.pomodoroSoundLabel")}>
+            <Dropdown
+              className="edit-panel-dropdown"
+              size="small"
+              variant="outline-light"
+              portal
+              options={BREATHE_SOUNDS.map((v) => ({
+                value: v,
+                label: t(`breathe.sound.${v}`),
+              }))}
+              value={widgetsCommitted.breathe.settings.sound}
+              onChange={(v) => {
+                const next = isBreatheSound(v) ? v : "none";
+                updateWidgetSettings("breathe", { sound: next });
+                previewBreatheSound(next);
+              }}
+            />
+          </Row>
+          {widgetsCommitted.breathe.settings.sound !== "none" && (
+            <SliderRow
+              id="widget-breathe-soundVolume"
+              label={t("widgets.edit.pomodoroVolume")}
+              value={widgetsCommitted.breathe.settings.soundVolume}
+              min={0}
+              max={100}
+              step={5}
+              ariaLabel={t("widgets.edit.pomodoroVolume")}
+              onChange={(v) =>
+                updateWidgetSettings("breathe", { soundVolume: v })
+              }
+              onCommit={() =>
+                previewBreatheSound(widgetsCommitted.breathe.settings.sound)
+              }
+            />
+          )}
+        </>
       )}
 
       {controls?.pomodoroColor && (

@@ -152,7 +152,7 @@
       "notes3": "스티키 노트 3",
       "notes4": "스티키 노트 4",
       "todo2": "할 일 목록 2",
-      "breathe": "호흡"
+      "breathe": "평온"
     },
     "tooltip": {
       "show": "{{name}} 위젯 표시",
@@ -362,8 +362,6 @@
     "modeFocus": "뽀모도로",
     "modeBreak": "휴식",
     "minsLabel": "분",
-    "play": "시작",
-    "pause": "일시정지",
     "reset": "초기화",
     "playAria": "타이머 시작",
     "pauseAria": "타이머 일시정지",
@@ -387,28 +385,20 @@
       "out": "내쉬기",
       "hold": "멈추기"
     },
+    "guide": {
+      "bird": "종이 새",
+      "radish": "무 신령"
+    },
     "sound": {
       "forest": "숲 소리",
       "cicada": "매미 소리",
       "none": "소리 없음"
     },
     "modeAria": "호흡 패턴",
-    "soundAria": "배경 소리",
     "lengthAria": "세션 길이",
     "minutes": "{{count}}분",
     "play": "호흡 시작",
-    "pause": "일시정지",
-    "info": "사용 방법",
-    "infoClose": "설명 닫기",
-    "help": {
-      "posture": "편안하게 앉아 어깨에 힘을 빼세요.",
-      "flow": "플로우: 5초 들이쉬고 5초 내쉽니다. 짧은 휴식에 어울리는 일정한 리듬이에요.",
-      "calm": "차분하게: 4초 들이쉬고 6초 내쉽니다. 길게 내쉬면 긴장이 풀려요.",
-      "reset": "리셋: 5초 들이쉬고 5초 내쉬기를 세 번 합니다. 그다음 5초 동안 숨을 멈췄다가 다시 들이쉬세요.",
-      "follow": "코로 부드럽게 호흡하세요. 물결이 올라갈 때 들이쉬고 내려갈 때 내쉽니다.",
-      "followReset": "코로 부드럽게 호흡하세요. 부채가 올라가면 들이쉬고 내려가면 내쉬세요. 팔짱을 끼면 숨을 멈추세요.",
-      "ease": "무리하지 마세요. 어지럽거나 숨이 차면 멈추고 평소처럼 호흡하세요."
-    }
+    "pause": "일시정지"
   },
   "bookmarks": {
     "ariaLabel": "북마크",
@@ -586,6 +576,7 @@
       "deselectOneAria": "이 이미지를 로테이션에서 제외",
       "tileSelected": "선택됨 - 클릭하면 로테이션에서 제외",
       "tileDeselected": "선택 안 됨 - 클릭하면 로테이션에 추가",
+      "newTitle": "신규",
       "favoritesTitle": "즐겨찾기",
       "favoritesAlwaysOn": "즐겨찾기는 항상 로테이션에 포함됩니다",
       "favoriteOne": "즐겨찾기",
@@ -595,6 +586,12 @@
       "animatedTitle": "애니메이션",
       "animatedSub": "{{count}}개의 움직이는 이미지를 정지 이미지와 함께 표시합니다",
       "animatedBadge": "GIF"
+    },
+    "rotation": {
+      "label": "새 배경",
+      "sub": "하루에 한 번을 고르면 내일까지 같은 배경이 유지됩니다.",
+      "tab": "새 탭마다",
+      "day": "하루에 한 번"
     },
     "loadingError": "배경을 찾을 수 없습니다. 콘솔에서 오류를 확인하세요."
   },

@@ -147,14 +147,14 @@ export const renderCicadas = (rate: number): Stereo => {
       const shimmer = 0.72 + 0.28 * Math.sin(TAU * 47 * time + side);
       const noise = random() * 2 - 1;
       channel[i] =
-        soften(chorus(noise)) * swell * shimmer * 0.17 + air(noise) * 0.1;
+        soften(chorus(noise)) * swell * shimmer * 0.28 + air(noise) * 0.15;
     }
   });
 
   const calls: Array<[number, number, number, number]> = [
-    [1.4, 3650, 0.05, 0.28],
-    [9.2, 3480, 0.036, 0.76],
-    [16.6, 3600, 0.043, 0.34],
+    [1.4, 3650, 0.08, 0.28],
+    [9.2, 3480, 0.058, 0.76],
+    [16.6, 3600, 0.069, 0.34],
   ];
   for (const [start, pitch, gain, pan] of calls) {
     const pulses = 26;

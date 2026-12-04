@@ -146,7 +146,7 @@
       "notes3": "Nota adhesiva 3",
       "notes4": "Nota adhesiva 4",
       "todo2": "Lista de tareas 2",
-      "breathe": "Respiración"
+      "breathe": "Calma"
     },
     "tooltip": {
       "show": "Mostrar widget {{name}}",
@@ -356,8 +356,6 @@
   "pomodoro": {
     "modeBreak": "Descanso",
     "minsLabel": "min",
-    "play": "Iniciar",
-    "pause": "Pausar",
     "reset": "Reiniciar",
     "playAria": "Iniciar temporizador",
     "pauseAria": "Pausar temporizador",
@@ -381,28 +379,20 @@
       "out": "Exhala",
       "hold": "Mantén"
     },
+    "guide": {
+      "bird": "Pájaro de papel",
+      "radish": "Espíritu del rábano"
+    },
     "sound": {
       "forest": "Sonidos del bosque",
       "cicada": "Cigarras",
       "none": "Sin sonido"
     },
     "modeAria": "Patrón de respiración",
-    "soundAria": "Sonido de fondo",
     "lengthAria": "Duración de la sesión",
     "minutes": "{{count}} min",
     "play": "Iniciar",
-    "pause": "Pausar",
-    "info": "Cómo funciona",
-    "infoClose": "Cerrar instrucciones",
-    "help": {
-      "posture": "Siéntate con comodidad y relaja los hombros.",
-      "flow": "Fluir: 5 segundos al inhalar, 5 al exhalar. Un ritmo constante para una pausa corta.",
-      "calm": "Calma: 4 segundos al inhalar, 6 al exhalar. La exhalación más larga te ayuda a relajarte.",
-      "reset": "Reinicio: 5 segundos al inhalar y 5 al exhalar, tres veces. Después, quédate 5 segundos sin respirar antes de volver a inhalar.",
-      "follow": "Respira suavemente por la nariz: inhala cuando la ola sube y exhala cuando baja.",
-      "followReset": "Respira suavemente por la nariz: inhala cuando suben los abanicos y exhala cuando bajan. Con los brazos cruzados, no respires.",
-      "ease": "Sin forzar. Si te mareas o te falta el aire, para y respira con normalidad."
-    }
+    "pause": "Pausar"
   },
   "bookmarks": {
     "ariaLabel": "Marcadores",
@@ -581,6 +571,7 @@
       "deselectOneAria": "Dejar esta imagen fuera de la rotación",
       "tileSelected": "Seleccionada: clic para quitarla de la rotación",
       "tileDeselected": "Sin seleccionar: clic para añadirla a la rotación",
+      "newTitle": "Nuevo",
       "favoritesTitle": "Favoritos",
       "favoritesAlwaysOn": "Los favoritos siempre están en la rotación",
       "favoriteOne": "Favorito",
@@ -590,6 +581,12 @@
       "animatedTitle": "Animados",
       "animatedSub": "{{count}} imágenes en movimiento, mezcladas con las fijas",
       "animatedBadge": "GIF"
+    },
+    "rotation": {
+      "label": "Fondo nuevo",
+      "sub": "Una vez al día mantiene el mismo hasta mañana.",
+      "tab": "En cada pestaña",
+      "day": "Una vez al día"
     },
     "loadingError": "No se encontró fondo. Revisa la consola para ver errores."
   },

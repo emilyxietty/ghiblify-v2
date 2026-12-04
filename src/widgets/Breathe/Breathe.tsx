@@ -7,30 +7,29 @@ import React, {
   useState,
 } from "react";
 import {
+  CenterFocusStrongIcon,
   CloseIcon,
-  InfoOutlinedIcon,
-  MusicOffIcon,
   PauseCircleIcon,
   PlayCircleFilledWhiteIcon,
 } from "../../components/ui/Icons/Icons";
 import {
   BREATHE_MINUTES,
   BREATHE_MODES,
-  BREATHE_SOUNDS,
   isBreatheMode,
+  isBreatheSound,
   type BreatheMinutes,
   type BreatheMode,
   type BreatheSound,
 } from "../../config/widgetConfig";
 import { useWidgetSettings } from "../../hooks/useWidgetSettings";
 import { useT } from "../../i18n/i18n";
-import { playBreatheSound } from "../../utils/breatheSound";
+import { playBreatheSound, setBreatheVolume } from "../../utils/breatheSound";
 import {
   isHighlightTextColor,
   resolveForeground,
 } from "../../utils/textHighlight";
 import { useScaledPx } from "../../utils/viewportScale";
-import { CicadaIcon, KodamaIcon, PaperCharm, RadishSpirit } from "./BreatheArt";
+import { PaperBird, RadishSpirit } from "./BreatheArt";
 import {
   BREATHE_PATTERNS,
   cycleSeconds,
@@ -44,20 +43,14 @@ import "./Breathe.css";
 
 type Status = "idle" | "running" | "paused" | "done";
 
-/** Seconds of wave on screen, half either side of the charm. */
+/** Seconds of wave on screen, half either side of the bird. */
 const WINDOW_SECONDS = 12;
-
-const SOUND_ICONS: Record<BreatheSound, React.ReactNode> = {
-  forest: <KodamaIcon />,
-  cicada: <CicadaIcon />,
-  none: <MusicOffIcon />,
-};
 
 const formatTime = (seconds: number): string =>
   `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
 
-/** The wave, one cycle plus a screenful, gold while breathing in and
- *  lavender while breathing out. Breathe.tsx slides it under the charm. */
+/** The wave, one cycle plus a screenful, teal while breathing in and
+ *  blue while breathing out. Breathe.tsx slides it under the bird. */
 const Wave = React.memo<{
   mode: BreatheMode;
   svgRef: React.Ref<SVGSVGElement>;
@@ -119,15 +112,16 @@ export const Breathe: React.FC = () => {
     ? settings.mode
     : "flow";
   const minutes: BreatheMinutes = settings.minutes === 6 ? 6 : 3;
-  const sound: BreatheSound = BREATHE_SOUNDS.includes(settings.sound)
+  const sound: BreatheSound = isBreatheSound(settings.sound)
     ? settings.sound
     : "none";
+  const radish = settings.guide === "radish";
   const total = sessionSeconds(mode, minutes);
   const width = useScaledPx(settings.width);
   const height = useScaledPx(settings.height);
 
   const [status, setStatus] = useState<Status>("idle");
-  const [showInfo, setShowInfo] = useState(false);
+  const [focusMode, setFocusMode] = useState(false);
   const [phase, setPhase] = useState<BreathePhase>("in");
   const [phaseLeft, setPhaseLeft] = useState(0);
   const [sessionLeft, setSessionLeft] = useState(total);
@@ -139,7 +133,7 @@ export const Breathe: React.FC = () => {
   const tiltRef = useRef<HTMLDivElement>(null);
   const leftArmRef = useRef<SVGGElement>(null);
   const rightArmRef = useRef<SVGGElement>(null);
-  const bellyRef = useRef<SVGGElement>(null);
+  const bodyRef = useRef<SVGGElement>(null);
 
   // Written straight to the elements: this runs every frame.
   const paint = useCallback(
@@ -164,9 +158,9 @@ export const Breathe: React.FC = () => {
           : Math.sin(Math.PI * moment.progress) *
             (moment.phase === "in" ? -9 : 9);
       set(tiltRef, `rotate(${lean + Math.sin(time * 1.3) * 2.5}deg)`);
-      set(leftArmRef, `rotate(${full * 106}deg)`);
-      set(rightArmRef, `rotate(${full * -106}deg)`);
-      set(bellyRef, `scale(${1 + full * 0.045}, ${1 + full * 0.015})`);
+      set(leftArmRef, `rotate(${full * 133}deg)`);
+      set(rightArmRef, `rotate(${full * -133}deg)`);
+      set(bodyRef, `scale(${1 + full * 0.04})`);
       setPhase(moment.phase);
       setPhaseLeft(Math.ceil(moment.left));
       setSessionLeft(Math.ceil(total - time));
@@ -179,11 +173,10 @@ export const Breathe: React.FC = () => {
     setStatus("done");
   }, []);
 
-  // At rest, whenever the pattern changes, and when the scene comes back
-  // from behind the instructions.
+  // At rest, and whenever the pattern or character changes.
   useLayoutEffect(() => {
     if (status !== "running") paint(elapsedRef.current);
-  }, [status, paint, showInfo]);
+  }, [status, paint, radish]);
 
   useEffect(() => {
     if (status !== "running") return;
@@ -206,10 +199,16 @@ export const Breathe: React.FC = () => {
   }, [status, total, paint, finish]);
 
   const running = status === "running";
+  useEffect(
+    () => setBreatheVolume(settings.soundVolume),
+    [settings.soundVolume],
+  );
   useEffect(() => {
-    playBreatheSound(running ? sound : "none");
+    if (running) playBreatheSound(sound);
   }, [running, sound]);
-  useEffect(() => () => playBreatheSound("none"), []);
+  useEffect(() => {
+    if (running) return () => playBreatheSound("none");
+  }, [running]);
 
   const pause = () => {
     // Pick up again at the start of this breath, not halfway through.
@@ -217,20 +216,30 @@ export const Breathe: React.FC = () => {
     setStatus("paused");
   };
 
+  // Full screen, like Pomodoro's focus mode. Its rules are in Breathe.css.
+  useEffect(() => {
+    if (!focusMode) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFocusMode(false);
+    };
+    document.body.classList.add("breathe-focus");
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.classList.remove("breathe-focus");
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [focusMode]);
+
   // Pomodoro's focus mode hides this widget, controls and all.
   useEffect(() => {
-    if (!running) return;
     const onFocus = (e: Event) => {
-      if ((e as CustomEvent<boolean>).detail === true) pause();
+      if ((e as CustomEvent<boolean>).detail !== true) return;
+      setFocusMode(false);
+      if (running) pause();
     };
     window.addEventListener("ghiblify:pomodoro:focus", onFocus);
     return () => window.removeEventListener("ghiblify:pomodoro:focus", onFocus);
   }, [running, mode]);
-
-  const toggleInfo = () => {
-    if (running) pause();
-    setShowInfo((open) => !open);
-  };
 
   /** A new pattern or length starts its session over, still running if
    *  it was. */
@@ -265,9 +274,7 @@ export const Breathe: React.FC = () => {
 
   return (
     <div
-      className={`breathe-widget widget-header${running ? " is-running" : ""}${
-        typeof settings.surfaceColor === "string" ? " custom-card" : ""
-      }`}
+      className={`breathe-widget widget-header${running ? " is-running" : ""}`}
       style={
         {
           width: `${width}px`,
@@ -280,119 +287,88 @@ export const Breathe: React.FC = () => {
       }
     >
       <div className="breathe-inner">
-        <div className="breathe-header">
-          <div
-            className="breathe-modes"
-            role="group"
-            aria-label={t("breathe.modeAria")}
-          >
-            {BREATHE_MODES.map((key) => (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={mode === key}
-                onClick={() => restartWith({ mode: key })}
-              >
-                {t(`breathe.mode.${key}`)}
-              </button>
-            ))}
+        <button
+          type="button"
+          className="breathe-focus-btn"
+          aria-label={
+            focusMode
+              ? t("pomodoro.focusAriaExit")
+              : t("pomodoro.focusAriaEnter")
+          }
+          aria-pressed={focusMode}
+          data-tooltip={
+            focusMode
+              ? t("pomodoro.focusTooltipExit")
+              : t("pomodoro.focusTooltipEnter")
+          }
+          onClick={() => setFocusMode((on) => !on)}
+        >
+          {focusMode ? <CloseIcon /> : <CenterFocusStrongIcon />}
+        </button>
+        <div
+          className="breathe-modes"
+          role="group"
+          aria-label={t("breathe.modeAria")}
+        >
+          {BREATHE_MODES.map((key) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={mode === key}
+              onClick={() => restartWith({ mode: key })}
+            >
+              {t(`breathe.mode.${key}`)}
+            </button>
+          ))}
+        </div>
+        <div className="breathe-scene">
+          <div className="breathe-track">
+            <div className="breathe-horizon">
+              <Wave mode={mode} svgRef={waveRef} />
+            </div>
+            <div ref={riderRef} className="breathe-rider">
+              <div ref={tiltRef} className="breathe-tilt">
+                {!radish && <PaperBird />}
+              </div>
+            </div>
           </div>
+          {radish && (
+            <RadishSpirit
+              leftArm={leftArmRef}
+              rightArm={rightArmRef}
+              body={bodyRef}
+              holding={running && phase === "hold"}
+            />
+          )}
+        </div>
+        <div className="breathe-label">
+          <span role="status">{label}</span>
+          {running && <span aria-hidden="true"> {phaseLeft}</span>}
+        </div>
+        <div className="breathe-controls">
+          {BREATHE_MINUTES.map((key) => (
+            <button
+              key={key}
+              type="button"
+              className="breathe-length"
+              aria-pressed={minutes === key}
+              aria-label={`${t("breathe.lengthAria")}: ${t("breathe.minutes", { count: key })}`}
+              onClick={() => restartWith({ minutes: key })}
+            >
+              {minutes === key && (running || status === "paused")
+                ? formatTime(sessionLeft)
+                : t("breathe.minutes", { count: key })}
+            </button>
+          ))}
           <button
             type="button"
-            className="breathe-info-btn"
-            aria-expanded={showInfo}
-            aria-label={showInfo ? t("breathe.infoClose") : t("breathe.info")}
-            onClick={toggleInfo}
+            className="breathe-play"
+            aria-label={running ? t("breathe.pause") : t("breathe.play")}
+            onClick={running ? pause : () => setStatus("running")}
           >
-            {showInfo ? <CloseIcon /> : <InfoOutlinedIcon />}
+            {running ? <PauseCircleIcon /> : <PlayCircleFilledWhiteIcon />}
           </button>
         </div>
-
-        {showInfo ? (
-          <div className="breathe-info">
-            <p>{t("breathe.help.posture")}</p>
-            <p>{t(`breathe.help.${mode}`)}</p>
-            <p>
-              {t(`breathe.help.${mode === "reset" ? "followReset" : "follow"}`)}
-            </p>
-            <p>{t("breathe.help.ease")}</p>
-          </div>
-        ) : (
-          <>
-            <div className="breathe-body">
-              <button
-                type="button"
-                className="breathe-tile breathe-play"
-                aria-label={running ? t("breathe.pause") : t("breathe.play")}
-                onClick={running ? pause : () => setStatus("running")}
-              >
-                {running ? <PauseCircleIcon /> : <PlayCircleFilledWhiteIcon />}
-              </button>
-              <div className="breathe-scene">
-                <div className="breathe-track">
-                  <div className="breathe-horizon">
-                    <Wave mode={mode} svgRef={waveRef} />
-                  </div>
-                  <div ref={riderRef} className="breathe-rider">
-                    <div ref={tiltRef} className="breathe-tilt">
-                      {mode !== "reset" && <PaperCharm />}
-                    </div>
-                  </div>
-                </div>
-                {mode === "reset" && (
-                  <RadishSpirit
-                    leftArm={leftArmRef}
-                    rightArm={rightArmRef}
-                    belly={bellyRef}
-                    holding={running && phase === "hold"}
-                  />
-                )}
-              </div>
-              <div
-                className="breathe-sounds"
-                role="group"
-                aria-label={t("breathe.soundAria")}
-              >
-                {BREATHE_SOUNDS.map((key) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className="breathe-tile"
-                    aria-pressed={sound === key}
-                    aria-label={t(`breathe.sound.${key}`)}
-                    data-tooltip={t(`breathe.sound.${key}`)}
-                    onClick={() => updateSettings({ sound: key })}
-                  >
-                    {SOUND_ICONS[key]}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="breathe-label">
-              <span role="status">{label}</span>
-              {running && <span aria-hidden="true"> {phaseLeft}</span>}
-            </div>
-            <div
-              className="breathe-lengths"
-              role="group"
-              aria-label={t("breathe.lengthAria")}
-            >
-              {BREATHE_MINUTES.map((key) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={minutes === key}
-                  aria-label={t("breathe.minutes", { count: key })}
-                  onClick={() => restartWith({ minutes: key })}
-                >
-                  {minutes === key && (running || status === "paused")
-                    ? formatTime(sessionLeft)
-                    : t("breathe.minutes", { count: key })}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
       </div>
     </div>
   );

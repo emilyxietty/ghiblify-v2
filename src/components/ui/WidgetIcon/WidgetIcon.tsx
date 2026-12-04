@@ -2,9 +2,9 @@ import React from "react";
 import type { WidgetKey } from "../../../config/widgetConfig";
 import {
   AccessTimeFilledIcon,
-  AirIcon,
   AppsIcon,
   BookmarksIcon,
+  BreatheIcon,
   CalendarTodayIcon,
   CheckBoxIcon,
   EmojiEmotionsIcon,
@@ -44,7 +44,7 @@ export const WidgetIcon: React.FC<WidgetIconProps> = ({ storageKey }) => {
     case "pomodoro":
       return <TimerIcon />;
     case "breathe":
-      return <AirIcon />;
+      return <BreatheIcon />;
     case "bookmarks":
       return <BookmarksIcon />;
     case "weather":

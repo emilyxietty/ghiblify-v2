@@ -1,5 +1,5 @@
 /* ===========================================================================
-   Breathe - a paper charm riding a wave, up to breathe in, down to
+   Breathe - a paper bird riding a wave, up to breathe in, down to
    breathe out
    =========================================================================== */
 
@@ -9,38 +9,19 @@
     box-sizing: border-box;
     overflow: hidden;
     border-radius: var(--radius-xl);
-    /* --widget-opacity comes from the Background row, via the shell. */
+    /* Midnight blue with moonlit ink on every theme. A colour picked in the
+       Background row replaces both inline, and --widget-opacity comes from
+       there. */
+    --light: #dfe8f7;
     background-color: color-mix(
         in srgb,
-        var(--breathe-card, var(--purple-dark))
+        var(--breathe-card, #1c2b4d)
             calc(var(--widget-opacity, 1) * 100%),
         transparent
     );
     color: var(--light);
-    --breathe-line: color-mix(in srgb, var(--light) 16%, transparent);
     --breathe-fill: color-mix(in srgb, var(--light) 9%, transparent);
     --breathe-active: color-mix(in srgb, var(--light) 24%, transparent);
-}
-
-/* Frost's --purple-dark is a pale lavender under white ink. */
-.theme-frost .breathe-widget:not(.custom-card) {
-    --breathe-card: rgb(var(--frost-rgb, 10, 14, 20));
-}
-
-/* A pale tint can still carry white ink there, so darken it. */
-.theme-frost.palette-dark .breathe-widget:not(.custom-card) {
-    --breathe-card: color-mix(
-        in srgb,
-        rgb(var(--frost-rgb, 10, 14, 20)) 35%,
-        rgb(10, 14, 20)
-    );
-}
-
-/* These palettes pair dark ink with a mid purple; lift the card so the
-   cue and the wave read. */
-:is(.theme-butter, .theme-mint, .theme-spring, .theme-peony)
-    .breathe-widget:not(.custom-card) {
-    --breathe-card: color-mix(in srgb, var(--purple-dark) 45%, var(--cream));
 }
 
 /* Sized in em from here down, so the card scales as one piece with the
@@ -69,142 +50,102 @@
 }
 
 .breathe-widget button:focus-visible {
-    outline: 2px solid var(--focus-ring, rgba(233, 179, 48, 0.9));
+    outline: 2px solid var(--light);
     outline-offset: 2px;
 }
 
+.breathe-widget .breathe-focus-btn {
+    position: absolute;
+    top: 1.1em;
+    right: 1.1em;
+    z-index: 1;
+    display: grid;
+    font-size: 1.4em;
+    opacity: 0.55;
+    transition: opacity 200ms ease;
+}
+
+.breathe-widget .breathe-focus-btn:is(:hover, :focus-visible) {
+    opacity: 1;
+}
+
 /* ---------------------------------------------------------------------------
-   Pattern, length and instructions
+   Pattern, length and play
    --------------------------------------------------------------------------- */
 
-.breathe-header {
-    position: relative;
-    display: flex;
-    justify-content: center;
-}
-
-.breathe-modes,
-.breathe-lengths {
-    display: inline-flex;
-    justify-content: center;
-}
-
 .breathe-modes {
+    display: inline-flex;
     padding: 0.2em;
     border-radius: var(--radius-pill);
     background: var(--breathe-fill);
+    align-self: center;
+    transition: opacity 500ms ease, visibility 500ms;
 }
 
-.breathe-lengths {
-    gap: 0.7em;
+/* Out of sight while a session runs, so only the breathing is left. */
+.breathe-widget.is-running .breathe-modes {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 3 min, play, 6 min. Play comes last in the markup so the two lengths
+   stay together for a keyboard. */
+.breathe-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.9em;
 }
 
 .breathe-widget .breathe-modes button,
-.breathe-widget .breathe-lengths button {
+.breathe-widget .breathe-length {
     border-radius: var(--radius-pill);
     font-weight: 600;
-    opacity: 0.65;
+    opacity: 0.75;
 }
 
 .breathe-widget .breathe-modes button {
     padding: 0.35em 1.1em;
 }
 
-.breathe-widget .breathe-lengths button {
+.breathe-widget .breathe-length {
     min-width: 5.4em;
     padding: 0.4em 0.9em;
     background: var(--breathe-fill);
     font-variant-numeric: tabular-nums;
 }
 
+.breathe-length:nth-of-type(2) {
+    order: 2;
+}
+
+.breathe-widget .breathe-play {
+    order: 1;
+    display: grid;
+    place-items: center;
+    font-size: 3em;
+    line-height: 1;
+}
+
 .breathe-widget .breathe-modes button:hover,
-.breathe-widget .breathe-lengths button:hover {
+.breathe-widget .breathe-length:hover {
     opacity: 1;
 }
 
 .breathe-widget .breathe-modes button[aria-pressed="true"],
-.breathe-widget .breathe-lengths button[aria-pressed="true"] {
+.breathe-widget .breathe-length[aria-pressed="true"] {
     background: var(--breathe-active);
     opacity: 1;
-}
-
-.breathe-widget .breathe-info-btn {
-    position: absolute;
-    top: 0;
-    right: 0;
-    height: 100%;
-    display: grid;
-    place-items: center;
-    font-size: 1.5em;
-    opacity: 0.7;
-}
-
-.breathe-widget .breathe-info-btn:hover {
-    opacity: 1;
-}
-
-.breathe-info {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    scrollbar-width: thin;
-    text-align: start;
-    /* The shell sets nowrap. */
-    white-space: normal;
-    font-size: max(1em, 11px);
-    line-height: 1.5;
-}
-
-.breathe-info p {
-    margin: 0 0 0.7em;
 }
 
 /* ---------------------------------------------------------------------------
    The scene
    --------------------------------------------------------------------------- */
 
-.breathe-body {
-    flex: 1;
-    min-height: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.6em;
-}
-
-.breathe-sounds {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5em;
-}
-
-.breathe-widget .breathe-tile {
-    flex: none;
-    width: 2.7em;
-    height: 2.7em;
-    display: grid;
-    place-items: center;
-    border-radius: var(--radius-lg);
-    background: var(--breathe-fill);
-}
-
-.breathe-widget .breathe-tile:hover {
-    background: var(--breathe-line);
-}
-
-.breathe-widget .breathe-tile[aria-pressed="true"] {
-    background: var(--breathe-active);
-}
-
-.breathe-tile svg {
-    width: 1.8em;
-    height: 1.8em;
-}
-
 .breathe-scene {
     position: relative;
     flex: 1;
-    align-self: stretch;
-    min-width: 0;
+    min-height: 0;
 }
 
 /* The band the wave fills: its top is a full breath, its bottom an empty
@@ -252,20 +193,22 @@
 
 /* Part ink, so the line stands out on pale cards as well as dark ones. */
 .breathe-stop-in {
-    stop-color: color-mix(in srgb, #f2c46f 48%, var(--light));
+    stop-color: color-mix(in srgb, #2f9c8c 58%, var(--light));
 }
 
 .breathe-stop-out {
-    stop-color: color-mix(in srgb, #a78fe6 46%, var(--light));
+    stop-color: color-mix(in srgb, #6a8fd6 58%, var(--light));
 }
 
 .breathe-stop-hold {
-    stop-color: color-mix(in srgb, #86c2a0 46%, var(--light));
+    stop-color: color-mix(in srgb, #c39a5c 58%, var(--light));
 }
 
 .breathe-rider {
     position: absolute;
     inset: 0;
+    /* At an empty breath it hangs over the controls. */
+    pointer-events: none;
 }
 
 .breathe-tilt {
@@ -278,30 +221,29 @@
     transform-origin: 50% 60%;
 }
 
-.breathe-charm {
+.breathe-tilt .breathe-bird {
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+    filter: drop-shadow(0 2px 4px rgba(20, 50, 44, 0.45));
 }
 
-.breathe-radish {
+.breathe-scene .breathe-radish {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
 }
 
 .breathe-arm-left {
-    transform-origin: 59px 78px;
+    transform-origin: 217px 249px;
 }
 
 .breathe-arm-right {
-    transform-origin: 101px 78px;
+    transform-origin: 403px 249px;
 }
 
 .breathe-radish-body {
-    transform-origin: 80px 135px;
+    transform-origin: 310px 530px;
 }
 
 .breathe-radish-arms,
@@ -335,6 +277,44 @@
     font-size: 1.15em;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------------------
+   Focus mode - the card falls away and the breathing fills the screen. The
+   blur, the Esc hint and the layering are shared with Pomodoro.css.
+   --------------------------------------------------------------------------- */
+
+body.breathe-focus .widget:not([data-widget-key="breathe"]) {
+    display: none !important;
+}
+
+body.breathe-focus .widget[data-widget-key="breathe"] {
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    z-index: 900 !important;
+    max-width: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    animation: pomodoro-focus-zoom-in 320ms cubic-bezier(0.32, 0.72, 0.32, 1)
+        both;
+}
+
+body.breathe-focus .breathe-widget {
+    --light: #ffffff !important;
+    width: 100vw !important;
+    height: 94vh !important;
+    border: none !important;
+    background: none !important;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.55);
+}
+
+body.breathe-focus .breathe-inner {
+    font-size: clamp(16px, 3.1vmin, 40px);
+}
+
+body.breathe-focus .breathe-widget button {
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
 }
 
 /* The slow rise and fall is the exercise itself; drop everything that

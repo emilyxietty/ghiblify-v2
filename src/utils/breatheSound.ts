@@ -3,7 +3,6 @@ import { renderCicadas, renderForest } from "./breatheSynth";
 
 const RENDERERS = { forest: renderForest, cicada: renderCicadas };
 const FADE_SECONDS = 1.2;
-const VOLUME = 0.9;
 /** Enough for the cicadas, at two thirds of the memory of 48 kHz. */
 const SAMPLE_RATE = 32000;
 
@@ -17,6 +16,8 @@ let playing: {
 } | null = null;
 /** Sources still sounding, fade-outs included. */
 let live = 0;
+let level = 0.9;
+let previewEnd: number | undefined;
 const loops = new Map<BreatheSound, AudioBuffer>();
 
 const loopFor = (
@@ -33,8 +34,16 @@ const loopFor = (
   return buffer;
 };
 
+/** 0-100, from the edit panel. Squared, so the slider sounds even. */
+export const setBreatheVolume = (volume: number): void => {
+  level = (volume / 100) ** 2 * 1.8;
+  if (playing && ctx)
+    playing.gain.gain.setTargetAtTime(level, ctx.currentTime, 0.05);
+};
+
 /** Fade to a background sound, or to silence with "none". */
 export const playBreatheSound = (sound: BreatheSound): void => {
+  window.clearTimeout(previewEnd);
   if ((playing?.sound ?? "none") === sound) return;
 
   if (playing && ctx) {
@@ -61,7 +70,7 @@ export const playBreatheSound = (sound: BreatheSound): void => {
   source.loop = true;
   const gain = context.createGain();
   gain.gain.setValueAtTime(0, context.currentTime);
-  gain.gain.setTargetAtTime(VOLUME, context.currentTime, FADE_SECONDS / 3);
+  gain.gain.setTargetAtTime(level, context.currentTime, FADE_SECONDS / 3);
   source.connect(gain).connect(context.destination);
   source.onended = () => {
     gain.disconnect();
@@ -72,4 +81,12 @@ export const playBreatheSound = (sound: BreatheSound): void => {
   source.start();
   live += 1;
   playing = { sound, gain, source };
+};
+
+/** A few seconds of a sound, for picking one with no session running. A
+ *  running session takes the sound over instead. */
+export const previewBreatheSound = (sound: BreatheSound): void => {
+  if (playing?.sound === sound) return;
+  playBreatheSound(sound);
+  previewEnd = window.setTimeout(() => playBreatheSound("none"), 5000);
 };

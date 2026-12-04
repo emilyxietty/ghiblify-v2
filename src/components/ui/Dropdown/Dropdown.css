@@ -40,7 +40,9 @@
 /* Sprite thumbnails in the pomodoro sticker + avatar pickers -
    sized like a glyph so rows stay text-height. */
 .dropdown-icon .pomodoro-sticker-thumb,
-.dropdown-icon .edit-panel-avatar-thumb {
+.dropdown-icon .edit-panel-avatar-thumb,
+.dropdown-icon .breathe-bird,
+.dropdown-icon .breathe-radish {
     width: 18px;
     height: 18px;
     object-fit: contain;
