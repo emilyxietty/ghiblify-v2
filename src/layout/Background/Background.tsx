@@ -16,6 +16,13 @@ interface BackgroundProps {
 // never exposes a black edge of the viewport.
 const PARALLAX_RANGE = 14;
 
+// Matches background-fade-in in Background.css.
+const FADE_MS = 280;
+
+// Painted by public/boot-background.js before this bundle loaded. Absent in
+// the web demo, which does not ship that script.
+const bootLayer = document.getElementById("boot-background");
+
 export const Background: React.FC<BackgroundProps> = ({
   children,
   currentBackground,
@@ -26,6 +33,33 @@ export const Background: React.FC<BackgroundProps> = ({
   const t = useT();
   const { isDragging, backgroundParallax } = useAppContext();
   const filterRef = useRef<HTMLDivElement | null>(null);
+  // Decided once, when the photo first mounts: opening on the image the boot
+  // layer already shows needs no fade.
+  const instantRef = useRef<boolean | null>(null);
+
+  // Drop the boot layer once the photo is painted over it - straight away when
+  // it is the same image, after the fade when it is not.
+  useEffect(() => {
+    if (!currentBackground || !bootLayer?.isConnected) return;
+    let cancelled = false;
+    let timer: number | undefined;
+    const img = new Image();
+    img.src = currentBackground;
+    img
+      .decode()
+      .catch(() => undefined)
+      .then(() => {
+        if (cancelled) return;
+        timer = window.setTimeout(
+          () => bootLayer.remove(),
+          instantRef.current ? 0 : FADE_MS,
+        );
+      });
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [currentBackground]);
 
   // Cursor-driven parallax. Listens at the document level so the
   // photo shifts even when the cursor sits over a widget. Updates
@@ -76,6 +110,8 @@ export const Background: React.FC<BackgroundProps> = ({
     );
   }
 
+  instantRef.current ??= currentBackground === bootLayer?.dataset.src;
+
   const backgroundFilterStyle: React.CSSProperties = {
     backgroundImage: `url(${currentBackground})`,
     filter: `blur(${backgroundFilters.blur}px) brightness(${backgroundFilters.brightness}%) contrast(${backgroundFilters.contrast}%) saturate(${backgroundFilters.saturation}%)`,
@@ -93,7 +129,7 @@ export const Background: React.FC<BackgroundProps> = ({
         ref={filterRef}
         className={`background-filter${
           backgroundParallax ? " background-parallax" : ""
-        }`}
+        }${instantRef.current ? " background-instant" : ""}`}
         style={backgroundFilterStyle}
       />
       <div className="background-content">

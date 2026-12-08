@@ -5,8 +5,10 @@ import {
   readDaily,
   readFavorites,
   readImageSelection,
+  readNextPick,
   readTodaysPick,
   writeImageSelection,
+  writeNextPick,
   writeTodaysPick,
 } from "../storage/backgroundStorage";
 import { useOnline } from "./useOnline";
@@ -121,13 +123,37 @@ export const deselectBackground = (url: string): void => {
 // Resolve true iff the browser can actually decode an image at `url`.
 // Warms the HTTP cache, so the CSS background-image that follows is
 // served instantly from cache.
-const preloadImage = (url: string): Promise<boolean> =>
+const preloadImage = (
+  url: string,
+  priority: HTMLImageElement["fetchPriority"] = "auto",
+): Promise<boolean> =>
   new Promise((resolve) => {
     const img = new Image();
+    img.fetchPriority = priority;
     img.onload = () => resolve(true);
     img.onerror = () => resolve(false);
     img.src = url;
   });
+
+/** Download the next tab's background now, once this tab's has loaded, so the
+ *  next tab paints from cache instead of waiting on the image host. A queued
+ *  pick that is still in the rotation is kept (one-a-day tabs don't consume
+ *  it) and re-requested, which costs nothing when it is still cached. */
+const queueNext = (pool: { link: string }[], current: string): void => {
+  let next = readNextPick();
+  if (!next || next === current || !pool.some((c) => c.link === next)) {
+    const rest = pool.filter((c) => c.link !== current);
+    next = rest.length
+      ? rest[Math.floor(Math.random() * rest.length)].link
+      : null;
+    writeNextPick(next);
+  }
+  if (!next) return;
+  const queued = next;
+  void preloadImage(queued, "low").then((ok) => {
+    if (!ok && readNextPick() === queued) writeNextPick(null);
+  });
+};
 
 export const useBackground = () => {
   const [currentBackground, setCurrentBackground] = useState<string>("");
@@ -302,8 +328,11 @@ export const useBackground = () => {
         // the rotation, and Refresh replaces it.
         const daily = readDaily();
         const kept = daily && !repick ? readTodaysPick() : null;
+        // The previous tab already downloaded this one.
+        const queued = readNextPick();
         const selected: { link: string; sourceTitle: string } | null =
           pool.find((c) => c.link === kept) ??
+          pool.find((c) => c.link === queued && c.link !== last) ??
           (pool.length > 0 ? pickCandidate(pool) : null);
         if (!selected) {
           const pick = pickFallback();
@@ -313,9 +342,13 @@ export const useBackground = () => {
           return;
         }
         last = selected.link;
+        if (selected.link === queued) writeNextPick(null);
         if (daily && save) writeTodaysPick(selected.link);
         void preloadImage(selected.link).then((ok) => {
-          if (ok) return;
+          if (ok) {
+            queueNext(pool, selected.link);
+            return;
+          }
           deadUrls.add(selected.link);
           // Re-run the whole selection - deadUrls now excludes this
           // pick, and if everything is dead the empty-pool branch
