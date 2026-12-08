@@ -600,3 +600,24 @@ export const writeTodaysPick = (link: string): void => {
     /* ignore - the next tab just picks again */
   }
 };
+
+// The background the next tab opens on, downloaded ahead of time so it comes
+// out of this browser's HTTP cache. That cache is the whole point, so the pick
+// stays local like today's.
+const NEXT_KEY = "ghiblify_background_next";
+
+export const readNextPick = (): string | null => {
+  try {
+    return localStorage.getItem(NEXT_KEY);
+  } catch {
+    return null;
+  }
+};
+export const writeNextPick = (link: string | null): void => {
+  try {
+    if (link) localStorage.setItem(NEXT_KEY, link);
+    else localStorage.removeItem(NEXT_KEY);
+  } catch {
+    /* ignore - the next tab just picks and downloads as before */
+  }
+};
