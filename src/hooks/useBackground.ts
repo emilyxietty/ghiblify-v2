@@ -135,11 +135,6 @@ const preloadImage = (
     img.src = url;
   });
 
-// The picture this tab will most likely open on, requested while the bundle is
-// still booting rather than after React mounts and background.json loads.
-const bootPick = (readDaily() && readTodaysPick()) || readNextPick();
-if (bootPick && navigator.onLine) void preloadImage(bootPick, "high");
-
 /** Download the next tab's background now, once this tab's has loaded, so the
  *  next tab paints from cache instead of waiting on the image host. A queued
  *  pick that is still in the rotation is kept (one-a-day tabs don't consume

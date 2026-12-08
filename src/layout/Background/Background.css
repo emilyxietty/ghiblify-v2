@@ -28,6 +28,11 @@
     }
 }
 
+/* Already on screen under the boot layer (boot-background.js). */
+.background-filter.background-instant {
+    animation: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .background-filter {
         animation: none;
