@@ -10,6 +10,7 @@ import {
   foregroundFor,
   isHighlightTextColor,
 } from "../../utils/textHighlight";
+import { NotePreview } from "./NotePreview";
 import "./Notes.css";
 
 // Lightweight paper shell. This renders instantly (no Lexical) so the
@@ -81,15 +82,16 @@ export const Notes: React.FC<{ storageKey?: NoteKey }> = ({
       <Suspense
         fallback={
           <div className="notes-editor-shell">
-            {/* While the editor chunk loads, show the note's CONTENT
-                (plaintext mirror), not the placeholder - otherwise a
-                populated note flashes "Type here…" on every
-                new tab before the text pops back in. Placeholder only
-                for genuinely empty notes. */}
+            {/* While the editor chunk loads, show the note itself - its
+                formatting included, so nothing shifts when the editor
+                takes over - not the placeholder, or a populated note
+                would flash "Type here…" first. Placeholder only for
+                genuinely empty notes. */}
             {settings.content ? (
-              <div className="notes-textarea notes-static-preview">
-                {settings.content}
-              </div>
+              <NotePreview
+                richContent={settings.richContent}
+                content={settings.content}
+              />
             ) : (
               <div className="notes-placeholder" aria-hidden>
                 {t("notes.placeholder")}
