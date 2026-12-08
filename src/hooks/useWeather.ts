@@ -35,6 +35,8 @@ const WEATHER_CACHE_KEY = "ghiblify_weather";
 const COORDS_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 const LOCATION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 const API_TTL_MS = 10 * 60 * 1000; // 10 min
+// Past the TTL, a reading this recent is still shown while a fresh one loads.
+const SHOW_WHILE_REFRESHING_MS = 3 * 60 * 60 * 1000; // 3h
 
 export interface WeatherCurrent {
   temperature: number;
@@ -478,18 +480,27 @@ export const useWeather = (
       (!!cachedApi &&
         Math.abs(cachedApi.lat - manual.lat) < 0.01 &&
         Math.abs(cachedApi.lon - manual.lon) < 0.01);
-    if (
-      cachedApi &&
-      cachedApi.unit === unit &&
-      cacheMatchesPlace &&
-      Date.now() - cachedApi.fetchedAt < API_TTL_MS
-    ) {
-      setData(cachedApi);
+    const usable =
+      cachedApi && cachedApi.unit === unit && cacheMatchesPlace
+        ? cachedApi
+        : undefined;
+    const age = usable ? Date.now() - usable.fetchedAt : Infinity;
+    if (usable && age < API_TTL_MS) {
+      setData(usable);
       setLoading(false);
       return;
     }
 
-    setLoading(true);
+    // An older reading for the same place stays on screen while the fresh
+    // one loads, rather than the skeleton - the first tab after a short
+    // break would otherwise wait on Open-Meteo.
+    const showingOlder = !!usable && age < SHOW_WHILE_REFRESHING_MS;
+    if (showingOlder) {
+      setData(usable);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     (async () => {
       try {
         const { lat, lon } = await getCoords(manual, allowDevice);
@@ -501,6 +512,8 @@ export const useWeather = (
         setLoading(false);
       } catch (err: unknown) {
         if (cancelled) return;
+        // A failed refresh leaves the older reading up; the next tab retries.
+        if (showingOlder) return;
         const code =
           err && typeof err === "object" && "code" in err
             ? (err as { code: WeatherErrorCode }).code
