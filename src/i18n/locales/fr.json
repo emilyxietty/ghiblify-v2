@@ -203,6 +203,7 @@
         "quote": "Citation"
       },
       "infoFieldsLabel": "Champs",
+      "infoFieldsDragHint": "Faites glisser pour réorganiser",
       "typeInSpeed": "Vitesse de frappe",
       "typeInSpeedAria": "Vitesse de frappe",
       "weatherUnitAria": "Basculer Celsius / Fahrenheit",

@@ -216,6 +216,7 @@
         "quote": "Quote"
       },
       "infoFieldsLabel": "Fields",
+      "infoFieldsDragHint": "Drag to reorder",
       "typeInSpeed": "Typing speed",
       "typeInSpeedAria": "Typing speed",
       "weatherUnitAria": "Toggle Celsius / Fahrenheit",

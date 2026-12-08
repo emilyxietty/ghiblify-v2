@@ -212,6 +212,7 @@
         "quote": "명대사"
       },
       "infoFieldsLabel": "필드",
+      "infoFieldsDragHint": "드래그하여 순서 변경",
       "typeInSpeed": "타이핑 속도",
       "typeInSpeedAria": "타이핑 속도",
       "weatherUnitAria": "섭씨/화씨 전환",

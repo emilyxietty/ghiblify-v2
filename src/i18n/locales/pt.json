@@ -206,6 +206,7 @@
         "quote": "Citação"
       },
       "infoFieldsLabel": "Campos",
+      "infoFieldsDragHint": "Arraste para reordenar",
       "typeInSpeed": "Velocidade de digitação",
       "typeInSpeedAria": "Velocidade de digitação",
       "weatherUnitAria": "Alternar Celsius / Fahrenheit",

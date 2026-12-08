@@ -831,9 +831,9 @@ const EditWidget: React.FC<EditWidgetProps> = ({
     widgetsCommitted[storageKey].settings as unknown as Record<string, unknown>,
   );
   const infoFields = (widgetsCommitted.info.settings as InfoSettings).infoFields;
-  // Listed in the widget's own top-to-bottom order (drag-reordered
-  // from the right-click Fields submenu), so the dropdown reads like
-  // the widget.
+  // Listed in the widget's own top-to-bottom order, so the dropdown
+  // reads like the widget - and dragging a row in it is how that order
+  // changes.
   const INFO_FIELD_VALUES = resolveInfoFieldOrder(
     (widgetsCommitted.info.settings as InfoSettings).infoFieldOrder,
   );
@@ -1609,6 +1609,12 @@ const EditWidget: React.FC<EditWidgetProps> = ({
               });
             }}
             onPreviewEnd={() => previewWidgetSettings("info", null)}
+            onReorder={(order) =>
+              updateWidgetSettings("info", {
+                infoFieldOrder: resolveInfoFieldOrder(order),
+              })
+            }
+            dragLabel={t("widgets.edit.infoFieldsDragHint")}
             buttonText={t("widgets.edit.infoFieldsLabel")}
           />
         </Row>
