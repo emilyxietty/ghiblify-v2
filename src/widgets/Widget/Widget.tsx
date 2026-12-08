@@ -25,6 +25,10 @@ interface WidgetProps {
 
 const FADE_DURATION_MS = 220;
 
+/** A widget that first renders this soon after the page starts is part of
+ *  the tab opening, not one being switched on. */
+const TAB_OPENING_MS = 1500;
+
 export const Widget: React.FC<WidgetProps> = ({
   children,
   storageKey,
@@ -35,6 +39,11 @@ export const Widget: React.FC<WidgetProps> = ({
   // FADE_DURATION_MS lag on the way down.
   const [shouldRender, setShouldRender] = useState(visible);
   const [isFadingOut, setIsFadingOut] = useState(false);
+  // On when the tab opens: shown with the page instead of fading in behind
+  // it. Hiding the widget clears this, so switching it back on fades in.
+  const [appearsAtOnce, setAppearsAtOnce] = useState(
+    () => visible && performance.now() < TAB_OPENING_MS,
+  );
 
   useEffect(() => {
     if (visible) {
@@ -42,6 +51,7 @@ export const Widget: React.FC<WidgetProps> = ({
       setIsFadingOut(false);
       return;
     }
+    setAppearsAtOnce(false);
     if (!shouldRender) return;
     setIsFadingOut(true);
     const t = window.setTimeout(() => {
@@ -680,7 +690,7 @@ export const Widget: React.FC<WidgetProps> = ({
         isEditingThis ? "edit-mode" : ""
       } ${isResizing ? "resizing" : ""} ${
         isFadingOut ? "fade-out" : ""
-      } draggable widget-align-${alignment}${
+      }${appearsAtOnce ? " appears-at-once" : ""} draggable widget-align-${alignment}${
         surfacePresentation.className
           ? ` ${surfacePresentation.className}`
           : ""

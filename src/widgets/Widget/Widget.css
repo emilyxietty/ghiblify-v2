@@ -34,6 +34,13 @@
     }
 }
 
+/* Already on when the tab opens (Widget.tsx): appear with the page rather
+   than ~200ms behind it. The fade-in stays for a widget switched on later,
+   and fade-out is untouched. */
+.widget.appears-at-once:not(.fade-out) {
+    animation: none;
+}
+
 /* Fade-out: applied by Widget.tsx during the FADE_DURATION_MS window
    between visible flipping false and shouldRender flipping false. */
 .widget.fade-out {
