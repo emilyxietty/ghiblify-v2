@@ -333,14 +333,32 @@
     "titlejp": "おもひでぽろぽろ",
     "year": "1991",
     "screentime": "119 mins",
-    "quotes": []
+    "quotes": [
+      "\"Rainy days, cloudy days, sunny days... which do you like?\" - Hirota",
+      "\"I didn't intend for ten-year-old me to come on this trip. But somehow, once she showed up, she wouldn't leave me alone.\" - Taeko",
+      "\"Like it or not, a caterpillar must first live as a chrysalis before becoming a butterfly.\" - Taeko",
+      "\"Maybe I remember those days because I am again going through a chrysalis stage.\" - Taeko",
+      "\"Rouge cakes soon mold, and the flowers wait for no one.\" - Taeko",
+      "\"If we take good care of them, I feel like they'll do their best for us.\" - Toshio",
+      "\"I didn't grow up here, but somehow always felt my soul was at home here.\" - Taeko",
+      "\"Even now, dividing fractions is difficult.\" - Taeko"
+    ]
   },
   "ocean waves": {
     "title": "Ocean Waves",
     "titlejp": "海がきこえる",
     "year": "1993",
     "screentime": "72 mins",
-    "quotes": []
+    "quotes": [
+      "\"I'm sorry. Your Kochi dialect reminds me of samurai movies.\" - Rikako",
+      "\"You're awfully chatty for a boy!\" - Rikako",
+      "\"Our Tokyo trip wasn't much fun, was it?\" - Rikako",
+      "\"In half an hour, Rikako seemed to have grown up.\" - Taku",
+      "\"There's someone in Tokyo I want to see. It's a guy who likes to sleep in bathtubs!\" - Rikako",
+      "\"Before I knew it, summer came.\" - Taku",
+      "\"I always thought lighting up Kochi Castle was a waste of electricity. But with Rikako next to me, it would have been beautiful.\" - Taku",
+      "\"And that's when I knew - I'd always been crazy about her.\" - Taku"
+    ]
   },
   "on your mark": {
     "title": "On Your Mark",
@@ -354,7 +372,16 @@
     "titlejp": "ホーホケキョ となりの山田くん",
     "year": "1999",
     "screentime": "104 mins",
-    "quotes": []
+    "quotes": [
+      "\"Even a couple of losers can survive most things if they're together.\" - Wedding speaker",
+      "\"As long as a family holds each other tight, they can somehow weather the wildest seas.\" - Wedding speaker",
+      "\"The reason the Yamadas get along fine is because all three adults are nuts. If one of you were normal it would unbalance the rest.\" - Noboru",
+      "\"I wonder how many more times I'll see the cherry blossoms.\" - Shige",
+      "\"The ocean in spring / the gentle rolling of the waves / all day long.\" - Buson",
+      "\"A spring shower / dressed for rain / talking as they go.\" - Buson",
+      "\"The scent of plums / on a mountain path / suddenly dawn.\" - Bashō",
+      "\"Joyful laughter breaks the silence of an autumn eve.\" - Bashō"
+    ]
   },
   "ghiblies episode 2": {
     "title": "Ghiblies Episode 2",
@@ -368,21 +395,36 @@
     "titlejp": "ゲド戦記",
     "year": "2006",
     "screentime": "115 mins",
-    "quotes": []
+    "quotes": [
+      "\"Life is a wave on the sea. Would you force the sea to grow still to save one wave?\" - Sparrowhawk",
+      "\"It is for us to keep the Balance.\" - Sparrowhawk",
+      "\"Life is precious because we know we're going to die!\" - Therru",
+      "\"Tenar gave me my life. That's why I have to live, so that I can give life to someone else.\" - Therru",
+      "\"Life can't be hoarded, it can only be given!\" - Arren",
+      "\"It's not over just yet. The sun will rise soon.\" - Sparrowhawk",
+      "\"They'll be just fine. You see, they have wings.\" - Sparrowhawk"
+    ]
   },
   "the red turtle": {
     "title": "The Red Turtle",
     "titlejp": "レッドタートル ある島の物語",
     "year": "2016",
     "screentime": "81 mins",
-    "quotes": []
+    "quotes": [
+      "\"Where does life come from? Where is it going?\" - Japanese poster tagline"
+    ]
   },
   "earwig and the witch": {
     "title": "Earwig and the Witch",
     "titlejp": "アーヤと魔女",
     "year": "2020",
     "screentime": "82 mins",
-    "quotes": []
+    "quotes": [
+      "\"Everywhere I look, the world is sparkling.\" - Earwig",
+      "\"This feels much better than being at the orphanage.\" - Earwig",
+      "\"I won't run away, Mandrake! I'll grow up to be a fine witch!\" - Earwig",
+      "\"Custard is a bookworm, just like you.\" - Earwig"
+    ]
   },
   "soothing (beta)": {
     "title": "Soothing (Beta)",
