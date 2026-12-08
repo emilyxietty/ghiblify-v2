@@ -3,7 +3,8 @@
 // useBackground), so it normally comes straight out of the HTTP cache.
 // Background.tsx takes over on the same image and removes this layer. The
 // choice below mirrors useBackground: today's pick in one-a-day mode, else the
-// queued one. A separate file because extension pages block inline scripts.
+// queued one, which backgroundStorage drops as soon as an edit takes it out of
+// the rotation. A separate file because extension pages block inline scripts.
 (() => {
   try {
     if (!navigator.onLine) return;
@@ -12,7 +13,7 @@
     const today = prefs.daily ? read("ghiblify_background_today") : null;
     const src =
       (today?.day === new Date().toDateString() && today.link) ||
-      localStorage.getItem("ghiblify_background_next");
+      read("ghiblify_background_next")?.link;
     if (!src) return;
 
     const f = {

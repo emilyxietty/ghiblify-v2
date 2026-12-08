@@ -83,12 +83,56 @@ const LEGACY_KEYS = [
   "background_filters",
 ];
 
+// The background the next tab opens on, downloaded ahead of time so it comes
+// out of this browser's HTTP cache. That cache is the whole point, so the pick
+// stays local like today's. Declared above writeBlob, which runs at load.
+const NEXT_KEY = "ghiblify_background_next";
+
+export interface NextPick {
+  link: string;
+  /** The source title it was picked under: its film, or useBackground's
+   *  "__favorites__" when only being a favorite keeps it in the rotation. */
+  film: string;
+  animated: boolean;
+}
+
+export const readNextPick = (): NextPick | null => {
+  try {
+    const pick = JSON.parse(localStorage.getItem(NEXT_KEY) ?? "null");
+    return typeof pick?.link === "string" ? pick : null;
+  } catch {
+    return null;
+  }
+};
+export const writeNextPick = (pick: NextPick | null): void => {
+  try {
+    if (pick) localStorage.setItem(NEXT_KEY, JSON.stringify(pick));
+    else localStorage.removeItem(NEXT_KEY);
+  } catch {
+    /* ignore - the next tab just picks and downloads as before */
+  }
+};
+
+/** Whether `blob` still has the queued pick in the rotation. */
+const keepsQueued = (blob: BackgroundBlob, pick: NextPick): boolean => {
+  if (blob.animatedOnly && !pick.animated) return false;
+  if (blob.favorites?.includes(pick.link)) return true;
+  if (pick.film === "__favorites__") return false;
+  const kept = blob.imageSelection?.[pick.film];
+  return !kept || kept.includes(pick.link);
+};
+
 const readBlob = (): BackgroundBlob => {
   const parsed = readPersisted<BackgroundBlob | null>(KEY, null);
   return parsed && typeof parsed === "object" ? parsed : {};
 };
 
 const writeBlob = (next: BackgroundBlob) => {
+  // boot-background.js paints the queued pick without checking the rotation,
+  // so drop it the moment an edit (deselecting it, unfavoriting it, moving
+  // images only) takes it out.
+  const queued = readNextPick();
+  if (queued && !keepsQueued(next, queued)) writeNextPick(null);
   if (Object.keys(next).length === 0) {
     removePersisted(KEY);
   } else {
@@ -598,26 +642,5 @@ export const writeTodaysPick = (link: string): void => {
     localStorage.setItem(TODAY_KEY, JSON.stringify({ day: today(), link }));
   } catch {
     /* ignore - the next tab just picks again */
-  }
-};
-
-// The background the next tab opens on, downloaded ahead of time so it comes
-// out of this browser's HTTP cache. That cache is the whole point, so the pick
-// stays local like today's.
-const NEXT_KEY = "ghiblify_background_next";
-
-export const readNextPick = (): string | null => {
-  try {
-    return localStorage.getItem(NEXT_KEY);
-  } catch {
-    return null;
-  }
-};
-export const writeNextPick = (link: string | null): void => {
-  try {
-    if (link) localStorage.setItem(NEXT_KEY, link);
-    else localStorage.removeItem(NEXT_KEY);
-  } catch {
-    /* ignore - the next tab just picks and downloads as before */
   }
 };

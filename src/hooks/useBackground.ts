@@ -139,19 +139,33 @@ const preloadImage = (
  *  next tab paints from cache instead of waiting on the image host. A queued
  *  pick that is still in the rotation is kept (one-a-day tabs don't consume
  *  it) and re-requested, which costs nothing when it is still cached. */
-const queueNext = (pool: { link: string }[], current: string): void => {
-  let next = readNextPick();
-  if (!next || next === current || !pool.some((c) => c.link === next)) {
-    const rest = pool.filter((c) => c.link !== current);
-    next = rest.length
-      ? rest[Math.floor(Math.random() * rest.length)].link
+const queueNext = (
+  pool: { link: string; sourceTitle: string }[],
+  current: string,
+): void => {
+  const stored = readNextPick();
+  let next =
+    stored &&
+    stored.link !== current &&
+    pool.some((c) => c.link === stored.link)
+      ? stored
       : null;
+  if (!next) {
+    const rest = pool.filter((c) => c.link !== current);
+    const pick = rest.length
+      ? rest[Math.floor(Math.random() * rest.length)]
+      : null;
+    next = pick && {
+      link: pick.link,
+      film: pick.sourceTitle,
+      animated: isAnimatedBackground(pick.link),
+    };
     writeNextPick(next);
   }
   if (!next) return;
-  const queued = next;
+  const queued = next.link;
   void preloadImage(queued, "low").then((ok) => {
-    if (!ok && readNextPick() === queued) writeNextPick(null);
+    if (!ok && readNextPick()?.link === queued) writeNextPick(null);
   });
 };
 
@@ -329,7 +343,7 @@ export const useBackground = () => {
         const daily = readDaily();
         const kept = daily && !repick ? readTodaysPick() : null;
         // The previous tab already downloaded this one.
-        const queued = readNextPick();
+        const queued = readNextPick()?.link;
         const selected: { link: string; sourceTitle: string } | null =
           pool.find((c) => c.link === kept) ??
           pool.find((c) => c.link === queued && c.link !== last) ??
