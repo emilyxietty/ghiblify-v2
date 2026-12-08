@@ -212,6 +212,7 @@
         "quote": "セリフ"
       },
       "infoFieldsLabel": "項目",
+      "infoFieldsDragHint": "ドラッグして並べ替え",
       "typeInSpeed": "タイプ速度",
       "typeInSpeedAria": "タイプ速度",
       "weatherUnitAria": "摂氏/華氏を切替",

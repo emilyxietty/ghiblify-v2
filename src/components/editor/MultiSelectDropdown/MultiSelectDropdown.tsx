@@ -1,5 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { DragIndicatorIcon } from "../../ui/Icons/Icons";
+import { useSortableRows } from "../../../hooks/useSortableRows";
 import { Z_FLOATING } from "../../../utils/zLayers";
 import "./MultiSelectDropdown.css";
 
@@ -20,7 +22,14 @@ interface MultiSelectDropdownProps {
    *  scrolling or transformed containers - in the widget edit panel the
    *  in-flow menu was clipped by the panel's own overflow. */
   portal?: boolean;
+  /** Makes the options draggable into a new order. Gets every option
+   *  value, in the new order, on drop. */
+  onReorder?: (values: string[]) => void;
+  /** Tooltip on each row's grip, e.g. "Drag to reorder". */
+  dragLabel?: string;
 }
+
+const noReorder = () => {};
 
 export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
   options,
@@ -30,6 +39,8 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
   onOptionPreview,
   onPreviewEnd,
   portal = false,
+  onReorder,
+  dragLabel,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -37,6 +48,14 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
   const menuRef = useRef<HTMLDivElement>(null);
   const [menuPos, setMenuPos] = useState<{ top: number; left: number } | null>(
     null
+  );
+  const sortable = onReorder !== undefined;
+  // A lifted row ends the hover preview of toggling it.
+  const sort = useSortableRows(
+    menuRef,
+    options.map((option) => option.value),
+    onReorder ?? noReorder,
+    onPreviewEnd,
   );
 
   // Position the portalled menu under the toggle, clamped to the
@@ -120,7 +139,9 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
           const menu = (
         <div
           ref={menuRef}
-          className={`multi-select-menu${portal ? " is-portalled" : ""}`}
+          className={`multi-select-menu${portal ? " is-portalled" : ""}${
+            sort.sorting ? " is-sorting" : ""
+          }`}
           role="menu"
           style={
             portal
@@ -133,7 +154,7 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
               : undefined
           }
         >
-          {options.map((option) => {
+          {options.map((option, index) => {
             const checked = selectedValues.includes(option.value);
             return (
               <button
@@ -141,11 +162,17 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
                 type="button"
                 role="menuitemcheckbox"
                 aria-checked={checked}
-                className={`multi-select-option${checked ? " is-selected" : ""}`}
-                onMouseEnter={() => onOptionPreview?.(option.value)}
+                className={`multi-select-option${checked ? " is-selected" : ""}${
+                  sortable ? " is-sortable" : ""
+                }${sort.liftedIndex === index ? " is-lifted" : ""}`}
+                {...(sortable ? sort.rowProps(index) : {})}
+                onMouseEnter={() => {
+                  if (!sort.sorting) onOptionPreview?.(option.value);
+                }}
                 onMouseLeave={onPreviewEnd}
                 onClick={(e) => {
                   e.stopPropagation();
+                  if (sort.clickEndsDrag()) return;
                   handleOptionToggle(option.value);
                 }}
               >
@@ -153,6 +180,15 @@ export const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
                   {checked ? "✓" : ""}
                 </span>
                 <span className="multi-select-label">{option.label}</span>
+                {sortable && (
+                  <span
+                    className="multi-select-grip"
+                    aria-hidden="true"
+                    title={dragLabel}
+                  >
+                    <DragIndicatorIcon style={{ fontSize: 14 }} />
+                  </span>
+                )}
               </button>
             );
           })}

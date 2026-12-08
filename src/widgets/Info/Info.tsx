@@ -125,7 +125,7 @@ export const Info: React.FC<InfoProps> = ({
   const scaledFontSize = useScaledPx(fontSize);
 
   // The rows that will actually render, top to bottom - the user's
-  // stored order (drag-reordered from the right-click Fields submenu),
+  // stored order (dragged into place in the edit panel's Fields list),
   // minus fields switched off or empty for this film. Built as a list
   // rather than as inline conditionals so the type-in timing below can
   // be computed from the visible lines - with fields switchable off, DOM

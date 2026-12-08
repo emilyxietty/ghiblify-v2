@@ -212,6 +212,7 @@
         "quote": "台词"
       },
       "infoFieldsLabel": "字段",
+      "infoFieldsDragHint": "拖动以重新排序",
       "typeInSpeed": "打字速度",
       "typeInSpeedAria": "打字速度",
       "weatherUnitAria": "切换摄氏/华氏",

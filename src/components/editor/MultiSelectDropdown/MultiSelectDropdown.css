@@ -150,6 +150,44 @@
     background: rgba(255, 255, 255, 0.3);
 }
 
+/* Sortable variant (onReorder). Press-and-move anywhere on a row lifts
+   it - the grip is the affordance, not the only handle - and the others
+   slide via transform to open its landing slot. */
+.multi-select-option.is-sortable {
+    position: relative;
+    cursor: grab;
+    touch-action: none;
+    transition: background 110ms ease, transform 140ms ease;
+}
+
+.multi-select-grip {
+    margin-left: auto;
+    padding-left: 12px;
+    display: inline-flex;
+    flex-shrink: 0;
+    opacity: 0.4;
+    transition: opacity 110ms ease;
+}
+
+.multi-select-option:hover .multi-select-grip,
+.multi-select-option.is-lifted .multi-select-grip {
+    opacity: 0.85;
+}
+
+/* Lifted row: rides the pointer (no transform transition, or it lags),
+   floats above its neighbours, and reads as picked up. */
+.multi-select-option.is-lifted {
+    transition: background 110ms ease;
+    cursor: grabbing;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.multi-select-menu.is-sorting .multi-select-option {
+    cursor: grabbing;
+}
+
 /* Portalled variant: JS supplies fixed coordinates, so the in-flow
    anchoring must not fight it. */
 .multi-select-menu.is-portalled {
