@@ -7,6 +7,37 @@ notes — so this stays as a developer-facing changelog only.
 When bumping the version: update `package.json` + `public/manifest.json`,
 then prepend an entry here.
 
+## 2.5.6 — 2026-12-10
+
+**Backgrounds**
+- New tabs open on their picture almost at once. Each tab downloads the
+  next tab's picture while you use it, and the page paints it before the
+  rest of the app has loaded, straight from the browser's cache: about
+  30 ms instead of about half a second. The first tab after installing,
+  updating or clearing the cache still loads it the old way.
+- The eight films missing from Studio Ghibli's stills page are in: Only
+  Yesterday, Ocean Waves, On Your Mark, My Neighbors the Yamadas,
+  Ghiblies Episode 2, Tales from Earthsea, The Red Turtle and Earwig and
+  the Witch. 378 stills, all marked New.
+
+**Film info**
+- Drag the rows in its Fields list to change their order. It had been
+  stuck since the right-click menu went away; the hint on each row's
+  grip is back in every language too.
+- Quotes for six of the new films. The Red Turtle, which has no
+  dialogue, shows its Japanese poster tagline instead.
+
+**Widgets**
+- Widgets that are on when a tab opens appear with the page instead of
+  fading in about a fifth of a second behind it. Switching one on still
+  fades it in.
+- Weather shows its last reading, if it's under three hours old, while it
+  fetches a fresh one, instead of a loading placeholder. A failed refresh
+  keeps that reading up.
+- Sticky notes show their formatting (headings, checklists, colours) from
+  the first frame, instead of plain text for a moment after the extension
+  loads or updates.
+
 ## 2.5.5 — 2026-12-01
 
 **Pomodoro**
