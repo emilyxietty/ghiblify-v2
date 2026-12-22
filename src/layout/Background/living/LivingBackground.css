@@ -1,0 +1,13 @@
+.living-background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 400ms ease;
+    pointer-events: none;
+}
+
+.living-background.is-ready {
+    opacity: 1;
+}

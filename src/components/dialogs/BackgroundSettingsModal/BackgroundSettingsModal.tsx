@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CheckIcon } from "../../ui/Icons/Icons";
 import { ContextMenu } from "../../ui/ContextMenu/ContextMenu";
+import { livingIdOf } from "../../../config/livingBackgrounds";
 import { assetUrl } from "../../../utils/assetUrl";
 import { Z_FLOATING } from "../../../utils/zLayers";
 import { useAppContext } from "../../../contexts/AppContext";
@@ -838,7 +839,11 @@ export const BackgroundSettingsModal: React.FC<
                           )}
                           {isAnimated && (
                             <span className="bg-badge">
-                              {t("background.modal.animatedBadge")}
+                              {t(
+                                livingIdOf(url)
+                                  ? "background.modal.livingBadge"
+                                  : "background.modal.animatedBadge",
+                              )}
                             </span>
                           )}
                         </div>

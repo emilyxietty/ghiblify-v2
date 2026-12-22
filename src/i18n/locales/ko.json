@@ -586,7 +586,8 @@
       "unfavoriteOneAria": "이 이미지를 즐겨찾기에서 제거",
       "animatedTitle": "애니메이션",
       "animatedSub": "{{count}}개의 움직이는 이미지를 정지 이미지와 함께 표시합니다",
-      "animatedBadge": "GIF"
+      "animatedBadge": "GIF",
+      "livingBadge": "인터랙티브"
     },
     "rotation": {
       "label": "새 배경",

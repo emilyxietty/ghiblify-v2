@@ -586,7 +586,8 @@
       "unfavoriteOneAria": "この画像をお気に入りから削除",
       "animatedTitle": "アニメーション",
       "animatedSub": "{{count}}枚の動く画像を静止画と混ぜて表示します",
-      "animatedBadge": "GIF"
+      "animatedBadge": "GIF",
+      "livingBadge": "インタラクティブ"
     },
     "rotation": {
       "label": "背景の切り替え",

@@ -72,6 +72,7 @@ src/
 ├── config/
 │   ├── widgetConfig.ts                # widget registry: defaults, constraints, controls
 │   ├── avatarConfig.ts                # Ghibli character avatars
+│   ├── livingBackgrounds.ts           # which stills are interactive
 │   └── appConfig.ts                   # sidebar width, trigger zones, etc.
 ├── hooks/
 │   ├── useBackground.ts               # picks a random film background
@@ -90,6 +91,7 @@ src/
 │   └── overlays/                      # ambient page-level pieces (CursorEffect, RightDockGuide, …)
 ├── layout/
 │   ├── Background/, LeftSidebar/      # full-bleed layout pieces
+│   │   └── living/                    # WebGL stills that react to the cursor
 │   ├── RightSidebar/                  # bookmarks slide-out panel
 │   └── RightDock/                     # dock surface + dock widget wrapper
 └── widgets/

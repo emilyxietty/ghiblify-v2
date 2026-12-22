@@ -112,6 +112,19 @@ The v1 blob (a per-second count plus a `leader` tab id) and the older `pomodoro_
 4. Pick a random link that isn't the current one
 5. Return `{ currentBackground, filmTitle, loading }`
 
+### Living backgrounds
+
+Nine stills move by themselves and react to the cursor: eyes follow it, water ripples, steam parts. `config/livingBackgrounds.ts` lists them. Their library entries are ordinary ghibli.jp URLs under `animated`, so favourites and selections treat them like any other image. WebGL may not read pixels from that host, so each still also ships in `public/assets/backgrounds/`.
+
+`Background.tsx` lays `living/LivingBackground.tsx`, a canvas, over the plain picture inside `.background-filter`, so filters and parallax apply to both. The engine (`living/livingImage.ts`) is a separate chunk that loads once the page is idle. If WebGL2 is missing or anything fails, or the user prefers reduced motion, the plain picture is what shows.
+
+- `scenes.ts` holds one recipe per still, in the still's own 1920x1038 pixels: water shapes and paint colours, a point on each pupil.
+- `eyes.ts` cuts the pupils out of the still and paints the white in behind them, so nothing is drawn by hand.
+- Water is drawn at twelve frames a second in the film's own style: `ink` and `line` for Ponyo's outlines, `tint` for Spirited Away's soft pastels.
+- The loop stops when only eyes are in the picture and they have settled, and slows to 20 frames a second when nobody touches the water.
+
+To add one: put the still in `public/assets/backgrounds/`, its id in `LIVING_IDS`, a recipe in `SCENES`, and move its URL from `links` to `animated` in `background.json`.
+
 `useInfoConfig.ts` separately fetches `movie_metadata.json` and exposes title/year/quote/etc. for the Info widget.
 
 Both files live in `public/` so Vite copies them into `dist/`. Because they are fetched by an extension page, they do not need `web_accessible_resources` unless a normal web page also needs access.

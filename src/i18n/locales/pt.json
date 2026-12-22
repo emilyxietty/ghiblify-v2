@@ -580,7 +580,8 @@
       "unfavoriteOneAria": "Remover esta imagem dos favoritos",
       "animatedTitle": "Animados",
       "animatedSub": "{{count}} imagens em movimento, misturadas às estáticas",
-      "animatedBadge": "GIF"
+      "animatedBadge": "GIF",
+      "livingBadge": "Interativo"
     },
     "rotation": {
       "label": "Novo fundo",

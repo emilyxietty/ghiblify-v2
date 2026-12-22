@@ -390,9 +390,7 @@ export const useBackground = () => {
         // the right-click menu on a custom background).
         let resolvedMetadata = metadataData[selected.sourceTitle];
         if (!resolvedMetadata && selected.sourceTitle === "__favorites__") {
-          const originSource = bgData.sources.find((s) =>
-            s.links.includes(selected!.link)
-          );
+          const originSource = sourceOf(selected.link);
           if (originSource) {
             resolvedMetadata = metadataData[originSource.title];
           }
