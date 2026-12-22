@@ -1,6 +1,8 @@
 import React, { useEffect, useRef } from "react";
 import { BackgroundFilters, useAppContext } from "../../contexts/AppContext";
+import { livingIdOf } from "../../config/livingBackgrounds";
 import { useT } from "../../i18n/i18n";
+import { LivingBackground } from "./living/LivingBackground";
 import "./Background.css";
 
 interface BackgroundProps {
@@ -22,6 +24,8 @@ const FADE_MS = 280;
 // Painted by public/boot-background.js before this bundle loaded. Absent in
 // the web demo, which does not ship that script.
 const bootLayer = document.getElementById("boot-background");
+
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 export const Background: React.FC<BackgroundProps> = ({
   children,
@@ -112,6 +116,8 @@ export const Background: React.FC<BackgroundProps> = ({
 
   instantRef.current ??= currentBackground === bootLayer?.dataset.src;
 
+  const livingId = reducedMotion.matches ? null : livingIdOf(currentBackground);
+
   const backgroundFilterStyle: React.CSSProperties = {
     backgroundImage: `url(${currentBackground})`,
     filter: `blur(${backgroundFilters.blur}px) brightness(${backgroundFilters.brightness}%) contrast(${backgroundFilters.contrast}%) saturate(${backgroundFilters.saturation}%)`,
@@ -131,7 +137,15 @@ export const Background: React.FC<BackgroundProps> = ({
           backgroundParallax ? " background-parallax" : ""
         }${instantRef.current ? " background-instant" : ""}`}
         style={backgroundFilterStyle}
-      />
+      >
+        {livingId && (
+          <LivingBackground
+            key={currentBackground}
+            id={livingId}
+            src={currentBackground}
+          />
+        )}
+      </div>
       <div className="background-content">
         {React.Children.map(children, (child) => {
           if (React.isValidElement(child)) {

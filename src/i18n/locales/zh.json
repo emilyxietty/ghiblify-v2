@@ -586,7 +586,8 @@
       "unfavoriteOneAria": "从收藏中移除此图片",
       "animatedTitle": "动态",
       "animatedSub": "{{count}} 张动图，与静态图片一起轮播",
-      "animatedBadge": "GIF"
+      "animatedBadge": "GIF",
+      "livingBadge": "互动"
     },
     "rotation": {
       "label": "更换背景",
