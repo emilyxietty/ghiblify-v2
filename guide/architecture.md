@@ -114,7 +114,7 @@ The v1 blob (a per-second count plus a `leader` tab id) and the older `pomodoro_
 
 ### Living backgrounds
 
-Nine stills move by themselves and react to the cursor: eyes follow it, water ripples, steam parts. `config/livingBackgrounds.ts` lists them. Their library entries are ordinary ghibli.jp URLs under `animated`, so favourites and selections treat them like any other image. WebGL may not read pixels from that host, so each still also ships in `public/assets/backgrounds/`.
+Nine stills move by themselves and react to the cursor: eyes follow it, water ripples, steam parts. `config/livingBackgrounds.ts` lists them. WebGL has to read their pixels, which ghibli.jp does not allow, so they are served from `emilyxietty.github.io/ghiblify/backgrounds/<film>/` and listed under `animated` in `background.json` like any moving image. `URL_REMAP` in `backgroundStorage.ts` carries favourites and selections over from their old ghibli.jp URLs.
 
 `Background.tsx` lays `living/LivingBackground.tsx`, a canvas, over the plain picture inside `.background-filter`, so filters and parallax apply to both. The engine (`living/livingImage.ts`) is a separate chunk that loads once the page is idle. If WebGL2 is missing or anything fails, or the user prefers reduced motion, the plain picture is what shows.
 
@@ -123,7 +123,7 @@ Nine stills move by themselves and react to the cursor: eyes follow it, water ri
 - Water is drawn at twelve frames a second in the film's own style: `ink` and `line` for Ponyo's outlines, `tint` for Spirited Away's soft pastels.
 - The loop stops when only eyes are in the picture and they have settled, and slows to 20 frames a second when nobody touches the water.
 
-To add one: put the still in `public/assets/backgrounds/`, its id in `LIVING_IDS`, a recipe in `SCENES`, and move its URL from `links` to `animated` in `background.json`.
+To add one: push the unmodified still to `ghiblify/backgrounds/<film>/` in the site repo, put its id in `LIVING_IDS` and a recipe in `SCENES`, and in `background.json` replace its ghibli.jp URL in `links` with the new one in `animated` and `added`. Add the old URL to `URL_REMAP`.
 
 `useInfoConfig.ts` separately fetches `movie_metadata.json` and exposes title/year/quote/etc. for the Info widget.
 

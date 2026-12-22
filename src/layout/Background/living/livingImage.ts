@@ -207,6 +207,7 @@ export class LivingImage {
     )
       throw new Error("This browser cannot run living backgrounds");
     const img = new Image();
+    img.crossOrigin = "anonymous";
     img.src = file;
     await img.decode();
     const scene = SCENES[id];

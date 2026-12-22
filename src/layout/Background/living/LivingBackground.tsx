@@ -1,16 +1,19 @@
 import React, { useEffect, useRef, useState } from "react";
 import type { LivingId } from "../../../config/livingBackgrounds";
-import { assetUrl } from "../../../utils/assetUrl";
 import type { LivingImage } from "./livingImage";
 import "./LivingBackground.css";
 
 interface LivingBackgroundProps {
   id: LivingId;
+  src: string;
 }
 
 /** The moving version of a still, laid exactly over the plain one. That one
  *  stays underneath, and is what shows when this cannot run. */
-export const LivingBackground: React.FC<LivingBackgroundProps> = ({ id }) => {
+export const LivingBackground: React.FC<LivingBackgroundProps> = ({
+  id,
+  src,
+}) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [ready, setReady] = useState(false);
 
@@ -26,11 +29,7 @@ export const LivingBackground: React.FC<LivingBackgroundProps> = ({ id }) => {
       try {
         const { LivingImage } = await import("./livingImage");
         if (cancelled) return;
-        const opened = await LivingImage.open(
-          canvas,
-          id,
-          assetUrl(`assets/backgrounds/${id}.jpg`),
-        );
+        const opened = await LivingImage.open(canvas, id, src);
         if (cancelled) return opened.dispose();
         picture = opened;
         setReady(true);
@@ -47,7 +46,7 @@ export const LivingBackground: React.FC<LivingBackgroundProps> = ({ id }) => {
       canvas.removeEventListener("webglcontextlost", onLost);
       picture?.dispose();
     };
-  }, [id]);
+  }, [id, src]);
 
   return (
     <canvas

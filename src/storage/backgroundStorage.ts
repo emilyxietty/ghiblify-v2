@@ -470,6 +470,27 @@ const URL_REMAP: Record<string, string> = {
     "howls-moving-castle/Howl-s-Moving-Castle-Wallpaper-studio-ghibli-43697665-1920-1080.webp",
   "https://wallpaper.dog/large/20497080.jpg":
     "kikis-delivery-service/20497080.webp",
+
+  // The interactive stills. ghibli.jp does not let another page read their
+  // pixels, which is what makes them move.
+  "https://www.ghibli.jp/gallery/chihiro043.jpg":
+    "spirited-away/chihiro043.jpg",
+  "https://www.ghibli.jp/gallery/ponyo005.jpg":
+    "ponyo/ponyo005.jpg",
+  "https://www.ghibli.jp/gallery/chihiro015.jpg":
+    "spirited-away/chihiro015.jpg",
+  "https://www.ghibli.jp/gallery/chihiro014.jpg":
+    "spirited-away/chihiro014.jpg",
+  "https://www.ghibli.jp/gallery/totoro030.jpg":
+    "my-neighbour-totoro/totoro030.jpg",
+  "https://www.ghibli.jp/gallery/totoro044.jpg":
+    "my-neighbour-totoro/totoro044.jpg",
+  "https://www.ghibli.jp/gallery/ponyo016.jpg":
+    "ponyo/ponyo016.jpg",
+  "https://www.ghibli.jp/gallery/ponyo042.jpg":
+    "ponyo/ponyo042.jpg",
+  "https://www.ghibli.jp/gallery/chihiro016.jpg":
+    "spirited-away/chihiro016.jpg",
 };
 
 const migrateRemappedUrls = () => {

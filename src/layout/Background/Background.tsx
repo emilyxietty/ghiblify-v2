@@ -138,7 +138,13 @@ export const Background: React.FC<BackgroundProps> = ({
         }${instantRef.current ? " background-instant" : ""}`}
         style={backgroundFilterStyle}
       >
-        {livingId && <LivingBackground key={livingId} id={livingId} />}
+        {livingId && (
+          <LivingBackground
+            key={currentBackground}
+            id={livingId}
+            src={currentBackground}
+          />
+        )}
       </div>
       <div className="background-content">
         {React.Children.map(children, (child) => {

@@ -1,6 +1,6 @@
 {
   "default": {
-    "link": "https://www.ghibli.jp/gallery/chihiro015.jpg",
+    "link": "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro015.jpg",
     "source": "spirited away"
   },
   "added": {
@@ -420,15 +420,15 @@
       "https://www.ghibli.jp/gallery/aya050.jpg"
     ],
     "2026-12-22": [
-      "https://www.ghibli.jp/gallery/chihiro043.jpg",
-      "https://www.ghibli.jp/gallery/ponyo005.jpg",
-      "https://www.ghibli.jp/gallery/chihiro015.jpg",
-      "https://www.ghibli.jp/gallery/chihiro014.jpg",
-      "https://www.ghibli.jp/gallery/totoro030.jpg",
-      "https://www.ghibli.jp/gallery/totoro044.jpg",
-      "https://www.ghibli.jp/gallery/ponyo016.jpg",
-      "https://www.ghibli.jp/gallery/ponyo042.jpg",
-      "https://www.ghibli.jp/gallery/chihiro016.jpg"
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro043.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/ponyo005.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro015.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro014.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/totoro030.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/totoro044.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/ponyo016.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/ponyo042.jpg",
+      "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro016.jpg"
     ]
   },
   "sources": [
@@ -503,10 +503,10 @@
         "https://www.ghibli.jp/gallery/chihiro050.jpg"
       ],
       "animated": [
-        "https://www.ghibli.jp/gallery/chihiro014.jpg",
-        "https://www.ghibli.jp/gallery/chihiro015.jpg",
-        "https://www.ghibli.jp/gallery/chihiro016.jpg",
-        "https://www.ghibli.jp/gallery/chihiro043.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro014.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro015.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro016.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/chihiro043.jpg",
         "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/F.G.A.P05.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/razd1ERwheVC8.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/spirited-away/d88b335ce13bab84bc018f4e486da278.webp",
@@ -600,9 +600,9 @@
         "https://www.ghibli.jp/gallery/ponyo050.jpg"
       ],
       "animated": [
-        "https://www.ghibli.jp/gallery/ponyo005.jpg",
-        "https://www.ghibli.jp/gallery/ponyo016.jpg",
-        "https://www.ghibli.jp/gallery/ponyo042.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/ponyo005.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/ponyo016.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/ponyo042.jpg",
         "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/bubble-afloat.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/moonlit-sea.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/ponyo/flooded-house.webp",
@@ -807,8 +807,8 @@
         "https://www.ghibli.jp/gallery/totoro050.jpg"
       ],
       "animated": [
-        "https://www.ghibli.jp/gallery/totoro030.jpg",
-        "https://www.ghibli.jp/gallery/totoro044.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/totoro030.jpg",
+        "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/totoro044.jpg",
         "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/tumblr_72c4620bb9b0d9b2bd705419df648242_4e193d39_540.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/84ba119fa9ae4dde816163ddde12e0be.webp",
         "https://emilyxietty.github.io/ghiblify/backgrounds/my-neighbour-totoro/my-neighbor-totoro-tree.webp",
