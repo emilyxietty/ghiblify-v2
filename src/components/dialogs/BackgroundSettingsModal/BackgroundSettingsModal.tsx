@@ -7,6 +7,7 @@ import { assetUrl } from "../../../utils/assetUrl";
 import { Z_FLOATING } from "../../../utils/zLayers";
 import { useAppContext } from "../../../contexts/AppContext";
 import { useT } from "../../../i18n/i18n";
+import { useFilmTexts } from "../../../i18n/filmText";
 import { FavoriteBorderIcon, FavoriteIcon } from "../../ui/Icons/Icons";
 import {
   migrateToImageSelection,
@@ -97,8 +98,18 @@ export const BackgroundSettingsModal: React.FC<
     setBackgroundAnimatedOnly,
   } = useAppContext();
   //   const [showBackgroundSettings, setShowBackgroundSettings] = useState(false);
-  const [movies, setMovies] = useState<Array<{ key: string; title: string }>>(
-    [],
+  const [englishMovies, setMovies] = useState<
+    Array<{ key: string; title: string }>
+  >([]);
+  // Only the shown name is translated; films are matched by key.
+  const filmTexts = useFilmTexts();
+  const movies = React.useMemo(
+    () =>
+      englishMovies.map((m) => ({
+        key: m.key,
+        title: filmTexts?.[m.key]?.title || m.title,
+      })),
+    [englishMovies, filmTexts],
   );
   const [availableBackgroundTitles, setAvailableBackgroundTitles] = useState<
     Set<string>

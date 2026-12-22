@@ -64,6 +64,8 @@ const url = chrome.runtime.getURL("background.json");
 const data = await fetch(url).then((r) => r.json());
 ```
 
+After adding a film or quote to `movie_metadata.json`, add it at the same position in every `public/film_text/<locale>.json` and run `pnpm check:film-text`. Quotes are matched by position, so a gap would pair a quote with the wrong translation.
+
 Keep runtime-fetched JSON in `public/` so it is copied into `dist/`. An extension page can fetch its own packaged resources without `web_accessible_resources`; that manifest entry is only needed when a normal web page needs access.
 
 ## The build output is the extension

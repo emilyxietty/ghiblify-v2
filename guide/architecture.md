@@ -127,7 +127,9 @@ To add one: push the unmodified still to `ghiblify/backgrounds/<film>/` in the s
 
 `useInfoConfig.ts` separately fetches `movie_metadata.json` and exposes title/year/quote/etc. for the Info widget.
 
-Both files live in `public/` so Vite copies them into `dist/`. Because they are fetched by an extension page, they do not need `web_accessible_resources` unless a normal web page also needs access.
+`movie_metadata.json` is the English text and the film keys. The other languages' titles, running times and quotes are in `film_text/<locale>.json`, under the same keys with quotes in the same order. `useFilmTexts` (`i18n/filmText.ts`) fetches only the active language's file; anything missing from it falls back to English. `useInfoConfig` keeps the index of the picked quote, so switching language translates the quote on screen instead of picking another.
+
+These files live in `public/` so Vite copies them into `dist/`. Because they are fetched by an extension page, they do not need `web_accessible_resources` unless a normal web page also needs access.
 
 ## File structure invariants
 

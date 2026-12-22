@@ -6,6 +6,7 @@ import {
   type InfoFieldKey,
 } from "../../config/widgetConfig";
 import { useScaledPx } from "../../utils/viewportScale";
+import { getIntlLocale } from "../../i18n/i18n";
 import "./Info.css";
 
 interface InfoProps {
@@ -74,6 +75,15 @@ const useLineTypeIn = (
     timer.current = null;
   };
 
+  // Must stay above the restart below. On a reset, `tick` is still the old
+  // text's count here, and shorter new text would stop the new timer.
+  useEffect(() => {
+    if (tick < total) return;
+    stop();
+    // Done for good, so a field switched on later shows whole.
+    setTick(Number.MAX_SAFE_INTEGER);
+  }, [tick, total]);
+
   useEffect(() => {
     setTick(0);
     if (!enabled) return;
@@ -89,10 +99,6 @@ const useLineTypeIn = (
     return stop;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resetKey, enabled, msPerChar]);
-
-  useEffect(() => {
-    if (tick >= total) stop();
-  }, [tick, total]);
 
   if (!enabled) {
     return { counts: lines.map((line) => line.length), activeIndex: -1 };
@@ -139,7 +145,9 @@ export const Info: React.FC<InfoProps> = ({
   };
   const rows = resolveInfoFieldOrder(settings.infoFieldOrder)
     .filter((key) => infoFields[key] && textFor[key])
-    .map((key) => ({ key, text: textFor[key] }));
+    .map((key) => ({ key, text: textFor[key] }))
+    // In Japanese the two titles are the same words; show them once.
+    .filter((row, i, all) => all.findIndex((r) => r.text === row.text) === i);
 
   // Type-in is a canvas affordance: the dock copy has never typed (the
   // shell only opts the canvas in), and a dock column re-typing the
@@ -166,7 +174,11 @@ export const Info: React.FC<InfoProps> = ({
           children are blockified, so the inline box has to be a level
           deeper than the row itself. */}
       {rows.map((row, i) => (
-        <div className="info-item" key={row.key}>
+        <div
+          className="info-item"
+          key={row.key}
+          lang={row.key === "japaneseTitle" ? "ja" : getIntlLocale()}
+        >
           <span className="info-item-text">
             <span
               className={`info-item-typed${

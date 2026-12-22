@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useFilmTexts } from "../i18n/filmText";
 
 interface MovieMetadata {
   title: string;
@@ -12,8 +13,17 @@ interface MovieMetadataData {
   [key: string]: MovieMetadata;
 }
 
+interface FilmPick {
+  key: string;
+  metadata: MovieMetadata;
+  /** An index, not the text, so a language switch keeps the same quote. */
+  quoteIndex: number;
+}
+
+/** `filmTitle` is the English title, which doubles as the lookup key. */
 export const useInfoConfig = (filmTitle?: string) => {
-  const [movieData, setMovieData] = useState<MovieMetadata | null>(null);
+  const [film, setFilm] = useState<FilmPick | null>(null);
+  const filmTexts = useFilmTexts();
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -42,13 +52,14 @@ export const useInfoConfig = (filmTitle?: string) => {
 
         if (filmKey) {
           const metadata = metadataData[filmKey];
-          // Pick a random quote
-          const randomQuote =
-            metadata.quotes[Math.floor(Math.random() * metadata.quotes.length)];
-          setMovieData({ ...metadata, quotes: [randomQuote] });
+          setFilm({
+            key: filmKey,
+            metadata,
+            quoteIndex: Math.floor(Math.random() * metadata.quotes.length),
+          });
         } else {
           console.warn(`No metadata found for film: ${filmTitle}`);
-          setMovieData(null);
+          setFilm(null);
         }
 
         setLoading(false);
@@ -61,12 +72,16 @@ export const useInfoConfig = (filmTitle?: string) => {
     loadMovieData();
   }, [filmTitle]);
 
+  const metadata = film?.metadata;
+  const text = film ? filmTexts?.[film.key] : undefined;
+  const quoteIndex = film?.quoteIndex ?? 0;
+
   return {
-    titlejp: movieData?.titlejp || "",
-    title: movieData?.title || "",
-    year: movieData?.year || "",
-    screentime: movieData?.screentime || "",
-    quote: movieData?.quotes?.[0] || "",
-    loading,
+    titlejp: metadata?.titlejp || "",
+    title: text?.title || metadata?.title || "",
+    year: metadata?.year || "",
+    screentime: text?.screentime || metadata?.screentime || "",
+    quote: text?.quotes?.[quoteIndex] || metadata?.quotes[quoteIndex] || "",
+    loading: loading || !filmTexts,
   };
 };

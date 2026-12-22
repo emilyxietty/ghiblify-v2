@@ -51,6 +51,11 @@
     white-space: break-spaces;
 }
 
+/* Korean puts spaces between words, so wrap there instead of mid-word. */
+.info-item:lang(ko) {
+    word-break: keep-all;
+}
+
 /* Stable formatting context for the paint-only highlight layer. This is
    present in every state, so toggling highlight/frost cannot reflow text. */
 .info-item-text {

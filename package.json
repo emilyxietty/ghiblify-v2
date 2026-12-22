@@ -15,6 +15,7 @@
     "build:demo": "BUILD_TARGET=web vite build",
     "sync:demo": "node scripts/sync-demo.mjs",
     "deploy:demo": "pnpm build:demo && pnpm sync:demo",
+    "check:film-text": "node scripts/check-film-text.mjs",
     "preview": "vite preview"
   },
   "keywords": [],

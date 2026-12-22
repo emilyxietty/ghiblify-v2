@@ -76,7 +76,7 @@ src/
 │   └── appConfig.ts                   # sidebar width, trigger zones, etc.
 ├── hooks/
 │   ├── useBackground.ts               # picks a random film background
-│   ├── useInfoConfig.ts               # film metadata for Info widget
+│   ├── useInfoConfig.ts               # film metadata + translated film text for Info widget
 │   ├── useWeather.ts                  # Open-Meteo fetch + cache for Weather widget
 │   └── useWidgetSettings.ts           # surface-aware (canvas/dock) settings read + write
 ├── storage/

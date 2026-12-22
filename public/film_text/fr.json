@@ -1,0 +1,394 @@
+{
+  "spirited away": {
+    "title": "Le Voyage de Chihiro",
+    "screentime": "125 min",
+    "quotes": [
+      "« Va, maintenant, et ne te retourne pas. » - Haku",
+      "« Arrête de râler. C’est amusant d’emménager ailleurs, c’est une aventure. » - Yuko Ogino",
+      "« Vous n’avez toujours pas remarqué qu’on a remplacé ce que vous avez de plus précieux. » - Haku",
+      "« C’est comme ça que Yubaba te contrôle... en te volant ton nom. » - Haku",
+      "« Quelque chose que tu ne reconnaîtrais pas. Ça s’appelle l’amour. » - Kamaji",
+      "« Ce qu’on a vécu ne s’oublie jamais, même si on n’arrive pas à s’en souvenir. » - Zeniba",
+      "« Il faut que je parte d’ici. Un jour, je monterai dans ce train. » - Lin",
+      "« Je ne partirai pas tant que vous ne m’aurez pas donné du travail ! » - Chihiro",
+      "« Ne vous en faites pas ! Papa est là, avec ses cartes de crédit et du liquide. » - Akio Ogino",
+      "« Quand on a rencontré quelqu’un, on ne l’oublie jamais vraiment. Il faut juste un peu de temps pour que les souvenirs reviennent. » - Zeniba",
+      "« On m’offre enfin un bouquet, et c’est un cadeau d’adieu. C’est déprimant. » - Chihiro"
+    ]
+  },
+  "ponyo": {
+    "title": "Ponyo sur la falaise",
+    "screentime": "101 min",
+    "quotes": [
+      "« Il ne faut jamais juger les autres sur leur apparence. » - Lisa",
+      "« Tu n’es pas occupé, tu as cinq ans ! » - Koichi",
+      "« Ne t’inquiète pas, Ponyo. Quoi qu’il arrive, je te protégerai. C’est promis. » - Sosuke",
+      "« Elle est grande et belle, mais elle peut faire très peur. » - Tomoko",
+      "« Je laisserais bien un poisson me lécher si ça pouvait me sortir de ce fauteuil roulant. » - Akiko",
+      "« Je propose de commencer par le dessert et de remonter. C’est une journée à l’envers ! » - Lisa",
+      "« J’aime Ponyo, qu’elle soit un poisson, une humaine ou quelque chose entre les deux. » - Sosuke",
+      "« La vie est mystérieuse et incroyable, mais on a du travail, et j’ai besoin que vous restiez calmes tous les deux. » - Lisa",
+      "« Ponyo aime Sosuke ! » - Ponyo",
+      "« Du jambon ! » - Ponyo"
+    ]
+  },
+  "arietty": {
+    "title": "Arrietty, le petit monde des chapardeurs",
+    "screentime": "94 min",
+    "quotes": [
+      "« Parfois, il faut se battre pour ce qui en vaut la peine. » - Arrietty",
+      "« Quand je t’ai vue, j’ai seulement voulu trouver un moyen de te protéger. » - Sho",
+      "« On nous a vus, et les chapardeurs ne doivent pas être vus ! » - Arrietty",
+      "« Il se passe des choses étranges ici, et je sais pourquoi. » - Haru",
+      "« Tu fais partie de moi, maintenant. Je ne t’oublierai jamais. » - Sho",
+      "« Mon cœur est plus fort maintenant, parce que tu y es. » - Sho",
+      "« Nous sommes des chapardeurs. Nous empruntons du savon, des biscuits, du sucre, des choses qui ne manqueront pas aux humains. » - Arrietty",
+      "« On nous a vus. Il faut déménager. » - Pod",
+      "« Du sucre ! Du vrai sucre ! Ça faisait des mois qu’on n’en avait pas eu. » - Homily",
+      "« Spiller connaît bon endroit. Autres chapardeurs là-bas. » - Spiller"
+    ]
+  },
+  "howl's moving castle": {
+    "title": "Le Château ambulant",
+    "screentime": "119 min",
+    "quotes": [
+      "« Ravie de t’avoir rencontré, même si tu es le légume que j’aime le moins. » - Sophie",
+      "« S’il y a une chose sur laquelle on peut compter, c’est que les cœurs changent. » - Navet",
+      "« Ce n’est pas facile d’être vieille. » - Sophie",
+      "« J’abandonne. À quoi bon vivre si je ne peux pas être beau ? » - Hauru",
+      "« On dit que le meilleur feu brûle le plus fort quand tout va au plus mal. » - Sophie",
+      "« Tiens, voilà une autre malédiction : que tout ton bacon brûle ! » - Calcifer",
+      "« Te voilà, ma chérie. Pardon pour le retard, je t’ai cherchée partout. » - Hauru",
+      "« Un cœur, c’est un lourd fardeau. » - Sophie",
+      "« Toi qui as avalé une étoile filante, ô homme sans cœur, ton cœur sera bientôt mien. » - Sorcière des Landes",
+      "« J’ai assez fui, Sophie. Maintenant, j’ai quelque chose à protéger. C’est toi. » - Hauru",
+      "« Sophie, tes cheveux ont la couleur des étoiles. C’est magnifique. » - Hauru"
+    ]
+  },
+  "my neighbour totoro": {
+    "title": "Mon voisin Totoro",
+    "screentime": "86 min",
+    "quotes": [
+      "« Cache-toi ! Oups, je croyais que c’était un policier. Bonjour ! » - Satsuki",
+      "« Essayez de rire. Ce qui vous fait peur s’en ira. » - Tatsuo Kusakabe",
+      "« Je déteste les garçons ! Mais la cuisine de grand-mère, c’est ce que je préfère au monde. » - Satsuki",
+      "« Autrefois, les arbres et les hommes étaient bons amis. » - Tatsuo Kusakabe",
+      "« J’ai toujours voulu vivre dans une maison hantée. C’est le rêve de ma vie. » - Tatsuo Kusakabe",
+      "« Tu es Totoro ! Je parie que tu es Totoro. » - Mei",
+      "« À votre âge, je les voyais aussi. Ce sont les noiraudes. » - Grand-mère",
+      "« Hé ! Vous habitez une maison hantée ! » - Kanta",
+      "« Avec les légumes de mon potager, votre maman sera vite guérie. » - Grand-mère",
+      "« Je suis grande. Je ne pleure pas. » - Mei"
+    ]
+  },
+  "kiki's delivery service": {
+    "title": "Kiki la petite sorcière",
+    "screentime": "102 min",
+    "quotes": [
+      "« On vole avec notre esprit. » - Kiki",
+      "« Je peux peut-être rester et trouver d’autres gens gentils qui m’aimeront et m’accepteront comme je suis. » - Kiki",
+      "« On doit trouver notre propre inspiration, Kiki. Ce n’est pas toujours facile. » - Ursula",
+      "« Je dois peut-être trouver ma propre inspiration. Mais est-ce que je la trouverai un jour ? Est-ce que ça vaut toute cette peine ? » - Kiki",
+      "« Bon, premièrement : pas de panique ! Deuxièmement : pas de panique ! Et troisièmement : j’ai déjà dit pas de panique ? » - Jiji",
+      "« Suis ton cœur et garde le sourire. » - Kokiri",
+      "« C’était amusant de voler, jusqu’à ce que j’en fasse mon métier. » - Kiki",
+      "« Avant, je savais voler sans même y penser. » - Kiki",
+      "« Souris ! Il faut faire bonne impression. » - Kiki",
+      "« Voler, c’est ce que j’aime le plus au monde. » - Tombo"
+    ]
+  },
+  "castle in the sky": {
+    "title": "Le Château dans le ciel",
+    "screentime": "124 min",
+    "quotes": [
+      "« Ah, que veux-tu que je te dise ? Ils adorent le dessert, c’est tout. » - Dora",
+      "« Peu importe le nombre de vos armes, peu importe la puissance de votre technologie, le monde ne peut pas vivre sans amour. » - Sheeta",
+      "« J’en ai vraiment assez de votre incroyable stupidité. » - Muska",
+      "« La terre nous parle à tous, et si nous l’écoutons, nous pouvons comprendre. » - Papy Pomme",
+      "« Arrête de gigoter, espèce d’asticot ! » - Henri",
+      "« Bon sang ! Je déteste vraiment cet homme. » - Le général",
+      "« En avant toute ! » - Dora",
+      "« C’est l’heure. Quelle est ta réponse ? » - Muska",
+      "« Balse ! » - Sheeta et Pazu",
+      "« C’est mon père qui a pris cette photo. C’est une île volante qui s’appelle Laputa. » - Pazu",
+      "« Regardez ! On dirait que les gens sont des ordures ! » - Muska"
+    ]
+  },
+  "the wind rises": {
+    "title": "Le vent se lève",
+    "screentime": "126 min",
+    "quotes": [
+      "« L’inspiration ouvre les portes de l’avenir. » - Caproni",
+      "« Elle était belle, comme le vent. » - Caproni",
+      "« Prenez garde. C’est peut-être un rêve, mais on peut quand même y perdre la tête ! » - Caproni",
+      "« Bravo. Un beau rêve. » - Caproni",
+      "« Un été inoubliable. » - Castorp",
+      "« La vie est merveilleuse, n’est-ce pas ? » - Nahoko Satomi",
+      "« J’avais oublié à quoi ressemble un arc-en-ciel. » - Jiro Horikoshi",
+      "« Les avions sont de beaux rêves maudits, qui attendent que le ciel les engloutisse. » - Caproni",
+      "« Le vent se lève. Il faut tenter de vivre. » - Caproni",
+      "« Un artiste n’est créatif que dix ans. Vivez vos dix années pleinement. » - Caproni"
+    ]
+  },
+  "princess mononoke": {
+    "title": "Princesse Mononoké",
+    "screentime": "133 min",
+    "quotes": [
+      "« Regardez, tous ! Voilà à quoi ressemble la haine ! » - Ashitaka",
+      "« Vous voulez notre fer ? Extrayez-le vous-mêmes ! » - Un villageois",
+      "« Beurk, je sens l’humain. » - San",
+      "« Porter un regard que la haine n’obscurcit pas. » - Ashitaka",
+      "« Vis. Tu es belle. » - Ashitaka",
+      "« Tu ne peux pas changer ton destin. Mais tu peux aller à sa rencontre, si tu le choisis. » - Hii-sama",
+      "« Même si tous les arbres repoussent, ce ne sera plus sa forêt. » - San",
+      "« Jamais. Je ne pardonnerai jamais aux humains. » - San",
+      "« Au temps des anciens dieux, cette terre était couverte de forêts où, depuis des âges lointains, demeuraient les esprits des dieux. » - Narrateur",
+      "« La vie est souffrance. Elle est dure. Le monde est maudit. Et pourtant, on trouve des raisons de continuer à vivre. » - Osa",
+      "« Regardez bien, vous tous. Je vais vous montrer comment on tue un dieu. » - Dame Eboshi",
+      "« Les arbres hurlent en mourant, mais vous ne pouvez pas les entendre. » - Moro"
+    ]
+  },
+  "whisper of the heart": {
+    "title": "Si tu tends l’oreille",
+    "screentime": "111 min",
+    "quotes": [
+      "« Je ne veux pas être un poids ! Je veux être utile ! » - Shizuku",
+      "« Pourquoi change-t-on, je me le demande ? » - Shizuku",
+      "« Il y a toujours une voix en moi qui dit : “Ça ne se passera pas si bien que ça.” » - Shizuku",
+      "« N’attends pas la perfection du premier coup. » - Shiro",
+      "« C’est moi qui n’ai rien compris, pas vrai ? » - Shizuku",
+      "« Shizuku ! Je t’aime ! Veux-tu m’épouser ? » - Seiji",
+      "« Il faut trouver les pierres brutes qui sont en toi, puis les polir. » - Shiro",
+      "« Je pars à Crémone, pour devenir luthier. » - Seiji",
+      "« On a le droit d’être différent des autres. Mais ce chemin est plus difficile. » - Le père de Shizuku",
+      "« Je l’ai finie. La toute première histoire que j’aie jamais écrite. » - Shizuku"
+    ]
+  },
+  "porco rosso": {
+    "title": "Porco Rosso",
+    "screentime": "93 min",
+    "quotes": [
+      "« Je préfère être un cochon qu’un fasciste. » - Porco Rosso",
+      "« Un cochon, ça doit voler. » - Porco Rosso",
+      "« Un cochon qui ne vole pas n’est qu’un cochon. » - Porco Rosso",
+      "« Vole, même s’il faut ramper. » - Porco Rosso",
+      "« Les lois ne s’appliquent pas aux cochons. » - Porco Rosso",
+      "« J’ai parié sur le fait que cet idiot vienne un jour me voir dans mon jardin. » - Gina",
+      "« Je l’ai dessiné, je l’ai reconstruit : s’il vole, je vole avec lui. » - Fio",
+      "« D’abord Hollywood, ensuite président des États-Unis ! » - Curtis",
+      "« Ne t’inquiète pas : les filles travaillent deux fois plus et râlent deux fois moins. » - Piccolo",
+      "« Je ne vole pas pour l’honneur. Je vole pour la paye. » - Porco Rosso"
+    ]
+  },
+  "pom poko": {
+    "title": "Pompoko",
+    "screentime": "119 min",
+    "quotes": [
+      "« Vous voyez ? Discuter ne sert à rien ! » - Gonta",
+      "« C’est bon pour les débutants ! » - Oroku Boule de Feu",
+      "« On va chasser les humains ! C’est la guerre ! » - Gonta",
+      "« Certains d’entre nous ne savent pas se transformer. Et les lapins, et les blaireaux ? » - Ponkichi",
+      "« Tout ce qu’on demande, c’est un endroit où vivre. » - Shokichi",
+      "« Une portée par an ! Il n’y a pas assez à manger pour plus. » - Oroku",
+      "« La transformation est une science ! Étudiez bien, ou restez de simples tanukis. » - Tsurukame",
+      "« Les humains sont incroyables : ils ont rasé toute la montagne en une seule année. » - Shokichi",
+      "« L’heure est venue de faire renaître l’art ancien de la transformation ! » - Tsurukame",
+      "« C’est bien le problème avec nous, les tanukis : chaque conseil de guerre tourne à la fête. » - Seizaemon"
+    ]
+  },
+  "the cat returns": {
+    "title": "Le Royaume des chats",
+    "screentime": "75 min",
+    "quotes": [
+      "« Crois toujours en toi. Ainsi, où que tu sois, tu n’auras rien à craindre. » - Baron",
+      "« Quand quelqu’un crée quelque chose de tout son cœur, cette création reçoit une âme. » - Baron",
+      "« Il y a un endroit où j’ai ma place. Il me reste à le trouver. » - Haru",
+      "« En fin de compte, tu dois suivre ta propre voie. » - Baron",
+      "« Attendez, je ne peux pas épouser un chat ! » - Haru",
+      "« Le Royaume des chats, c’est là qu’on échoue quand on ne sait plus qui on est. » - Baron",
+      "« Qui est-ce que tu traites de gros, espèce de poulet géant ?! » - Muta",
+      "« Yo ! Bienvenue au Royaume des chats, poupée. » - Roi des chats",
+      "« Tu dois partir avant de devenir un chat toi aussi ! » - Blanche",
+      "« C’est mon mélange spécial. Je ne peux jamais garantir le goût : il change à chaque fois. » - Baron"
+    ]
+  },
+  "from up on poppy hill": {
+    "title": "La Colline aux coquelicots",
+    "screentime": "91 min",
+    "quotes": [
+      "« Il n’y a pas d’avenir pour ceux qui vénèrent l’avenir et oublient le passé. » - Shun Kazama",
+      "« Le démolir, ce serait effacer la mémoire de ceux qui nous ont précédés. » - Shun Kazama",
+      "« Je crois que je suis en train de tomber amoureuse de toi. » - Umi Matsuzaki",
+      "« Pour moi, rien n’a changé. Je t’aime, Umi. » - Shun Kazama",
+      "« Je hisse les pavillons chaque matin, pour mon père disparu en mer. » - Umi Matsuzaki",
+      "« Les pavillons disent : “Je prie pour que votre voyage soit sûr.” » - Umi Matsuzaki",
+      "« Pourquoi envoies-tu tes pensées vers le ciel ? Le vent les emporte, mais vers qui ? » - Shun Kazama",
+      "« Magnifique ! Voilà qui me ramène à mes années d’étudiant. » - Tokumaru",
+      "« Si on le nettoie nous-mêmes, ils n’auront plus de raison de le démolir. » - Umi Matsuzaki",
+      "« Ça m’est égal maintenant. Moi aussi, je t’aime quand même. » - Umi Matsuzaki"
+    ]
+  },
+  "nausicaa of the valley of the wind": {
+    "title": "Nausicaä de la vallée du vent",
+    "screentime": "116 min",
+    "quotes": [
+      "« Pourquoi tout ce qui est bon pour la santé a-t-il si mauvais goût ? » - Asbel",
+      "« C’est si beau. J’ai du mal à croire que ces spores pourraient me tuer. » - Nausicaä",
+      "« Jolie vallée. Je crois que je vais la garder. » - Kushana",
+      "« N’aie pas peur. Il n’y a rien à craindre. » - Nausicaä",
+      "« Chacun de nous doit être prêt à renoncer à ce qu’il aime le plus. » - Yupa",
+      "« Je n’ai pas peur de mourir, si c’est pour protéger ceux que j’aime. » - Nausicaä",
+      "« Et celui-là viendra à vous vêtu de bleu, descendant sur un champ d’or. » - Obaba",
+      "« Les arbres de la Mer de la Décomposition ont poussé pour purifier un monde pollué par les humains. » - Nausicaä",
+      "« Ce petit veut seulement rentrer chez lui. Ramenez-le à la forêt. » - Nausicaä",
+      "« Nous brûlerons la Mer de la Décomposition et rendrons le monde à l’humanité. » - Kushana"
+    ]
+  },
+  "when marnie was there": {
+    "title": "Souvenirs de Marnie",
+    "screentime": "103 min",
+    "quotes": [
+      "« Elle se plaint comme une vieille chèvre. » - Anna Sasaki",
+      "« Je me déteste. » - Anna Sasaki",
+      "« Je vous coûte de l’argent. » - Anna Sasaki",
+      "« Il y a un cercle magique invisible. Il y a l’intérieur et l’extérieur. Et moi, je suis à l’extérieur. » - Anna Sasaki",
+      "« Tu me pardonnes, Anna ? » - Marnie",
+      "« Je t’aime, Anna. Plus qu’aucune autre fille que j’aie connue. » - Marnie",
+      "« Bien sûr que je te pardonne ! Je t’aime, Marnie. » - Anna Sasaki",
+      "« Promets-moi de garder ce secret pour toujours. Tu es mon précieux secret. » - Marnie",
+      "« Dis-moi tout de toi, Anna. Tout. » - Marnie",
+      "« Cette fille, c’est le portrait craché de Marnie. » - Hisako"
+    ]
+  },
+  "the boy and the heron": {
+    "title": "Le Garçon et le Héron",
+    "screentime": "124 min",
+    "quotes": [
+      "« Je serai ton guide. » - Le héron cendré",
+      "« Mahito s’est changé en petite perruche. » - Shoichi Maki",
+      "« Comment vivez-vous ? » - Le grand-oncle",
+      "« Amis. Nous sommes amis, non ? » - Le héron cendré",
+      "« Empile ces pierres exemptes de malveillance et bâtis ton propre monde. » - Le grand-oncle",
+      "« Quelle chance ! Ça veut dire que je vais être ta mère ! » - Himi",
+      "« Ta mère est vivante. Elle attend que tu la sauves. » - Le héron cendré",
+      "« Ici, les morts sont plus nombreux que les vivants. » - Kiriko",
+      "« J’empile ces pierres une fois tous les trois jours. C’est ainsi que ce monde tient debout. » - Le grand-oncle",
+      "« On nous a amenés dans cette mer maudite. Nous n’avons rien d’autre à manger. » - Le vieux pélican"
+    ]
+  },
+  "the tale of the princess kaguya": {
+    "title": "Le Conte de la princesse Kaguya",
+    "screentime": "137 min",
+    "quotes": [
+      "« Tourne, reviens, ô temps lointain, reviens et rappelle mon cœur. » - Comptine",
+      "« Oiseaux, insectes, bêtes, herbes, arbres, fleurs, apprenez-moi à ressentir. » - Comptine",
+      "« Je le sais, à présent. Avec toi, j’aurais pu trouver le vrai bonheur. » - Kaguya",
+      "« La vie ici n’est pas impure. Ce monde est plein de merveilles. » - Kaguya",
+      "« C’est pour son bonheur. Une vraie princesse vit dans un palais. » - Le coupeur de bambou",
+      "« Une princesse ne rit pas. Une princesse ne court pas. » - Dame Sagami",
+      "« Apportez-moi les trésors auxquels vous me comparez, et je croirai vos paroles. » - Kaguya",
+      "« Enfuis-toi avec moi, Kaguya. Cette fois, je ne te lâcherai plus. » - Sutemaru",
+      "« Revêtez cette robe, et tous les chagrins de cette terre s’évanouiront. » - Suivante de la Lune",
+      "« C’est peut-être dans les montagnes qu’elle a été la plus heureuse, depuis toujours. » - La femme du coupeur de bambou"
+    ]
+  },
+  "only yesterday": {
+    "title": "Souvenirs goutte à goutte",
+    "screentime": "119 min",
+    "quotes": [
+      "« Les jours de pluie, les jours nuageux, les jours de soleil... tu préfères lesquels ? » - Hirota",
+      "« Je n’avais pas l’intention d’emmener la petite fille de dix ans que j’étais. Mais une fois apparue, elle n’a plus voulu me quitter. » - Taeko",
+      "« Qu’elle le veuille ou non, la chenille doit d’abord être chrysalide avant de devenir papillon. » - Taeko",
+      "« Si je me souviens de cette époque, c’est peut-être que je traverse à nouveau un temps de chrysalide. » - Taeko",
+      "« Les galettes de carthame moisissent vite, et les fleurs n’attendent personne. » - Taeko",
+      "« Si on en prend bien soin, j’ai l’impression qu’elles font de leur mieux pour nous. » - Toshio",
+      "« Je n’ai pas grandi ici, et pourtant j’ai toujours senti que mon âme y était chez elle. » - Taeko",
+      "« Encore aujourd’hui, diviser des fractions me semble difficile. » - Taeko"
+    ]
+  },
+  "ocean waves": {
+    "title": "Je peux entendre l’océan",
+    "screentime": "72 min",
+    "quotes": [
+      "« Désolée. Ton dialecte de Kochi me fait penser aux films de samouraïs. » - Rikako",
+      "« Tu es bien bavard pour un garçon ! » - Rikako",
+      "« Notre voyage à Tokyo n’était pas très amusant, hein ? » - Rikako",
+      "« En une demi-heure, Rikako semblait être devenue adulte. » - Taku",
+      "« Il y a quelqu’un que je veux voir à Tokyo. Un garçon qui aime dormir dans les baignoires ! » - Rikako",
+      "« Avant que je m’en rende compte, l’été était là. » - Taku",
+      "« J’avais toujours trouvé qu’illuminer le château de Kochi était du gaspillage. Mais avec Rikako à côté de moi, ç’aurait été magnifique. » - Taku",
+      "« Et c’est là que j’ai compris : j’avais toujours été fou d’elle. » - Taku"
+    ]
+  },
+  "on your mark": {
+    "title": "On Your Mark",
+    "screentime": "7 min",
+    "quotes": []
+  },
+  "my neighbors the yamadas": {
+    "title": "Mes voisins les Yamada",
+    "screentime": "104 min",
+    "quotes": [
+      "« Même deux bons à rien peuvent survivre à presque tout s’ils sont ensemble. » - Discours de mariage",
+      "« Tant qu’une famille se serre fort, elle arrive toujours à traverser les mers les plus déchaînées. » - Discours de mariage",
+      "« Si ça marche chez les Yamada, c’est que les trois adultes sont fous. Si l’un de vous était normal, ça déséquilibrerait les autres. » - Noboru",
+      "« Je me demande combien de fois encore je verrai les cerisiers en fleur. » - Shige",
+      "« La mer au printemps / le doux roulis des vagues / tout le long du jour. » - Buson",
+      "« Averse de printemps / parés contre la pluie / ils vont en bavardant. » - Buson",
+      "« Parfum de prunier / sur un sentier de montagne / soudain, l’aube. » - Bashō",
+      "« Un rire joyeux brise le silence d’une nuit d’automne. » - Bashō"
+    ]
+  },
+  "ghiblies episode 2": {
+    "title": "Ghiblies Episode 2",
+    "screentime": "25 min",
+    "quotes": []
+  },
+  "tales from earthsea": {
+    "title": "Les Contes de Terremer",
+    "screentime": "115 min",
+    "quotes": [
+      "« La vie est une vague sur la mer. Forcerais-tu la mer à s’immobiliser pour sauver une seule vague ? » - Épervier",
+      "« C’est à nous de préserver l’Équilibre. » - Épervier",
+      "« La vie est précieuse parce que nous savons que nous allons mourir ! » - Therru",
+      "« Tenar m’a donné la vie. C’est pour ça que je dois vivre, pour donner la vie à quelqu’un d’autre. » - Therru",
+      "« La vie ne s’amasse pas, elle ne peut que se donner ! » - Arren",
+      "« Ce n’est pas encore fini. Le soleil va bientôt se lever. » - Épervier",
+      "« Tout ira bien pour eux. Ils ont des ailes, vois-tu. » - Épervier"
+    ]
+  },
+  "the red turtle": {
+    "title": "La Tortue rouge",
+    "screentime": "81 min",
+    "quotes": [
+      "« D’où vient la vie ? Où va-t-elle ? » - Accroche de l’affiche japonaise"
+    ]
+  },
+  "earwig and the witch": {
+    "title": "Aya et la Sorcière",
+    "screentime": "82 min",
+    "quotes": [
+      "« Partout où je regarde, le monde étincelle. » - Aya",
+      "« C’est bien mieux que d’être à l’orphelinat. » - Aya",
+      "« Je ne m’enfuirai pas, Mandrake ! Plus tard, je serai une grande sorcière ! » - Aya",
+      "« Custard est un rat de bibliothèque, comme toi. » - Aya"
+    ]
+  },
+  "soothing (beta)": {
+    "title": "Apaisant (bêta)",
+    "screentime": "",
+    "quotes": [
+      "« La création d’un seul monde naît d’un nombre immense de fragments et du chaos. » - Hayao Miyazaki",
+      "« Je voudrais faire un film pour dire aux enfants : “C’est bon d’être en vie.” » - Hayao Miyazaki",
+      "« Beaucoup de mes films ont des héroïnes fortes : des filles courageuses et autonomes, qui n’hésitent pas à se battre pour ce en quoi elles croient. » - Hayao Miyazaki",
+      "« Elles auront besoin d’un ami ou d’un soutien, mais jamais d’un sauveur. » - Hayao Miyazaki",
+      "« Ne collons pas trop à la réalité quotidienne, laissons une place à la réalité du cœur. » - Hayao Miyazaki",
+      "« Je ne lis jamais les critiques. Ça ne m’intéresse pas. Mais j’attache beaucoup d’importance aux réactions du public. » - Hayao Miyazaki",
+      "« Personnellement, je suis très pessimiste. Mais quand quelqu’un de mon équipe a un bébé, on ne peut que lui souhaiter un bel avenir. » - Hayao Miyazaki",
+      "« Je crois au pouvoir des histoires. Elles peuvent stimuler, émerveiller et inspirer. » - Hayao Miyazaki",
+      "« Faites tout à la main, même quand vous utilisez l’ordinateur. » - Hayao Miyazaki",
+      "« Je crois que l’âme des enfants hérite de la mémoire historique des générations précédentes. » - Hayao Miyazaki",
+      "« Je ne ferai pas de films qui disent aux enfants : “Désespérez et fuyez.” » - Hayao Miyazaki"
+    ]
+  }
+}
