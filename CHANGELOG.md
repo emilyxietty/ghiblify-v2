@@ -7,6 +7,27 @@ notes — so this stays as a developer-facing changelog only.
 When bumping the version: update `package.json` + `public/manifest.json`,
 then prepend an entry here.
 
+## 2.5.7 — 2026-12-22
+
+**Backgrounds**
+- Nine interactive pictures, from Spirited Away, Ponyo and My Neighbour
+  Totoro. Eyes follow the cursor, water ripples as it passes and
+  splashes when clicked, and the bathhouse steam parts. The water is
+  drawn in each film's own style. They replace the still versions of the
+  same pictures, so favorites and selections carry over, and have an
+  Interactive badge in Select Backgrounds.
+- With reduced motion on, or where the browser can't run them, they stay
+  ordinary stills.
+- A favorited moving picture that is deselected in its film keeps its
+  film info.
+
+**Film info**
+- Titles, running times and quotes follow the language setting, and the
+  film names in Select Backgrounds do too. The original Japanese title
+  stays in Japanese everywhere. Switching language keeps the same quote.
+- The type-in effect no longer goes blank when the new text is shorter,
+  or cuts off the last line when a field is switched on after typing.
+
 ## 2.5.6 — 2026-12-10
 
 **Backgrounds**
