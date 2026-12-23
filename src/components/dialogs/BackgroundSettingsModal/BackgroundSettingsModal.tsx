@@ -2,7 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CheckIcon } from "../../ui/Icons/Icons";
 import { ContextMenu } from "../../ui/ContextMenu/ContextMenu";
-import { livingIdOf } from "../../../config/livingBackgrounds";
+import {
+  BACKGROUND_KINDS,
+  backgroundKind,
+  toggleKind,
+  type BackgroundKind,
+} from "../../../config/backgroundKinds";
 import { assetUrl } from "../../../utils/assetUrl";
 import { Z_FLOATING } from "../../../utils/zLayers";
 import { useAppContext } from "../../../contexts/AppContext";
@@ -26,14 +31,16 @@ interface BackgroundSettingsModalProps {
 
 // Every image belonging to a film: the stills plus the animated ones,
 // which live in their own array so the rotation can drop them without
-// touching the per-film selection. The modal is the film's library, so
-// it lists both regardless of the animated setting - that setting
-// governs the rotation, not what you can browse, favourite or trash.
+// touching the per-film selection.
 const filmImages = (source?: {
   links?: string[];
   animated?: string[];
 } | null): string[] => [...(source?.links ?? []), ...(source?.animated ?? [])];
 
+
+// The section, and rail row, that gathers the interactive images of every
+// film. No film uses this key.
+const INTERACTIVE = "interactive";
 
 // `added` in background.json files new images under the date they arrived;
 // they count as new for this long after it.
@@ -94,8 +101,8 @@ export const BackgroundSettingsModal: React.FC<
     currentBackground,
     backgroundDaily,
     setBackgroundDaily,
-    backgroundAnimatedOnly,
-    setBackgroundAnimatedOnly,
+    backgroundKinds,
+    setBackgroundKinds,
   } = useAppContext();
   //   const [showBackgroundSettings, setShowBackgroundSettings] = useState(false);
   const [englishMovies, setMovies] = useState<
@@ -111,9 +118,6 @@ export const BackgroundSettingsModal: React.FC<
       })),
     [englishMovies, filmTexts],
   );
-  const [availableBackgroundTitles, setAvailableBackgroundTitles] = useState<
-    Set<string>
-  >(new Set());
   const [backgroundSources, setBackgroundSources] = useState<
     Array<{ title: string; links?: string[]; animated?: string[] }>
   >([]);
@@ -150,12 +154,6 @@ export const BackgroundSettingsModal: React.FC<
           title: (val as any).title || key,
         }));
         setMovies(list);
-        const titles = new Set<string>();
-        // store normalized titles (lowercased) for more forgiving matching
-        (bgData.sources || []).forEach((s: any) =>
-          titles.add((s.title || "").toLowerCase().trim()),
-        );
-        setAvailableBackgroundTitles(titles);
         setBackgroundSources(bgData.sources || []);
         setNewSet(new Set(newImages(bgData.added)));
       })
@@ -308,13 +306,13 @@ export const BackgroundSettingsModal: React.FC<
   );
 
   // Which film the pane is showing, and which view it is in. "film"
-  // follows the rail; the other three are cross-film sets, which is the
+  // follows the rail; the others are cross-film sets, which is the
   // reason the pane exists - "everything I favourited" belongs to no
   // single film and had nowhere to live in the old per-film accordion.
   const [selectedKey, setSelectedKey] = useState<string>("");
   const [view, setView] = useState<
-    "film" | "new" | "favorites" | "animated"
-  >(backgroundAnimatedOnly ? "animated" : "film");
+    "film" | "new" | "favorites" | "animated" | "interactive"
+  >("film");
 
   const sourceFor = React.useCallback(
     (movieKey: string) => {
@@ -333,23 +331,17 @@ export const BackgroundSettingsModal: React.FC<
     () => new Set(backgroundSources.flatMap((s) => s.animated ?? [])),
     [backgroundSources],
   );
-
-  // Which films background.json actually carries images for. Matching is
-  // forgiving because the metadata key and the source title are written
-  // by hand and don't always agree ("arietty" vs "arrietty").
-  const availMap = React.useMemo(() => {
-    const map = new Map<string, boolean>();
-    movies.forEach((m) => {
-      const mk = (m.key || "").toLowerCase().trim();
-      map.set(
-        m.key,
-        Array.from(availableBackgroundTitles).some(
-          (title) => title === mk || title.includes(mk) || mk.includes(title),
-        ),
-      );
-    });
-    return map;
-  }, [movies, availableBackgroundTitles]);
+  const kindOf = React.useCallback(
+    (url: string) => backgroundKind(url, animatedSet.has(url)),
+    [animatedSet],
+  );
+  // What the modal lists, counts and bulk-selects: the kinds switched on in
+  // Show. The rest cannot come up, so they are left out here too.
+  const listedImages = React.useCallback(
+    (source?: Parameters<typeof filmImages>[0]) =>
+      filmImages(source).filter((url) => backgroundKinds.includes(kindOf(url))),
+    [backgroundKinds, kindOf],
+  );
 
   // Library-wide tally for the header. Sits next to the film count
   // because between them they answer "how much of this is switched on",
@@ -358,12 +350,57 @@ export const BackgroundSettingsModal: React.FC<
     let total = 0;
     let selected = 0;
     backgroundSources.forEach((s) => {
-      const all = filmImages(s);
+      const all = listedImages(s);
       total += all.length;
       selected += all.filter(isSelected).length;
     });
     return { total, selected };
-  }, [backgroundSources, isSelected]);
+  }, [backgroundSources, listedImages, isSelected]);
+
+  // The rail's rows: the interactive images first, then every film.
+  const interactiveTitle = t("background.show.interactive");
+  const railRows = React.useMemo(() => {
+    const interactive = backgroundSources
+      .flatMap((s) => listedImages(s))
+      .filter((url) => kindOf(url) === "interactive");
+    return [
+      ...(interactive.length
+        ? [
+            {
+              key: INTERACTIVE,
+              title: interactiveTitle,
+              all: interactive,
+            },
+          ]
+        : []),
+      ...movies.map((m) => ({ ...m, all: listedImages(sourceFor(m.key)) })),
+    ];
+  }, [
+    backgroundSources,
+    interactiveTitle,
+    listedImages,
+    kindOf,
+    movies,
+    sourceFor,
+  ]);
+
+  const countListed = (urls: Iterable<string>, only?: BackgroundKind) =>
+    [...urls]
+      .map(kindOf)
+      .filter((k) => backgroundKinds.includes(k) && (!only || k === only))
+      .length;
+  const filters = [
+    ["film", t("background.modal.filterAll"), libraryTotals.total],
+    ["new", t("background.modal.newTitle"), countListed(newSet)],
+    ["favorites", t("background.modal.favoritesTitle"), countListed(favorites)],
+    ["animated", t("background.modal.animatedTitle"), countListed(animatedSet, "animated")],
+    ["interactive", interactiveTitle, countListed(animatedSet, "interactive")],
+  ] as const;
+  // A filter whose last image is gone (its kind switched off in Show, say)
+  // loses its chip, so the pane goes back to everything.
+  const activeView = filters.some(([key, , count]) => key === view && count > 0)
+    ? view
+    : "film";
 
   // Right-click a film row: the bulk actions for that film, without
   // having to scroll to its section first.
@@ -406,32 +443,27 @@ export const BackgroundSettingsModal: React.FC<
   }, [preview, cancelPreview]);
   useEffect(() => () => window.clearTimeout(previewTimer.current), []);
 
-  // One section per film, in rail order, filtered by the active chip.
+  // One section per rail row, in rail order, filtered by the active chip.
+  // The interactive one only joins the full list: any filter would repeat
+  // its images right above the films they come from.
   // A film with nothing to show under the current filter is dropped
   // entirely rather than left as an empty heading.
   const sections = React.useMemo(() => {
     const match = (url: string) =>
-      view === "favorites"
+      activeView === "favorites"
         ? favorites.has(url)
-        : view === "animated"
-          ? animatedSet.has(url)
-          : view === "new"
-            ? newSet.has(url)
-            : true;
-    return movies
-      .map((m) => {
-        const all = filmImages(sourceFor(m.key));
-        const images = all.filter(match);
-        return {
-          key: m.key,
-          title: m.title,
-          all,
-          images,
-          kept: all.filter(isSelected).length,
-        };
-      })
+        : activeView === "new"
+          ? newSet.has(url)
+          : activeView === "film" || kindOf(url) === activeView;
+    return railRows
+      .filter((row) => row.key !== INTERACTIVE || activeView === "film")
+      .map((row) => ({
+        ...row,
+        images: row.all.filter(match),
+        kept: row.all.filter(isSelected).length,
+      }))
       .filter((sec) => sec.images.length > 0);
-  }, [movies, sourceFor, view, favorites, animatedSet, newSet, isSelected]);
+  }, [railRows, activeView, favorites, kindOf, newSet, isSelected]);
 
   // The rail is a table of contents now: it reports which film the
   // scroller is on, and jumps to one when clicked.
@@ -462,9 +494,9 @@ export const BackgroundSettingsModal: React.FC<
 
   const jumpToFilm = React.useCallback((key: string) => {
     setSelectedKey(key);
-    sectionRefs.current
-      .get(key)
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const section = sectionRefs.current.get(key);
+    if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
+    else if (key === INTERACTIVE) setView("interactive");
   }, []);
 
   // Open on the film the wallpaper on screen came from, so the modal
@@ -550,28 +582,27 @@ export const BackgroundSettingsModal: React.FC<
               aria-label={t("background.show.label")}
             >
               <span>{t("background.show.label")}</span>
-              <button
-                type="button"
-                className="bg-chip"
-                aria-pressed={!backgroundAnimatedOnly}
-                onClick={() => {
-                  setBackgroundAnimatedOnly(false);
-                  setView("film");
-                }}
-              >
-                {t("background.show.all")}
-              </button>
-              <button
-                type="button"
-                className="bg-chip"
-                aria-pressed={backgroundAnimatedOnly}
-                onClick={() => {
-                  setBackgroundAnimatedOnly(true);
-                  setView("animated");
-                }}
-              >
-                {t("background.show.animated")}
-              </button>
+              {BACKGROUND_KINDS.map((kind) => {
+                const on = backgroundKinds.includes(kind);
+                const isLast = on && backgroundKinds.length === 1;
+                return (
+                  <button
+                    key={kind}
+                    type="button"
+                    className="bg-chip"
+                    aria-pressed={on}
+                    aria-disabled={isLast}
+                    data-tooltip={
+                      isLast ? t("background.show.keepOne") : undefined
+                    }
+                    onClick={() =>
+                      setBackgroundKinds(toggleKind(backgroundKinds, kind))
+                    }
+                  >
+                    {t(`background.show.${kind}`)}
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -583,21 +614,20 @@ export const BackgroundSettingsModal: React.FC<
                 shows, it never moves anything else. */}
             <div className="bg-rail">
               <div className="bg-rail-list">
-                {movies.map((m) => {
-                  const available = availMap.get(m.key) || false;
-                  const source = sourceFor(m.key);
-                  const all = filmImages(source);
+                {railRows.map(({ all, ...m }) => {
                   const kept = all.filter(isSelected).length;
-                  const animated = (source?.animated ?? []).filter(
-                    isSelected,
-                  ).length;
+                  const animated =
+                    m.key === INTERACTIVE
+                      ? 0
+                      : all.filter((l) => animatedSet.has(l) && isSelected(l))
+                          .length;
                   const isSel = selectedKey === m.key;
                   return (
                     <button
                       type="button"
                       key={m.key}
                       className={`bg-filmrow${isSel ? " is-selected" : ""}${
-                        available ? "" : " is-empty"
+                        all.length ? "" : " is-empty"
                       }${
                         all.length === 0
                           ? ""
@@ -648,29 +678,14 @@ export const BackgroundSettingsModal: React.FC<
                 but the library is one scroll from end to end. */}
             <div className="bg-pane">
               <div className="bg-filters">
-                {(
-                  [
-                    ["film", t("background.modal.filterAll"), libraryTotals.total],
-                    ["new", t("background.modal.newTitle"), newSet.size],
-                    [
-                      "favorites",
-                      t("background.modal.favoritesTitle"),
-                      favorites.size,
-                    ],
-                    [
-                      "animated",
-                      t("background.modal.animatedTitle"),
-                      animatedSet.size,
-                    ],
-                  ] as const
-                ).map(([key, label, count]) =>
+                {filters.map(([key, label, count]) =>
                   key === "film" || count > 0 ? (
                     <button
                       key={key}
                       type="button"
                       className="bg-chip"
-                      aria-pressed={view === key}
-                      onClick={() => setView(key as typeof view)}
+                      aria-pressed={activeView === key}
+                      onClick={() => setView(key)}
                     >
                       {label} {count}
                     </button>
@@ -851,7 +866,7 @@ export const BackgroundSettingsModal: React.FC<
                           {isAnimated && (
                             <span className="bg-badge">
                               {t(
-                                livingIdOf(url)
+                                kindOf(url) === "interactive"
                                   ? "background.modal.livingBadge"
                                   : "background.modal.animatedBadge",
                               )}
@@ -878,11 +893,10 @@ export const BackgroundSettingsModal: React.FC<
           preview inside the pane it is meant to escape. */}
       {railMenu &&
         (() => {
-          const source = sourceFor(railMenu.key);
-          const all = filmImages(source);
+          const row = railRows.find((r) => r.key === railMenu.key);
+          const all = row?.all ?? [];
           const kept = all.filter(isSelected).length;
-          const title =
-            movies.find((m) => m.key === railMenu.key)?.title ?? railMenu.key;
+          const title = row?.title ?? railMenu.key;
           return (
             <ContextMenu
               position={{ x: railMenu.x, y: railMenu.y }}

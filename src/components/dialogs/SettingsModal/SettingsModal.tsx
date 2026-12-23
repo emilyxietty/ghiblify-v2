@@ -20,6 +20,11 @@ import {
 } from "../../../utils/chromePermissions";
 import { ConfirmDialog } from "../../ui/ConfirmDialog/ConfirmDialog";
 import { CloseIcon, DeleteOutlineIcon, ExpandMoreIcon } from "../../ui/Icons/Icons";
+import {
+  BACKGROUND_KINDS,
+  toggleKind,
+  type BackgroundKind,
+} from "../../../config/backgroundKinds";
 import "./SettingsModal.css";
 
 /** Which slice of settings the dialog opens on. Each sidebar section
@@ -195,6 +200,38 @@ const SegmentedRow: React.FC<{
   </div>
 );
 
+const MultiSegmentedRow: React.FC<{
+  label: string;
+  description: string;
+  options: Array<{ value: string; label: string }>;
+  values: readonly string[];
+  onToggle: (value: string) => void;
+}> = ({ label, description, options, values, onToggle }) => (
+  <div className="settings-toggle-row">
+    <span className="settings-row-text">
+      <span className="settings-row-label">{label}</span>
+      <span className="settings-row-sub">{description}</span>
+    </span>
+    <div className="settings-segmented" role="group" aria-label={label}>
+      {options.map((opt) => {
+        const on = values.includes(opt.value);
+        return (
+          <button
+            key={opt.value}
+            type="button"
+            aria-pressed={on}
+            aria-disabled={on && values.length === 1}
+            className={`settings-segment${on ? " is-active" : ""}`}
+            onClick={() => onToggle(opt.value)}
+          >
+            {opt.label}
+          </button>
+        );
+      })}
+    </div>
+  </div>
+);
+
 /**
  * Destructive action button.
  *
@@ -322,8 +359,8 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
     setBackgroundParallax,
     backgroundDaily,
     setBackgroundDaily,
-    backgroundAnimatedOnly,
-    setBackgroundAnimatedOnly,
+    backgroundKinds,
+    setBackgroundKinds,
     updateBackgroundFilters,
     resetAllWidgets,
     resetRightSidebar,
@@ -585,15 +622,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               value={backgroundDaily ? "day" : "tab"}
               onChange={(v) => setBackgroundDaily(v === "day")}
             />
-            <SegmentedRow
+            <MultiSegmentedRow
               label={t("background.show.label")}
               description={t("background.show.sub")}
-              options={["all", "animated"].map((value) => ({
+              options={BACKGROUND_KINDS.map((value) => ({
                 value,
                 label: t(`background.show.${value}`),
               }))}
-              value={backgroundAnimatedOnly ? "animated" : "all"}
-              onChange={(v) => setBackgroundAnimatedOnly(v === "animated")}
+              values={backgroundKinds}
+              onToggle={(v) =>
+                setBackgroundKinds(
+                  toggleKind(backgroundKinds, v as BackgroundKind),
+                )
+              }
             />
             <ToggleRow
               label={t("sidebar.filters.parallax")}

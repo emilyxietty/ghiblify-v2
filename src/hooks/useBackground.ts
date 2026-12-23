@@ -1,16 +1,21 @@
 import { useEffect, useState } from "react";
 import {
   migrateToImageSelection,
-  readAnimatedOnly,
   readDaily,
   readFavorites,
   readImageSelection,
   readNextPick,
+  readShownKinds,
   readTodaysPick,
   writeImageSelection,
   writeNextPick,
   writeTodaysPick,
 } from "../storage/backgroundStorage";
+import {
+  BACKGROUND_KINDS,
+  backgroundKind,
+  type BackgroundKind,
+} from "../config/backgroundKinds";
 import { useOnline } from "./useOnline";
 
 // Bundled fallbacks shown when the browser is offline. All ship with
@@ -88,8 +93,11 @@ const sourceOf = (url: string): BackgroundSource | null =>
     (s) => s.links.includes(url) || (s.animated ?? []).includes(url),
   ) ?? null;
 
-export const isAnimatedBackground = (url: string): boolean =>
+const isAnimatedBackground = (url: string): boolean =>
   loadedSources.some((s) => s.animated?.includes(url));
+
+export const backgroundKindOf = (url: string): BackgroundKind =>
+  backgroundKind(url, isAnimatedBackground(url));
 
 /** The images of `source` that rotate: its whole list unless the user
  *  has curated that film, in which case exactly what they kept. */
@@ -299,15 +307,24 @@ export const useBackground = () => {
           return;
         }
 
-        // Moving images only, favorites included. Someone who left every
-        // moving image out of the rotation still gets moving ones.
+        // Only the kinds switched on in Show, favorites included. Someone
+        // who deselected every image of those kinds still gets them.
         let candidates = allLinks;
-        if (readAnimatedOnly()) {
-          const moving = validSources.flatMap((s) =>
-            (s.animated ?? []).map((link) => ({ link, sourceTitle: s.title })),
-          );
-          const chosen = moving.filter((c) => seen.has(c.link));
-          candidates = chosen.length ? chosen : moving;
+        const kinds = readShownKinds();
+        if (kinds.length < BACKGROUND_KINDS.length) {
+          const shown = (c: { link: string }) =>
+            kinds.includes(backgroundKindOf(c.link));
+          const chosen = allLinks.filter(shown);
+          candidates = chosen.length
+            ? chosen
+            : validSources
+                .flatMap((s) =>
+                  [...s.links, ...(s.animated ?? [])].map((link) => ({
+                    link,
+                    sourceTitle: s.title,
+                  })),
+                )
+                .filter(shown);
         }
 
         // Pick a random link from valid candidates. Prefer a different link

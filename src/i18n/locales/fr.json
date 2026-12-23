@@ -588,10 +588,12 @@
       "day": "Une fois par jour"
     },
     "show": {
-      "label": "Afficher",
-      "sub": "Animés seulement : aucune image fixe, même en favori.",
-      "all": "Tout",
-      "animated": "Animés seulement"
+      "label": "Afficher (choix multiple)",
+      "sub": "Choisissez-en un ou plusieurs. Un type désactivé n’apparaît jamais, même en favori.",
+      "still": "Fixes",
+      "animated": "Animés",
+      "interactive": "Interactifs (bêta)",
+      "keepOne": "Au moins un doit rester activé"
     },
     "loadingError": "Aucun arrière-plan trouvé. Vérifiez la console pour les erreurs."
   },

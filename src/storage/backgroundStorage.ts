@@ -19,6 +19,11 @@
 // the source of truth, with a localStorage mirror for synchronous
 // first-paint reads. See ../storage/hybridStorage.ts.
 
+import {
+  BACKGROUND_KINDS,
+  backgroundKind,
+  type BackgroundKind,
+} from "../config/backgroundKinds";
 import { foldLegacyIntoImageSelection } from "./imageSelectionMigration";
 import {
   readSync as readPersisted,
@@ -59,7 +64,10 @@ interface BackgroundBlob {
   /** When true, one background lasts the whole day instead of a new one
    *  for every tab. Default false. */
   daily?: boolean;
-  /** When true, only moving images rotate. Default false. */
+  /** The kinds of image that rotate. Absent means all of them. */
+  show?: BackgroundKind[];
+  /** Legacy. `true` is read as every kind but stills, and deleted the
+   *  next time `show` is written. */
   animatedOnly?: boolean;
   /** Legacy. One switch for every moving image in the library, back
    *  when they could not be picked individually. `false` is folded into
@@ -113,9 +121,19 @@ export const writeNextPick = (pick: NextPick | null): void => {
   }
 };
 
+const shownKinds = (blob: BackgroundBlob): BackgroundKind[] => {
+  const kept = BACKGROUND_KINDS.filter((k) =>
+    Array.isArray(blob.show)
+      ? blob.show.includes(k)
+      : !blob.animatedOnly || k !== "still",
+  );
+  return kept.length ? kept : [...BACKGROUND_KINDS];
+};
+
 /** Whether `blob` still has the queued pick in the rotation. */
 const keepsQueued = (blob: BackgroundBlob, pick: NextPick): boolean => {
-  if (blob.animatedOnly && !pick.animated) return false;
+  if (!shownKinds(blob).includes(backgroundKind(pick.link, pick.animated)))
+    return false;
   if (blob.favorites?.includes(pick.link)) return true;
   if (pick.film === "__favorites__") return false;
   const kept = blob.imageSelection?.[pick.film];
@@ -129,8 +147,8 @@ const readBlob = (): BackgroundBlob => {
 
 const writeBlob = (next: BackgroundBlob) => {
   // boot-background.js paints the queued pick without checking the rotation,
-  // so drop it the moment an edit (deselecting it, unfavoriting it, moving
-  // images only) takes it out.
+  // so drop it the moment an edit (deselecting it, unfavoriting it, hiding
+  // its kind) takes it out.
   const queued = readNextPick();
   if (queued && !keepsQueued(next, queued)) writeNextPick(null);
   if (Object.keys(next).length === 0) {
@@ -635,13 +653,13 @@ export const writeDaily = (on: boolean) => {
   writeBlob(next);
 };
 
-// Only moving backgrounds (boolean)
-export const readAnimatedOnly = (): boolean =>
-  readBlob().animatedOnly === true;
-export const writeAnimatedOnly = (on: boolean) => {
+// Kinds of background in the rotation
+export const readShownKinds = (): BackgroundKind[] => shownKinds(readBlob());
+export const writeShownKinds = (kinds: BackgroundKind[]) => {
   const next = readBlob();
-  if (on) next.animatedOnly = true;
-  else delete next.animatedOnly;
+  delete next.animatedOnly;
+  if (kinds.length < BACKGROUND_KINDS.length) next.show = kinds;
+  else delete next.show;
   writeBlob(next);
 };
 

@@ -18,6 +18,12 @@ then prepend an entry here.
   Interactive badge in Select Backgrounds.
 - With reduced motion on, or where the browser can't run them, they stay
   ordinary stills.
+- Show, in Select Backgrounds and in Settings, is now a multiselect:
+  any mix of Stills, Animated and Interactive (beta). At least one stays
+  on, and Select Backgrounds lists only those kinds. "Animated only"
+  carries over as Animated plus Interactive.
+- Interactive (beta) has its own section and filter in Select
+  Backgrounds.
 - A favorited moving picture that is deselected in its film keeps its
   film info.
 

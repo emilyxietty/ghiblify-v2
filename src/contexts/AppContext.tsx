@@ -19,12 +19,12 @@ import {
   WIDGET_KEYS,
 } from "../config/widgetConfig";
 import {
-  readAnimatedOnly,
   readFilters,
   readDaily,
   readParallax,
+  readShownKinds,
   writeFilters,
-  writeAnimatedOnly,
+  writeShownKinds,
   writeDaily,
   writeTodaysPick,
   writeParallax,
@@ -47,7 +47,8 @@ import {
   HIGHLIGHT_TEXT_DARK,
 } from "../utils/textHighlight";
 import { setProportionalScaling } from "../utils/viewportScale";
-import { isAnimatedBackground } from "../hooks/useBackground";
+import { backgroundKindOf } from "../hooks/useBackground";
+import type { BackgroundKind } from "../config/backgroundKinds";
 
 const STORAGE_KEY = "ghiblify_widgets";
 const SCHEMA_VERSION_KEY = "ghiblify_widgets_schema_version";
@@ -401,9 +402,9 @@ interface AppContextType {
   /** One background for the whole day instead of one per tab. */
   backgroundDaily: boolean;
   setBackgroundDaily: (on: boolean) => void;
-  /** Only moving backgrounds in the rotation. */
-  backgroundAnimatedOnly: boolean;
-  setBackgroundAnimatedOnly: (on: boolean) => void;
+  /** The kinds of background in the rotation; never empty. */
+  backgroundKinds: BackgroundKind[];
+  setBackgroundKinds: (kinds: BackgroundKind[]) => void;
   /** URL of the photo currently painted by `<Background>`. Set by
    *  `AppContent` whenever `useBackground` resolves a new image, so
    *  any consumer (e.g. the sidebar trash button) can act on it. */
@@ -1079,8 +1080,7 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
   );
 
   const [backgroundDaily, setBackgroundDailyState] = useState(readDaily);
-  const [backgroundAnimatedOnly, setBackgroundAnimatedOnlyState] =
-    useState(readAnimatedOnly);
+  const [backgroundKinds, setBackgroundKindsState] = useState(readShownKinds);
   const [backgroundParallax, setBackgroundParallaxState] = useState<boolean>(
     () => readParallax()
   );
@@ -1240,11 +1240,11 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
       writeTodaysPick(currentBackground.replace(/[?&]cb=\d+$/, ""));
   };
 
-  const setBackgroundAnimatedOnly = (on: boolean) => {
-    setBackgroundAnimatedOnlyState(on);
-    writeAnimatedOnly(on);
+  const setBackgroundKinds = (kinds: BackgroundKind[]) => {
+    setBackgroundKindsState(kinds);
+    writeShownKinds(kinds);
     const shown = currentBackground.replace(/[?&]cb=\d+$/, "");
-    if (on && !isAnimatedBackground(shown))
+    if (!kinds.includes(backgroundKindOf(shown)))
       window.dispatchEvent(new CustomEvent("ghiblify:background:refresh"));
   };
 
@@ -1453,8 +1453,8 @@ export const AppProvider: React.FC<{ children: ReactNode }> = ({
         setBackgroundParallax,
         backgroundDaily,
         setBackgroundDaily,
-        backgroundAnimatedOnly,
-        setBackgroundAnimatedOnly,
+        backgroundKinds,
+        setBackgroundKinds,
         currentBackground,
         setCurrentBackground,
         appearance,

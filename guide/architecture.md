@@ -112,6 +112,8 @@ The v1 blob (a per-second count plus a `leader` tab id) and the older `pomodoro_
 4. Pick a random link that isn't the current one
 5. Return `{ currentBackground, filmTitle, loading }`
 
+Every image is one of three kinds (`config/backgroundKinds.ts`): still, animated, or interactive. Show, in the picker and in Settings, picks which kinds rotate. It is stored as `show` in the `ghiblify_background` blob, absent when all three are on, and applies to favourites too. The picker lists, counts and bulk-selects only those kinds.
+
 ### Living backgrounds
 
 Nine stills move by themselves and react to the cursor: eyes follow it, water ripples, steam parts. `config/livingBackgrounds.ts` lists them. WebGL has to read their pixels, which ghibli.jp does not allow, so they are served from `emilyxietty.github.io/ghiblify/backgrounds/<film>/` and listed under `animated` in `background.json` like any moving image. `URL_REMAP` in `backgroundStorage.ts` carries favourites and selections over from their old ghibli.jp URLs.

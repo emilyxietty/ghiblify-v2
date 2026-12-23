@@ -591,10 +591,12 @@
       "day": "Una vez al día"
     },
     "show": {
-      "label": "Mostrar",
-      "sub": "«Solo animados» deja fuera las imágenes fijas, incluso las favoritas.",
-      "all": "Todo",
-      "animated": "Solo animados"
+      "label": "Mostrar (selección múltiple)",
+      "sub": "Elige uno o varios. Los tipos desactivados no aparecen, ni siquiera los favoritos.",
+      "still": "Fijos",
+      "animated": "Animados",
+      "interactive": "Interactivos (beta)",
+      "keepOne": "Al menos uno debe quedar activado"
     },
     "loadingError": "No se encontró fondo. Revisa la consola para ver errores."
   },

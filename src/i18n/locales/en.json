@@ -604,10 +604,12 @@
       "day": "Once a day"
     },
     "show": {
-      "label": "Show",
-      "sub": "“Animated only” leaves out still pictures, even favorites.",
-      "all": "Everything",
-      "animated": "Animated only"
+      "label": "Show (multiselect)",
+      "sub": "Pick one or more. A kind you turn off never comes up, even favorites.",
+      "still": "Stills",
+      "animated": "Animated",
+      "interactive": "Interactive (beta)",
+      "keepOne": "At least one has to stay on"
     },
     "loadingError": "No background found. Check console for errors."
   },
