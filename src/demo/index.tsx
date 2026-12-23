@@ -6,6 +6,7 @@ import "./chromeShim";
 
 import { createRoot } from "react-dom/client";
 import "../App.css";
+import { ReloadOnCrash } from "../ReloadOnCrash";
 import { cleanLegacyStorage } from "../storage/legacyMigrations";
 import {
   restoreMirrorFromChrome,
@@ -27,7 +28,11 @@ const bootstrap = async () => {
   const { default: App } = await import("../App");
   const container = document.getElementById("root");
   if (!container) return;
-  createRoot(container).render(<App />);
+  createRoot(container).render(
+    <ReloadOnCrash>
+      <App />
+    </ReloadOnCrash>,
+  );
 };
 
 void bootstrap();

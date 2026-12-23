@@ -74,6 +74,8 @@ Keep runtime-fetched JSON in `public/` so it is copied into `dist/`. An extensio
 
 The Vite config (`vite.config.mts`) deliberately disables hashing on output filenames (`[name].js`, `[name].[ext]`) so paths in `manifest.json` and `newtab.html` stay stable.
 
+So a tab left open across a rebuild loads new lazy chunks into its old bundle, and crashes on the first right-click or dialog. `ReloadOnCrash.tsx` wraps the app and reloads the page when that happens, at most once every 30 seconds.
+
 ## Icons are local components
 
 Common glyphs live in `components/Icons/Icons.tsx` as inline SVG components. Reuse those or add a local glyph rather than introducing a component/styling framework.

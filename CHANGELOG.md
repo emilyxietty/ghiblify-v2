@@ -34,6 +34,10 @@ then prepend an entry here.
 - The type-in effect no longer goes blank when the new text is shorter,
   or cuts off the last line when a field is switched on after typing.
 
+**Fixes**
+- If the page crashes it reloads itself instead of going blank, for
+  instance when a tab was left open while the extension's files changed.
+
 ## 2.5.6 — 2026-12-10
 
 **Backgrounds**
