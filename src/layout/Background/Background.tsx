@@ -18,6 +18,10 @@ interface BackgroundProps {
 // never exposes a black edge of the viewport.
 const PARALLAX_RANGE = 14;
 
+// How far the cursor travels, in pixels, before the photo sits exactly where
+// the cursor says. See the parallax effect.
+const PARALLAX_SETTLE = 600;
+
 // Matches background-fade-in in Background.css.
 const FADE_MS = 280;
 
@@ -79,7 +83,16 @@ export const Background: React.FC<BackgroundProps> = ({
       return;
     }
     let raf = 0;
+    // The photo opens centred, and nothing says where the cursor is until it
+    // moves. Going straight to its place then would look like the photo
+    // jumping as the tab loads, so the gap closes as the cursor travels.
+    let start: { x: number; y: number } | null = null;
+    let last = { x: 0, y: 0 };
+    let travelled = 0;
     const onMove = (e: MouseEvent) => {
+      const at = { x: e.clientX, y: e.clientY };
+      if (start) travelled += Math.hypot(at.x - last.x, at.y - last.y);
+      last = at;
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
         if (!filterRef.current) return;
@@ -91,8 +104,12 @@ export const Background: React.FC<BackgroundProps> = ({
         const h = window.innerHeight || 1;
         const x = -((e.clientX / w) * 2 - 1) * PARALLAX_RANGE;
         const y = -((e.clientY / h) * 2 - 1) * PARALLAX_RANGE;
-        filterRef.current.style.setProperty("--bg-shift-x", `${x.toFixed(1)}px`);
-        filterRef.current.style.setProperty("--bg-shift-y", `${y.toFixed(1)}px`);
+        start ??= { x, y };
+        const gap = Math.max(0, 1 - travelled / PARALLAX_SETTLE);
+        const shiftX = x - start.x * gap;
+        const shiftY = y - start.y * gap;
+        filterRef.current.style.setProperty("--bg-shift-x", `${shiftX.toFixed(1)}px`);
+        filterRef.current.style.setProperty("--bg-shift-y", `${shiftY.toFixed(1)}px`);
       });
     };
     document.addEventListener("mousemove", onMove);

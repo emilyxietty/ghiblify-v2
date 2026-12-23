@@ -88,6 +88,7 @@ vec3 gaze(vec2 p, vec3 c, vec4 P, vec2 r){
 void main(){
   vec2 p = uv*S, m = texture(mask,uv).rg, off = vec2(0);
   vec2 air = texture(spring,uv).xy;
+  float start = smoothstep(0.,2.5,t); // opens as the plain still, then stirs
 
   if(m.g>.01){ // the bubble: bobs, leans, and rides the water under it
     off += m.g*(vec2(sin(t*.7)*.35,sin(t*1.1))*floatMove*.6 + look*floatMove*1.5 + air*7.);
@@ -113,11 +114,11 @@ void main(){
     ink = step(.01,line)*(1.-smoothstep(0.,1.,abs(up)/au-line*(.25+1.1*hand)));
     // idle water: a few long brush marks that slide and come and go
     float mark = noise(vec2(world.x*2.6+frame*.012,world.y*24.-frame*.03))*.6+.4*noise(vec2(world.x*7.-frame*.02,world.y*31.+9.));
-    crest = max(crest,idle*smoothstep(.775-.03*soft,.79+.05*soft,mark)*(1.-trough));
+    crest = max(crest,start*idle*smoothstep(.775-.03*soft,.79+.05*soft,mark)*(1.-trough));
     // the picture under a wave is pushed over in one piece, not refracted
     vec2 e = 5./vec2(${WAVE[0]}.,${WAVE[1]}.);
     vec2 push = vec2(texture(ripple,w+vec2(e.x,0)).x-texture(ripple,w-vec2(e.x,0)).x, texture(ripple,w+vec2(0,e.y)).x-texture(ripple,w-vec2(0,e.y)).x)/swell;
-    off += m.r*(vec2(sin(world.y*34.+frame*.9)*2.2/d,0.) + push/(.35+length(push))*vec2(15.,7.)*(1.-.7*soft)/d);
+    off += m.r*(vec2(sin(world.y*34.+frame*.9)*2.2*start/d,0.) + push/(.35+length(push))*vec2(15.,7.)*(1.-.7*soft)/d);
   }
 
   vec3 c = texture(img,uv-off/S).rgb;
@@ -138,7 +139,7 @@ void main(){
     vec2 sp = p*.0026-air*.55;
     float s = fbm(sp+vec2(sin(t*.1)*.4,t*.16)+fbm(sp*1.7-vec2(0,t*.07)));
     s = smoothstep(.42,.95,s)*mix(.95,.45,uv.y)*exp(-3.2*length(air));
-    c = mix(c,vec3(1.,.985,.94),s*steam);
+    c = mix(c,vec3(1.,.985,.94),s*steam*start);
   }
   o = vec4(c,1);
 }`;

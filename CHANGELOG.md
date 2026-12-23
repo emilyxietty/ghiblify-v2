@@ -37,6 +37,8 @@ then prepend an entry here.
 **Fixes**
 - If the page crashes it reloads itself instead of going blank, for
   instance when a tab was left open while the extension's files changed.
+- With parallax on, the background no longer slides to a new spot the
+  first time the mouse moves in a new tab.
 
 ## 2.5.6 — 2026-12-10
 
